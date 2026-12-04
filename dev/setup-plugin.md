@@ -26,6 +26,6 @@ Pass: a `Skill` call to `paintress:paintress`, then intake questions (candidate 
 with a recommendation). Last run: 2026-12-04, passed, 7 turns, $0.30.
 
 ## Icon
-`plugin/.claude-plugin/icon.png`, 1024 px. Painted in code by `dev/icon/make_icons.py`
+`plugin/.claude-plugin/icon.png`, 1024 px: variant `d_merged_dark`. Painted in code by `dev/icon/make_icons.py`
 (render with `node dev/icon/render.mjs`). The validator notes a marketplace listing takes
 the icon only the first time the plugin is submitted, so settle it before submitting.

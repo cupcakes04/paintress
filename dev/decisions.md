@@ -7,6 +7,7 @@ Newest first. Each entry: what was decided, why, and who decided.
 
 | # | Decision | Why | By |
 |---|---|---|---|
+| 35 | **Plugin icon: variant D "merged dark"** (crimson painted stroke under a gold stroke of light, embers, on oxblood-black). Painted in code (`dev/icon/make_icons.py`); qualities from the user's references, no source artwork or characters. | The user's pick after A–K. | user |
 | 34 | **Portrait videos are committed** (finals only, ~14 MB each). | The user wants the finals in the repo; music licence covers use inside a video. | user |
 | 34 | **Portrait stays git-ignored** (briefly committed, then reversed). Default for future large jobs too: finals live on disk; the repo keeps sources, notes and build scripts. | Keep the public repo light. | user |
 | 33 | No top-level `portrait/`: each job has **`canvas/<job>/portrait/`** with the finals only (e.g. MP4s); builds stay in `out/`, the build script in the job. Skill's job-folder layout gained `portrait/`. Videos git-ignored by default. | One self-contained place per job; no duplicated build output. | user |
