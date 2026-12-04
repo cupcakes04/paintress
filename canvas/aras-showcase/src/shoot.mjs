@@ -1,7 +1,7 @@
 // Capture frames from the timeline, frame-exact (the page is driven by window.__setT).
 //   node shoot.mjs keyframes [style]          key moments of every beat → out/keyframes/ + contact sheet
 //   node shoot.mjs frames <dir> <style> t...  given times
-//   node shoot.mjs video [style] [fps]        every frame → out/video/frames/ (for the trailer)
+//   node shoot.mjs video [style] [fps] [from] [to]   every frame (or a range) → out/video/frames/
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -57,10 +57,13 @@ if (mode === 'keyframes' || mode === 'frames') {
   }
 } else if (mode === 'video') {
   const style = rest[0] || 'magi', fps = +(rest[1] || 30);
-  const out = path.join(root, 'out', 'video', 'frames'); fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
+  const from = rest[2] !== undefined ? +rest[2] : null, to = rest[3] !== undefined ? +rest[3] : null;   // optional frame range (re-render part)
+  const out = path.join(root, 'out', 'video', 'frames');
+  if (from === null) fs.rmSync(out, { recursive: true, force: true });
+  fs.mkdirSync(out, { recursive: true });
   await open(style);
   const n = Math.round((await page.evaluate(() => window.__DUR)) * fps);
-  for (let i = 0; i <= n; i++) {
+  for (let i = from ?? 0; i <= (to ?? n); i++) {
     await shoot(i / fps, path.join(out, `f${String(i).padStart(5, '0')}.png`));
     if (i % fps === 0) console.log(`frame ${i}/${n}`);
   }

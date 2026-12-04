@@ -120,12 +120,59 @@ first watch, better on rewatch; the end card looked cut off.
 - Player: picture clock leads, audio re-synced on drift > 80 ms (audio-as-master stalled
   headless and while loading). `m` mutes.
 
+**Round 10: sound v2 + vendor pass** (the user asked whether the vendored tools were really used;
+the honest answer was: mostly guidance, little tooling. Redo approved.)
+- Read shotcraft `aesthetic-rules.md` §S, `sound-design.md`, `sfx-sourcing.md`, `final-review.md`.
+- v1 broke S1 (game-like synth beeps) and S4 (silent motorcycle). v2 (`src/sound.py`, replaces
+  `sfx.py`): Freesound CC0 Foley via shotcraft's `sfx-source.py` (engine, idle, wind, whooshes,
+  switches, impacts, riser, servo, vibration motor, tyres); Mixkit "House Vibez" via librosa beat grid
+  (123.05 BPM, downbeat on T+0, **drop at 62.555 s lands on the brake at t = 23.0**); music and engine
+  play on the world clock, so they **tape-stop** as time freezes. Synthesised only where justified: FCW
+  alert (diegetic, §3.3), freeze drone, sparkle (only Freesound match was UI-labelled).
+- Cue sheet: `assets/audio/cue-sheet.json` (37 cues, each annotated, peak-aligned per file).
+- Delivered both versions (shotcraft §2 / A8): `out/aras_trailer.mp4`, `out/aras_trailer_nobgm.mp4`.
+
+Vendor pass: shotcraft `final-review.md`, section A, **self-review** (the checklist wants an
+independent clean-context reviewer; not done, see open items):
+
+| Item | Result |
+|---|---|
+| A1 BGM leaves room | ✓ music ×0.6, ducked under the hardware beat; section RMS: ride −22.0, vote −24.6, freeze −26.5, brake −18.1, end −17.2 dB |
+| A2 SFX on the action frame | ✗→✓ four whooshes moved from move start to mid-move (lock-on, freeze out/back, pull-back) |
+| A3 cuts within 3 frames of the beat | ✓ T+0 and the brake sit exactly on librosa downbeats |
+| A4 riser → impact → sparkle | ✗→✓ verdict had it; title had no riser, added |
+| A5 long samples windowed | ✓ engine/idle/wind enveloped; sub drop cut to 2.4 s |
+| A6 audible in the render | ✗→✓ callout clicks were 7–14 dB under the bed; raised (stepped), music ducked. All cues now ≥ −3 dB vs bed at their peak (broadband, not perceptual) |
+| A7 UI timbres justified | ✓ only the FCW tone, diegetic |
+| A8 with/without music, same timeline | ✓ |
+| A9 output offset measured | ✓ 0 samples at 3 transients (14.23, 15.0, 23.0 s); ffmpeg 8.0.1, libx264 + AAC 192k, 48 kHz, MP4 (edit list carries the priming) |
+| A10 sources recorded | ✓ manifest + `FREESOUND-CREDITS.md`; all CC0; Mixkit licence noted |
+| Rendered level | max −1.2 dB, mean −21.2 dB, no clipping |
+
+Not verified: nobody has listened yet (Claude can't hear); independent reviewer not run.
+
 ## Credits
 
 - "Motorcycle" by Poly by Google, https://poly.pizza/m/dse64pqMKAR, CC-BY 3.0
 - "Helmet" by CreativeTechLab, https://poly.pizza/m/uSCGe4LD2v, CC-BY 3.0
 - "Animated Human" by Quaternius, https://poly.pizza/m/c3Ibh9I3udk, CC0 1.0
 - Fonts: Archivo, Noto Serif, JetBrains Mono (SIL OFL 1.1), see `src/fonts/SOURCES.md`
+- Music: "House Vibez" by Lily J, Mixkit Stock Music Free License (no attribution required), https://assets.mixkit.co/music/745/745.mp3
+- Sound effects (Freesound, all CC0):
+- "Motorcycle Accelerate and Cruise 28-sec" by brucehep, https://freesound.org/people/brucehep/sounds/724078/, CC0-1.0 (MP3 preview)
+- "Motorcycle Startup and Idle" by brucehep, https://freesound.org/people/brucehep/sounds/724080/, CC0-1.0 (MP3 preview)
+- "Whoosh For Whip Zoom" by BennettFilmTeacher, https://freesound.org/people/BennettFilmTeacher/sounds/486234/, CC0-1.0 (MP3 preview)
+- "Little Whoosh 3" by ch_ase, https://freesound.org/people/ch_ase/sounds/423798/, CC0-1.0 (MP3 preview)
+- "Switch Flip #1" by IanStarGem, https://freesound.org/people/IanStarGem/sounds/278205/, CC0-1.0 (MP3 preview)
+- "Metallic_Click" by BlondPanda, https://freesound.org/people/BlondPanda/sounds/778444/, CC0-1.0 (MP3 preview)
+- "Low Thud" by Qvantor, https://freesound.org/people/Qvantor/sounds/879272/, CC0-1.0 (MP3 preview)
+- "Distorted Impact Short.wav" by Rizzard, https://freesound.org/people/Rizzard/sounds/558238/, CC0-1.0 (MP3 preview)
+- "Sub Drop Smooth.wav" by newagesoup, https://freesound.org/people/newagesoup/sounds/428073/, CC0-1.0 (MP3 preview)
+- "Cinematic Riser #3 subtle" by BeaconStudio, https://freesound.org/people/BeaconStudio/sounds/859482/, CC0-1.0 (MP3 preview)
+- "servomotor.wav" by vacuumfan7072, https://freesound.org/people/vacuumfan7072/sounds/264592/, CC0-1.0 (MP3 preview)
+- "vibration.wav" by zagalo75, https://freesound.org/people/zagalo75/sounds/642314/, CC0-1.0 (MP3 preview)
+- "Tire.ogg" by egomassive, https://freesound.org/people/egomassive/sounds/536769/, CC0-1.0 (MP3 preview)
+- "Flying_02.wav" by darrenpasemko, https://freesound.org/people/darrenpasemko/sounds/676851/, CC0-1.0 (MP3 preview)
 
 ## Promote?
 

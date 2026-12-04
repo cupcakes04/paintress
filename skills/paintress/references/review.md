@@ -27,6 +27,13 @@ Open the frames and check, in this order:
 
 Fix what fails and render again. Two or three passes is normal.
 
+## 2b. Vendor pass
+
+For every external skill or guide whose rules shaped this job, run **its own** review
+checklist before showing the user (e.g. a video skill's final-review list), and record in
+`notes.md` a table: item, result, fix. Mark it a self-review unless an independent reviewer
+did it. Guidance you consulted but didn't verify is the most common gap.
+
 ## 3. Show the user
 
 Show the key frames or the artifact, then ask about **at most three** specific things

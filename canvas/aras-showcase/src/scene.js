@@ -151,8 +151,6 @@ export async function buildScene(S, { width, height, canvas, assetBase }) {
     for (const m of ms) m.clippingPlanes = [clip]; });
   const scanG = new THREE.Group(); scanG.visible = false; scene.add(scanG);
   const sw = 13, sh = 2.6;
-  scanG.add(new THREE.Mesh(new THREE.PlaneGeometry(sw, sh), new THREE.MeshBasicMaterial({ color: S.hw, transparent: true, opacity: 0.025, side: THREE.DoubleSide, depthWrite: false, fog: false })));
-  scanG.children[0].position.y = sh / 2;
   const sl = new THREE.BufferGeometry(); sl.setAttribute('position', new THREE.Float32BufferAttribute([-sw / 2, 0, 0, sw / 2, 0, 0, -sw / 2, sh, 0, sw / 2, sh, 0, -sw / 2, 0, 0, -sw / 2, sh, 0, sw / 2, 0, 0, sw / 2, sh, 0], 3));
   scanG.add(new THREE.LineSegments(sl, new THREE.LineBasicMaterial({ color: S.hw, fog: false })));
   function setScan(z) {

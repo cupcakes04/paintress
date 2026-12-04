@@ -67,8 +67,8 @@ function apply(t) {
 
 // ---------- player UI ----------
 let t = q.has('t') ? +q.get('t') : 0, playing = false, last = performance.now();
-// sound (synthesised, src/sfx.py). The picture clock leads; audio is re-synced when it drifts.
-const audio = capture ? null : new Audio('../assets/audio/aras_sfx.wav');
+// sound (src/sound.py: Freesound CC0 Foley + Mixkit music + a few synthesised cues). The picture clock leads; audio is re-synced when it drifts.
+const audio = capture ? null : new Audio('../assets/audio/aras_mix.wav');
 let muted = false;
 function seekAudio() { if (audio) audio.currentTime = t; }
 function setPlaying(p) {
