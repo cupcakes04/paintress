@@ -39,4 +39,4 @@ when a submodule is added, updated, or set up on this machine.
 
 | Ready | Not set up |
 |---|---|
-| node, npm, python3, ffmpeg, uv, Playwright Chromium (per job `src/`), three.js (per job); **Blender 5.3 (Windows) + mcp-for-blender 2.5.0**, setup in `dev/setup-blender-mcp.md` | manim (needs `sudo apt install build-essential python3-dev libcairo2-dev libpango1.0-dev pkg-config`), LaTeX |
+| node, npm, python3, ffmpeg, uv, Playwright Chromium (per job `src/`), three.js (per job); **Blender 5.3 (Windows) + mcp-for-blender 2.5.0**, setup in `dev/setup-blender-mcp.md`; manim 0.22.1 via `uv run --with manim` (system libs installed: cairo, pango) | LaTeX (`MathTex` needs it; use `Text` otherwise) |

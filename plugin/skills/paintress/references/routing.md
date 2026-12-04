@@ -29,7 +29,7 @@ Rough first draft, to be corrected by real jobs. ✅ = backend file is written,
 
 | Venue / interaction | Good backends |
 |---|---|
-| slide or video, `none` | ✅ `manim` (mechanism, maths, change-over-time) · ◻ `motion-canvas` · ◻ `remotion` (story, longer edits) |
+| slide or video, `none` | ✅ `manim` (mechanism, maths, change-over-time; tested) · ◻ `motion-canvas` · ◻ `remotion` (story, longer edits) |
 | web, `scrub` or `explore` | ✅ `web-interactive` (D3, canvas, three.js in one HTML file) |
 | web or live, `play` | ◻ `r3f-rapier` (3D, physics feel) · ✅ `web-interactive` for 2D |
 | showcase, 3D, then video | ✅ `web-interactive` (three.js) + frame capture → MP4 (proven on aras-showcase) |

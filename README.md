@@ -51,7 +51,7 @@ shows two or three variants for you to pick. It never asks you to choose a font 
 |---|---|
 | Core pipeline (`plugin/skills/paintress/`) | v1, tested end to end on one real job (`canvas/aras-showcase/`) |
 | Backend: `web-interactive` | used: 3D showcase + frame-captured trailer |
-| Backend: `manim` | draft, untested |
+| Backend: `manim` | tested (`dev/tests/manim/main.py`): install, data-driven scene, renders, previews |
 | Blender (via blender-mcp) | asset stage working (setup: `dev/setup-blender-mcp.md`) |
 | Other backends | stubs, listed in the routing table |
 | Styles | one default (a job-specific look stays in its Brief until reused) |

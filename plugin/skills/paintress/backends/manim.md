@@ -46,23 +46,39 @@ frame is computed from the data, not keyframed by hand.
 ## Style in
 
 Set `config.background_color` and define the pack's palette as constants at the top
-of the file; pass them as `color=`. Fonts: `Text(..., font=...)` only for fonts
-installed on the machine. Map the pack's `motion` timing to `run_time` values.
+of the file; pass them as `color=`. Map the pack's `motion` timing to `run_time` values.
+
+Fonts: Manim (Pango) sees only system fonts, and **an unknown `font=` silently falls back**
+(often to a serif). Register the pack's font file first, then use its family name:
+
+```python
+import manimpango
+manimpango.register_font("fonts/Inter.ttf")   # returns True; check manimpango.list_fonts()
+Text("…", font="Inter")
+```
 
 ## Render
 
-- Draft: `manim -ql src/main.py Main -o draft` (480p, fast)
-- Final: `manim -qh src/main.py Main -o final` (1080p)
-- Single still: add `-s` (saves the last frame as PNG)
+Without a global install, prefix with `uv run --with manim`. Send output straight to the job:
 
-Move the result from `media/` to `out/`.
+- Draft: `manim -ql src/main.py Main -o draft --media_dir out/media` (480p15)
+- Final: `manim -qh src/main.py Main -o final --media_dir out/media` (1080p60)
+- Single still: add `-s` (saves the last frame as PNG under `out/media/images/`)
+
+Measured (WSL2, CPU, an 8 s scene with three redrawn line graphs): draft 4.4 s, final 17.7 s.
+A `SyntaxWarning` from `pydub` on start-up is harmless.
 
 ## Previews
 
 Key frames from the draft video:
 
+12 frames spread over the actual duration (a fixed `fps=1/2` leaves most of the grid
+black on short clips):
+
 ```
-ffmpeg -i out/draft.mp4 -vf "fps=1/2,scale=480:-1,tile=4x3" -frames:v 1 out/frames/contact.png
+v=out/media/videos/main/480p15/draft.mp4
+d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$v")
+ffmpeg -i "$v" -vf "fps=12/$d,scale=480:-1,tile=4x3" -frames:v 1 out/frames/contact.png
 ```
 
 Plus `-s` stills for the takeaway frame.
@@ -74,3 +90,6 @@ Plus `-s` stills for the takeaway frame.
 - Text overlapping as objects move: use `next_to`/`arrange` instead of absolute coordinates.
 - Everything animating at once. One change at a time; the viewer's eye follows one motion.
 - Ending on motion. Always hold the final takeaway frame.
+- Silent font fallback (see Style in): check the still before rendering finals.
+- `always_redraw` rebuilds every frame; for long traces keep the data arrays small or
+  slice them (redrawing 600 points × 3 lines was fine).
