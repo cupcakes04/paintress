@@ -1,0 +1,44 @@
+[submodule "vendor/engines/manim"]
+	path = vendor/engines/manim
+	url = https://github.com/ManimCommunity/manim
+	shallow = true
+[submodule "vendor/engines/motion-canvas"]
+	path = vendor/engines/motion-canvas
+	url = https://github.com/motion-canvas/motion-canvas
+	shallow = true
+[submodule "vendor/engines/remotion"]
+	path = vendor/engines/remotion
+	url = https://github.com/remotion-dev/remotion
+	shallow = true
+[submodule "vendor/engines/d3"]
+	path = vendor/engines/d3
+	url = https://github.com/d3/d3
+	shallow = true
+[submodule "vendor/engines/react-three-rapier"]
+	path = vendor/engines/react-three-rapier
+	url = https://github.com/pmndrs/react-three-rapier
+	shallow = true
+[submodule "vendor/engines/blender-mcp"]
+	path = vendor/engines/blender-mcp
+	url = https://github.com/ahujasid/blender-mcp
+	shallow = true
+[submodule "vendor/engines/librosa"]
+	path = vendor/engines/librosa
+	url = https://github.com/librosa/librosa
+	shallow = true
+[submodule "vendor/skills/pixelfx"]
+	path = vendor/skills/pixelfx
+	url = https://github.com/patch-gg/pixelfx
+	shallow = true
+[submodule "vendor/skills/video-shotcraft"]
+	path = vendor/skills/video-shotcraft
+	url = https://github.com/Vincentwei1021/video-shotcraft
+	shallow = true
+[submodule "vendor/engines/rerun"]
+	path = vendor/engines/rerun
+	url = https://github.com/rerun-io/rerun
+	shallow = true
+[submodule "vendor/skills/lemo-opuscar"]
+	path = vendor/skills/lemo-opuscar
+	url = https://github.com/lemomo-ai/lemo-opuscar
+	shallow = true

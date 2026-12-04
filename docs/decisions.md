@@ -1,0 +1,27 @@
+# Decisions
+
+Newest first. Each entry: what was decided, why, and who decided.
+"nicholas" = maintainer decided; "Claude" = Claude proposed and nicholas accepted or didn't object.
+
+## 2026-12-04: Founding decisions
+
+| # | Decision | Why | By |
+|---|---|---|---|
+| 11 | Taste comes in as **references** (games, films, sites the user likes), not design vocabulary. The art department extracts qualities, makes variants. Borrow qualities, never characters/logos/UI/artwork. | Non-designers can name what they like but not why; references strongly shape the result. | nicholas raised it, Claude designed it |
+| 10 | **Grill on intent, not on craft.** Active, multi-round questioning with assumptions stated out loud; checkpoints after Brief, route, first draft, and any surprise. | Maintainer dislikes ambiguity; productive friction beats silent assumptions. | nicholas |
+| 9 | Project state and working agreement live **in the repo** (`CLAUDE.md`, this file), not in Claude's memory. | Visible, versioned, shared with any future contributor. | nicholas |
+| 8 | Keep Remotion submodule despite ~600 MB. | Disk is cheap; may be needed for longer edits. | nicholas |
+| 7 | Licence: **MIT**, copyright nicholas. Don't relicense to match CC BY-NC sources; hand off to them instead of copying. | NC would block any work/commercial use of Paintress; hand-off has zero friction. | nicholas |
+| 6 | v1 backends: **web-interactive** and **manim**; everything else stubbed. | Fastest feedback loops, shareable without installs. Not chosen by domain. | Claude (nicholas deferred) |
+| 5 | Every job declares **truth**: data-true / model-true / illustrative. | Prevents plausible-looking but fake visuals of real results. | Claude |
+| 4 | The **Brief** (one YAML file) is the contract between core and backends. | Makes the layers swappable and the intent checkable. | Claude |
+| 3 | Three layers: **core** (intent, product) / **backends** (engines) / **styles** (art direction). | Product side and art side can be cleanly decoupled. | nicholas's idea |
+| 2 | Vendor engines and existing skills as **shallow submodules** in `vendor/`, reference only; existing skills are used via hand-off, not copied. | Local source to read; no runtime dependency; avoids maintaining others' catalogues. | nicholas (submodules), Claude (hand-off) |
+| 1 | Package as a **Claude Code plugin**. Own toolkit first, good enough to publish. | Easy to install and share later. | nicholas |
+
+## Open questions
+
+- Which real job is first? It should test the pipeline end to end.
+- The default palette hasn't been checked for colour-blind safety yet.
+- Do hand-off backends need a translation layer from the Brief to each skill's own format, or is the Brief enough?
+- Where a user's own reusable style packs live (their project vs a personal folder).

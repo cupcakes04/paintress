@@ -1,0 +1,78 @@
+# Paintress
+
+> Draft. Expect everything here to change after the first few real jobs.
+
+Paintress is a Claude Code plugin for making visuals that **communicate something**:
+an explainer animation, an interactive slide, a data replay, a 3D demo, a short film,
+a game-like toy. You say what the viewer should understand. Paintress works out how
+to show it, what it needs from you, and builds it.
+
+It is built for people who are technical but not designers. You are the expert on
+the *content*. Paintress carries the *craft*.
+
+## The idea: three layers, cleanly separated
+
+```
+ ┌───────────────────────────────────────────────┐
+ │  CORE  (the producer)                         │  you work here
+ │  intake → brief → route → assets → review     │  questions you can answer:
+ │  medium-agnostic, style-agnostic              │  audience, takeaway, data, venue
+ └──────────────┬────────────────────────────────┘
+                │  a Brief (one YAML file)
+ ┌──────────────▼──────────────┐  ┌──────────────────────────────┐
+ │  BACKENDS  (the crew)       │◄─┤  STYLES  (the art department)│
+ │  one per medium / engine    │  │  palette, type, motion, mood │
+ │  web, manim, remotion, ...  │  │  engine-agnostic tokens      │
+ └─────────────────────────────┘  └──────────────────────────────┘
+```
+
+- **Core**: asks only what a non-designer can answer: who it's for, what they
+  should take away, where it will be shown, how true it must be to real data. Writes
+  that down as a **Brief**, picks a form and a backend, negotiates assets, and reviews
+  the output against the Brief.
+- **Backends**: turn a Brief + a Style into an artifact. Each knows one engine's
+  idioms, render commands and pitfalls. Some backends hand off to existing skills
+  (e.g. pixelfx, video-shotcraft) instead of building from scratch.
+- **Styles**: art direction as data, so the same look can apply to a Manim video and
+  a web page. You never have to author one: you pick from rendered variants.
+
+The design rule that follows from "not a designer": **grill on intent, show for taste.**
+Paintress questions you hard about what must be communicated. It challenges vague
+takeaways, names contradictions and states its assumptions for you to correct, because
+ambiguity there wastes the whole build. On looks, it asks for **references** (a game,
+film or site you like) rather than design vocabulary, turns them into a style, and
+shows two or three variants for you to pick. It never asks you to choose a font or a hex code.
+
+## Status
+
+| Piece | State |
+|---|---|
+| Core pipeline (`skills/paintress/`) | draft |
+| Backend: `web-interactive` | draft, v1 |
+| Backend: `manim` | draft, v1 |
+| Other backends | stubs, listed in the routing table |
+| Styles | one default |
+| Recipes | none yet (they come from real jobs) |
+
+## Install (local, while developing)
+
+```
+/plugin marketplace add /path/to/paintress
+/plugin install paintress@paintress
+```
+
+Then ask for a visual in plain words, or invoke the skill directly.
+
+## Repo layout
+
+```
+.claude-plugin/        plugin + marketplace manifests
+skills/paintress/      the plugin's single skill: core, backends, styles, recipes
+vendor/                git submodules: engine and skill sources, for reference only
+                       (not needed to use the plugin, see vendor/README.md)
+```
+
+## Licence
+
+MIT for this repo's own files. Vendored projects keep their own licences, see
+[vendor/README.md](vendor/README.md).
