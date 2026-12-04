@@ -69,7 +69,8 @@ Each job lives in the **user's** project, not in this plugin:
   brief.yaml        the contract (step 2), updated as decisions change
   assets/           what the user provided or what was generated
   src/              the backend's source
-  out/              renders: the artifact, preview frames, contact sheet
+  out/              working renders and builds: previews, contact sheets, frames
+  portrait/         the finals only: exactly what you'd hand over (e.g. the MP4s)
   notes.md          decisions, rejected options and why, open issues
 ```
 

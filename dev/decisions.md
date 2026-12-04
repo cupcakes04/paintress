@@ -7,6 +7,7 @@ Newest first. Each entry: what was decided, why, and who decided.
 
 | # | Decision | Why | By |
 |---|---|---|---|
+| 33 | No top-level `portrait/`: each job has **`canvas/<job>/portrait/`** with the finals only (e.g. MP4s); builds stay in `out/`, the build script in the job. Skill's job-folder layout gained `portrait/`. Videos git-ignored by default. | One self-contained place per job; no duplicated build output. | user |
 | 32 | `showcase/` renamed **`portrait/`**. | The user's name for the folder of finished pieces. | user |
 | 31 | Dev docs: `dev/setup-plugin.md` (maintainer works in the IDE here, local scope; release checklist; trigger test), `dev/unproven.md` (claims no job has exercised). | Keep the workflow and the gaps visible. | user |
 | 30 | Promoted: recipe `showcase--web-interactive--decision-timeline` (minimal, tested skeleton) and style pack `phosphor-hazard`. Not promoted: the Blender rider recipe (its lessons live in the kit index). | First job's learning carried forward deliberately. | user |

@@ -2,7 +2,7 @@
 
 ## How the maintainer works
 Work happens in the IDE inside this repo. Jobs live in `canvas/<job>/` (link or copy a
-project's material in there), finished pieces go to `portrait/<job>/`. The plugin is
+project's material in there), finished deliverables go to `canvas/<job>/portrait/`. The plugin is
 installed for this project only (`--scope local`), which is all that's needed here.
 To use Paintress in another project: `claude plugin install paintress@paintress --scope user`.
 

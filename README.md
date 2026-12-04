@@ -74,8 +74,7 @@ Then ask for a visual in plain words, or invoke the skill directly.
 plugin/                the plugin itself; the only folder that gets installed
   .claude-plugin/      plugin manifest
   skills/paintress/    the plugin's single skill: core, backends, styles, recipes
-canvas/                the maintainer's own jobs (not shipped)
-portrait/              finished pieces, self-contained (not shipped)
+canvas/                the maintainer's own jobs (not shipped); each has portrait/ for its finals
 dev/                   decisions, setup guides, scripts (not shipped)
 vendor/                git submodules: engine and skill sources, for reference only
                        (not needed to use the plugin, see vendor/README.md)

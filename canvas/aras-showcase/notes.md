@@ -178,6 +178,11 @@ private jobs, decision 25). Shot-card checks (S) compare against the cards' para
 - Review catch: the highway heading said "WARN ONLY" before EGO voted (spoiler); now it stays
   "AUTO-BRAKE" until the verdict.
 
+**Round 12-13: portrait + icon**
+- Finals: `portrait/aras_trailer.mp4`, `portrait/aras_trailer_nobgm.mp4`.
+- `build.sh` (in this job) → `out/web/` (self-contained interactive player, tested in both
+  scenarios) + `out/posters/`. Serve: `python3 -m http.server 8000 --directory out/web`.
+
 ## Credits
 
 - "Motorcycle" by Poly by Google, https://poly.pizza/m/dse64pqMKAR, CC-BY 3.0

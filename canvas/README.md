@@ -21,6 +21,9 @@ a recipe or a pack. Promotion happens only after the user agrees.
 
 ## What's committed
 
-`brief.yaml`, `notes.md` and `src/` are committed. `assets/` and `out/` are
-git-ignored: they may hold large renders, personal footage or third-party media,
+Inside each job, `portrait/` holds only the finals (what you'd hand over); builds and
+renders stay in `out/`, sources in `src/`, inputs in `assets/`.
+
+`brief.yaml`, `notes.md`, `src/` and any `build.sh` are committed. `assets/`, `out/` and the
+contents of `portrait/` are git-ignored: they may hold large renders, personal footage or third-party media,
 and this repo may go public.

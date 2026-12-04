@@ -116,6 +116,40 @@ def merged(bg, hatch, hatch_op, ember_cols, fleck_cols, glow_col, glow_op):
 VARIANTS["d_merged_dark"] = merged("url(#oxblood)", "#7a3a2a", 0.22, ["#ffd27a", "#ff9a2a", "#ffffff", "#ff5a4a"], ["#d0263a", "#8a3bd1", "#ffb35a"], "#ff9a2a", 0.55)
 VARIANTS["e_merged_lit"] = merged("url(#litcanvas)", "#b97a5e", 0.35, ["#e0701a", "#c0301e", "#ffffff", "#ffb020"], ["#d0263a", "#8a3bd1", "#5a0f24"], "#ffb347", 0.45)
 
+# F: black + gold stroke (high contrast) with crimson petals peeling off and drifting (user's direction)
+PETAL_DEFS = """<radialGradient id="petal" cx="0.35" cy="0.3" r="0.9"><stop offset="0" stop-color="#ff6a6a"/><stop offset="0.45" stop-color="#d0263a"/><stop offset="1" stop-color="#5a0f24"/></radialGradient>
+<radialGradient id="night" cx="0.5" cy="0.48" r="0.75"><stop offset="0" stop-color="#1a1410"/><stop offset="0.6" stop-color="#0a0807"/><stop offset="1" stop-color="#020202"/></radialGradient>"""
+
+
+def petals(seed, n, scale=(0.7, 1.6), spread=110, drift=(60, 240)):
+    """petals born along the stroke, drifting up-right and outward, curled and turning"""
+    r = random.Random(seed); out = []
+    for _ in range(n):
+        u = r.random() ** 0.8                                  # more near the lower end, where the stroke began
+        bx, by = 262 + (838 - 262) * u, 786 + (214 - 786) * u
+        d = r.uniform(*drift); ang = r.uniform(-75, 45)          # drift away into the open space (right and down-right)
+        import math
+        x = bx + d * math.cos(math.radians(ang)) + r.gauss(0, spread / 3)
+        y = by - d * math.sin(math.radians(ang)) * 0.6 + r.gauss(0, spread / 3)
+        x = min(max(x, 190), 834); y = min(max(y, 190), 834)       # keep inside a safe margin
+        k = r.uniform(*scale); rot = r.uniform(0, 360); curl = r.uniform(-6, 6)
+        out.append(f'<path d="M 0 -22 C {12 + curl} -12, {11 + curl} 12, 0 22 C {-9 + curl} 10, {-11 + curl} -12, 0 -22 Z" '
+                   f'fill="url(#petal)" opacity="{r.uniform(0.7, 1):.2f}" transform="translate({x:.0f} {y:.0f}) rotate({rot:.0f}) scale({k:.2f} {k * r.uniform(0.55, 0.9):.2f})"/>')
+    return "\n".join(out)
+
+
+def gold_petals(seed, n, big):
+    return svg(f"""
+<path d="{GOLD}" fill="#ff9a2a" opacity="0.6" filter="url(#softglow)"/>
+<path d="{GOLD}" fill="url(#gold)" filter="url(#rough)"/>
+<path d="M 318 760 C 460 600, 620 450, 812 250" fill="none" stroke="#ffffff" stroke-width="20" stroke-linecap="round" filter="url(#glow)"/>
+{sparks(5, 34, ["#ffd27a", "#ff9a2a", "#ffffff"])}
+{petals(seed, n, (1.9, 3.4) if big else (1.0, 2.0), 90 if big else 120, (120, 330) if big else (60, 280))}""", "url(#night)").replace("<defs>", "<defs>" + PETAL_DEFS, 1)
+
+
+VARIANTS["f_petals_trail"] = gold_petals(31, 30, False)
+VARIANTS["g_petals_bold"] = gold_petals(44, 9, True)
+
 for name, s in VARIANTS.items():
     (OUT / f"{name}.html").write_text(f'<!DOCTYPE html><html><body style="margin:0;background:transparent">{s}</body></html>')
     print("wrote", OUT / f"{name}.html")
