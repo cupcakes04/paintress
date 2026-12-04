@@ -13,7 +13,10 @@ precise, maths-flavoured explanations that build up step by step.
 ## Needs
 
 `manim --version` (Manim Community, the `manim` package; **not** `manimgl`, which has a
-different API). `ffmpeg` for previews. LaTeX only if the scene uses `Tex`/`MathTex`:
+different API). On Debian/Ubuntu (incl. WSL) Manim builds against system libraries first:
+`sudo apt install build-essential python3-dev libcairo2-dev libpango1.0-dev pkg-config`
+(from Manim's own `docs/source/installation/uv.md`); without them `manimpango` fails with
+"cairo.h not found", on Python 3.11 and 3.12 alike. Then `uv run --with manim manim ...`. `ffmpeg` for previews. LaTeX only if the scene uses `Tex`/`MathTex`:
 check with `latex --version`; without it, use `Text` and say equations are plain text.
 
 ## Skeleton

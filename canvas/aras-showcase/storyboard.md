@@ -26,8 +26,10 @@ Guidance applied (vendor craft guides):
 | 7 | 23.0–26.0 | **Brake** | Time resumes. Actuator pulses (one glow); bike decelerates, nose dips; gap settles ~3 m; handlebar grips pulse (haptic rings). TTC climbs back to ∞. | chase, slight shake on the pulse only | TTC → "—"; EGO speed falls to 0 |
 | 8 | 26.0–31.0 | **Resolve** | World dims; bike stopped safely behind the car. Cut to the panel screen, now all green, then the "ARAS" title holds ~2 s with credits. | crane pull-back, isolation (move 4) | "ALL CLEAR"; title + tagline |
 
-Stretch, as a second scenario on the web page rather than in the main cut: the **70 km/h
-contrast**. EGO votes REJECT (outside 5–50), so it shows WARN and no brake.
+Second scenario on the web page (built, round 11; `?scenario=highway` or key `h`): the **70 km/h
+contrast**. Same beats; the car brakes 3.0 m/s², TTC 1.79 s; EGO votes REJECT (outside 5–50),
+verdict WARN, no actuator; the haptic alert gets the rider braking after 0.5 s at 8.5 m/s²
+(closest 2.2 m). The heading says AUTO-BRAKE until the verdict, so the result isn't spoiled.
 
 Approved (round 7): beats and timing, tagline. Sound: synthesised (decision 22).
 v2 hook change: Claude's call after the user's "a bit cringe" note; the user to confirm on the next watch.

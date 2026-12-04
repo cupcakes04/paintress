@@ -62,7 +62,7 @@ success:
   - The real CAD parts are recognisable on the motorcycle in the orbit view
   - The scenario is internally consistent with Aras's thresholds (TTC < 2.0 s, 2 m corridor, 5-50 km/h envelope)
   - Smooth on a laptop (about 60 fps); trailer renders to 1080p MP4
-  - "Stretch: a contrast beat at 70 km/h where EGO votes no (2/3), so it warns but doesn't brake"
+  - "Stretch (done, round 11): 70 km/h scenario: EGO rejects (2/3), WARN, rider brakes on the haptic alert"
   - the user would want to show it to someone
 route:
   form: showcase (with mechanism inside it: the three-way vote)

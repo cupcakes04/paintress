@@ -17,13 +17,18 @@ export const BEATS = [
   { id: 'resolve', t0: 26, t1: 31, label: 'Resolve' },
 ];
 
-// ---- scenario (city): real Aras thresholds, internally consistent numbers ----
-const KMH = 32, V0 = KMH / 3.6;          // 8.889 m/s, both vehicles cruising
-const GAP0 = 14.5;                       // bumper to bumper, m
-const A_CAR = 6.2;                       // lead car braking, m/s^2
-const A_BIKE = 4.4;                      // Aras auto-brake, m/s^2 (~0.45 g) → stops 3.0 m short
+// ---- scenarios: real Aras thresholds (TTC < 2.0 s warns; auto-brake only at 5–50 km/h) ----
+export const SCENARIOS = {
+  // 32 km/h: car brakes 6.2 m/s²; at the decision gap 11.4 m, closing 6.2 m/s, TTC 1.84 s.
+  // EGO agrees → auto-brake at 4.4 m/s² (~0.45 g) → stops 3.0 m short.
+  city: { id: 'city', label: 'FCW-03 / CITY', kmh: 32, aCar: 6.2, tauCar: 1.0, autoBrake: true, aBike: 4.4, react: 0 },
+  // 70 km/h: car brakes 3.0 m/s²; at the decision gap 9.6 m, closing 5.4 m/s, TTC 1.79 s.
+  // EGO rejects (outside 5–50) → WARN only; the haptic alert gets the rider braking after
+  // 0.5 s at 8.5 m/s² (hard ABS stop) → closest 2.2 m.
+  highway: { id: 'highway', label: 'FCW-07 / HIGHWAY', kmh: 70, aCar: 3.0, tauCar: 1.8, autoBrake: false, aBike: 8.5, react: 0.5 },
+};
 export const W_DECIDE = 11.5;            // world time of the decision instant
-const W_CAR = W_DECIDE - 1.0;            // car starts braking 1 s earlier → closing 6.2 m/s, gap 11.4 m
+const GAP0 = 14.5;                       // bumper to bumper, m
 const BIKE_HALF = 1.05, CAR_HALF = 2.25;
 
 // ---- helpers ----
@@ -51,15 +56,16 @@ function travelled(w, v0, a, wb) {
 }
 function speed(w, v0, a, wb) { return w <= wb ? v0 : Math.max(0, v0 - a * (w - wb)); }
 
-export function physics(w) {
-  const bikeZ = -travelled(w, V0, A_BIKE, W_DECIDE);
-  const carTrav = travelled(w, V0, A_CAR, W_CAR);
+export function physics(w, sc = SCENARIOS.city) {
+  const V0 = sc.kmh / 3.6, W_CAR = W_DECIDE - sc.tauCar, W_BIKE = W_DECIDE + sc.react;
+  const bikeZ = -travelled(w, V0, sc.aBike, W_BIKE);
+  const carTrav = travelled(w, V0, sc.aCar, W_CAR);
   const carZ = -BIKE_HALF - GAP0 - CAR_HALF - carTrav;   // car centre
-  const vb = speed(w, V0, A_BIKE, W_DECIDE), vc = speed(w, V0, A_CAR, W_CAR);
+  const vb = speed(w, V0, sc.aBike, W_BIKE), vc = speed(w, V0, sc.aCar, W_CAR);
   const gap = (bikeZ - BIKE_HALF) - (carZ + CAR_HALF);
   const closing = vb - vc;
   const ttc = closing > 0.01 ? gap / closing : Infinity;
-  const decelB = w > W_DECIDE && vb > 0 ? A_BIKE : 0;
+  const decelB = w > W_BIKE && vb > 0 ? sc.aBike : 0;
   return { bikeZ, carZ, vb, vc, gap, closing, ttc, kmh: vb * 3.6, carBraking: w > W_CAR && vc > 0,
     bikeBraking: decelB > 0, decelB, traffic: [
       [-3.5, -16 - 10.5 * w], [-3.5, -34 - 10.5 * w], [3.5, -24 - 7.6 * w], [3.5, 20 - 9.0 * w]] };
@@ -102,18 +108,20 @@ function camera(t, ph) {
 }
 
 // ---- panel votes over film time ----
-function votes(t) {
+function votes(t, sc) {
   if (t < 15.6) return { vision: 'standby', radar: 'standby', ego: 'standby' };
   if (t < 26.8) {
-    return { vision: t >= 15.6 ? 'yes' : 'standby', radar: t >= 16.6 ? 'yes' : 'standby', ego: t >= 17.6 ? 'yes' : 'standby' };
+    const ego = sc.kmh >= 5 && sc.kmh <= 50 ? 'yes' : 'no';
+    return { vision: t >= 15.6 ? 'yes' : 'standby', radar: t >= 16.6 ? 'yes' : 'standby', ego: t >= 17.6 ? ego : 'standby' };
   }
   return { vision: 'yes', radar: 'yes', ego: 'yes' };
 }
 
-export function at(t) {
+export function at(t, sc = SCENARIOS.city) {
   t = Math.max(0, Math.min(DUR, t));
   const w = worldTime(t);
-  const ph = physics(w);
+  const ph = physics(w, sc);
+  const dec = physics(W_DECIDE, sc);           // the numbers the panels vote on
   const beat = BEATS.find((b) => t >= b.t0 && t < b.t1) || BEATS[BEATS.length - 1];
   const cam = camera(t, ph);
 
@@ -124,7 +132,7 @@ export function at(t) {
     corridor: t >= 13.7 && t < 26.6 ? smooth(seg(t, 13.7, 14.3)) : 0,
     brakeLights: ph.carBraking || (t >= 13.5 && t < 26) ? 1 : 0,
     pitch: ph.bikeBraking ? 0.035 : 0,           // nose dips under braking
-    actuatorPulse: t >= 22.6 && t < 23.6 ? 1 - seg(t, 22.6, 23.6) : 0,
+    actuatorPulse: sc.autoBrake && t >= 22.6 && t < 23.6 ? 1 - seg(t, 22.6, 23.6) : 0,
     dim: smooth(seg(t, 26.4, 27.4)) * 0.75,
   };
 
@@ -134,10 +142,11 @@ export function at(t) {
   else if (t >= 8 && t < 12) mode = 'parts';
   else if (t >= 19 && t < 23) mode = 'freeze';
   const hud = {
-    mode, t, beat: beat.id, w, ph, votes: votes(t), hook: t < 3,
-    screenTitle: t < 19 ? 'AUTO-BRAKE' : 'ALL CLEAR',
+    mode, t, beat: beat.id, w, ph, dec, sc, votes: votes(t, sc), hook: t < 3,
+    screenTitle: t < 18.3 ? 'AUTO-BRAKE' : t < 19 ? (sc.autoBrake ? 'AUTO-BRAKE' : 'WARN ONLY') : 'ALL CLEAR',   // no spoiler before the verdict
+    decision: sc.autoBrake ? 'BRAKE' : 'WARN',
     flipTimes: { vision: 15.6, radar: 16.6, ego: 17.6 },
-    verdict: t >= 18.3 && t < 27.4 ? 'BRAKE' : t >= 27.4 ? 'CLEAR' : null,
+    verdict: t >= 18.3 && t < 27.4 ? (sc.autoBrake ? 'BRAKE' : 'WARN') : t >= 27.4 ? 'CLEAR' : null,
     verdictT: t >= 27.4 ? 27.4 : 18.3,
     lock: t >= 13.9 && t < 15 ? { t0: 13.9 } : t >= 19 && t < 23 ? { t0: -10 } : null,
     callouts: t >= 8 && t < 12 ? [

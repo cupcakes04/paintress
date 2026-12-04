@@ -24,26 +24,27 @@ const PANELS = {
   radar: { label: 'RADAR·2', chamfer: [[985, 650], [1320, 650], [1385, 715], [1385, 950], [985, 950]], rect: [985, 650, 400, 300], text: [1185, 812], size: 66 },
   ego: { label: 'EGO·3', chamfer: [[1490, 650], [1825, 650], [1825, 950], [1425, 950], [1425, 715]], rect: [1425, 650, 400, 300], text: [1625, 812], size: 66 },
 };
-function panelSub(key, vote, ph) {
+function panelSub(key, vote, h) {
   if (key === 'vision') return vote === 'yes' ? 'CAR · CONF 0.91' : vote === 'contact' ? 'CONTACT' : 'SCANNING';
-  if (key === 'radar') return vote === 'yes' ? `TTC 1.84 s · −6.2 m/s` : 'TRACKING';
-  return vote === 'yes' ? '32 km/h · IN 5–50' : `${Math.round(ph.kmh)} km/h`;
+  if (key === 'radar') return vote === 'yes' ? `TTC ${fmt(h.dec.ttc)} s · −${fmt(h.dec.closing, 1)} m/s` : 'TRACKING';
+  const k = h.sc.kmh;
+  return vote === 'yes' ? `${k} km/h · IN 5–50` : vote === 'no' ? `${k} km/h · OUT 5–50` : `${Math.round(h.ph.kmh)} km/h`;
 }
 function panel(S, key, vote, flipT, h) {
   const p = PANELS[key];
   const fillOf = { yes: S.yes, no: S.no, contact: S.line, standby: 'transparent' };
   const inkOf = { yes: S.onYes, no: S.onYes, contact: S.onYes, standby: S.line };
   const fill = fillOf[vote], ink = inkOf[vote], stroke = vote === 'yes' ? S.yes : vote === 'no' ? S.no : S.line;
-  const k = seg(h.t, flipT, flipT + 0.18);
-  const pop = vote === 'yes' && h.t < flipT + 0.18 ? 1 + 0.07 * (1 - k) : 1;
-  const flash = vote === 'yes' && h.t < flipT + 0.18 ? (1 - k) * 0.85 : 0;
+  const k = seg(h.t, flipT, flipT + 0.18), voted = vote === 'yes' || vote === 'no';
+  const pop = voted && h.t < flipT + 0.18 ? 1 + 0.07 * (1 - k) : 1;
+  const flash = voted && h.t < flipT + 0.18 ? (1 - k) * 0.85 : 0;
   const [tx, ty] = p.text;
   const pts = p.chamfer.map((q) => q.join(',')).join(' ');
   return `<g transform="translate(${tx} ${ty - 20}) scale(${pop}) translate(${-tx} ${-(ty - 20)})">
     <polygon points="${pts}" fill="${fill}" stroke="${stroke}" stroke-width="4"/>
     ${flash ? `<polygon points="${pts}" fill="#ffffff" opacity="${flash.toFixed(3)}"/>` : ''}
     <text x="${tx}" y="${ty}" text-anchor="middle" fill="${ink}" style="font-family:${S.font.label};${fv(112, 850)};font-size:${p.size}px;letter-spacing:2px">${esc(p.label)}</text>
-    <text x="${tx}" y="${ty + 52}" text-anchor="middle" fill="${ink}" style="font-family:${S.font.mono};font-weight:600;font-size:30px">${esc(panelSub(key, vote, h.ph))}</text>
+    <text x="${tx}" y="${ty + 52}" text-anchor="middle" fill="${ink}" style="font-family:${S.font.mono};font-weight:600;font-size:30px">${esc(panelSub(key, vote, h))}</text>
     <text x="${p.rect[0] + (key === 'ego' ? 90 : 22)}" y="${p.rect[1] + 40}" fill="${ink}" style="font-family:${S.font.mono};font-weight:700;font-size:22px;letter-spacing:3px">${{ yes: 'AGREE', no: 'REJECT', contact: 'ALERT', standby: 'STANDBY' }[vote]}</text>
   </g>`;
 }
@@ -97,7 +98,7 @@ function footer(S, h) {
 }
 function readouts(h) {
   const ph = h.ph;
-  return [['SCENARIO', 'FCW-03 / CITY'], ['LEAD', `CAR #07  ${fmt(ph.gap, 1)} m`],
+  return [['SCENARIO', h.sc.label], ['LEAD', `CAR #07  ${fmt(ph.gap, 1)} m`],
     ['TTC', `${fmt(ph.ttc)} s  (< 2.00)`], ['EGO', `${Math.round(ph.kmh)} km/h  LEAN 2°`], ['PRIORITY', 'A--']];
 }
 
@@ -126,7 +127,7 @@ function screenMode(S, h) {
 function driveMode(S, h) {
   const ph = h.ph, threat = h.t >= 13.5;
   const ttcCol = Number.isFinite(ph.ttc) && ph.ttc < 2.5 ? S.no : S.text;
-  let out = `<text x="70" y="86" fill="${S.line}" style="font-family:${S.font.mono};font-weight:700;font-size:24px;letter-spacing:4px">ARAS // ${h.hook ? esc(roll('SYSTEM ONLINE · SENSORS 5/5', h.t, 0.4, 0.03)) : h.t >= 25.2 ? 'STOPPED · GAP HELD' : h.t >= 23 ? 'AUTO-BRAKE ENGAGED' : threat ? 'FORWARD COLLISION RISK' : 'MONITORING'}</text>
+  let out = `<text x="70" y="86" fill="${S.line}" style="font-family:${S.font.mono};font-weight:700;font-size:24px;letter-spacing:4px">ARAS // ${h.hook ? esc(roll('SYSTEM ONLINE · SENSORS 5/5', h.t, 0.4, 0.03)) : h.t >= 25.2 && h.ph.vb < 0.1 ? 'STOPPED · GAP HELD' : h.t >= 23 ? (h.sc.autoBrake ? 'AUTO-BRAKE ENGAGED' : 'WARNING · RIDER BRAKING') : threat ? 'FORWARD COLLISION RISK' : 'MONITORING'}</text>
     <line x1="70" y1="100" x2="560" y2="100" stroke="${S.line}" stroke-width="2"/>
     <g opacity="${h.hook ? seg(h.t, 2.1, 2.7).toFixed(3) : 1}">
     <rect x="1090" y="836" width="760" height="150" fill="rgba(0,0,0,0.78)" stroke="${S.line}" stroke-opacity="0.6" stroke-width="1.5"/>
@@ -141,7 +142,7 @@ function driveMode(S, h) {
     </g>`;
   if (h.lock && h.leadRect) out += lockOn(S, h.leadRect, 'VISION·1 LOCK · CAR', h.t, h.lock.t0);
   if (h.t >= 23 && h.t < 26) {
-    out += verdict(S, 'BRAKE', 3, h.t, 23.0);
+    out += verdict(S, h.decision, h.sc.autoBrake ? 3 : 2, h.t, 23.0);
     if (h.haptic !== null) {
       for (const g of ['gripL', 'gripR']) {
         const a = h.anchors?.[g]; if (!a) continue;
@@ -180,8 +181,8 @@ function partsMode(S, h) {
   return out + footer(S, h);
 }
 function freezeMode(S, h) {
-  return `${titleBlock(S, 'AUTO-BRAKE', readouts(h))}
-    ${verdict(S, 'BRAKE', 3, h.t, h.verdictT)}
+  return `${titleBlock(S, h.sc.autoBrake ? 'AUTO-BRAKE' : 'WARN ONLY', readouts(h))}
+    ${verdict(S, h.decision, h.sc.autoBrake ? 3 : 2, h.t, h.verdictT)}
     ${cluster(S, h)}
     ${lockOn(S, h.leadRect, 'VISION·1 LOCK · CAR', h.t, -10)}
     ${footer(S, h)}`;

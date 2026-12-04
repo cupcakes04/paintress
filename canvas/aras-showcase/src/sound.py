@@ -9,11 +9,15 @@ Inputs (git-ignored, see notes.md → Credits): assets/audio/sfx/fs-*.mp3 (Frees
 shotcraft's sfx-source.py), assets/audio/bgm/house-vibez.mp3 (Mixkit free licence).
 Times are film time and must match src/timeline.js.
 """
-import json, subprocess, wave
+import json, subprocess, sys, wave
 from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
+# scenario (must match timeline.js SCENARIOS): uv run --with numpy python src/sound.py [city|highway]
+SC = {"city": dict(kmh=32, aBike=4.4, react=0.0, auto=True),
+      "highway": dict(kmh=70, aBike=8.5, react=0.5, auto=False)}[sys.argv[1] if len(sys.argv) > 1 else "city"]
+SCN = sys.argv[1] if len(sys.argv) > 1 else "city"
 SR, DUR = 48000, 31.0
 N = int(SR * DUR)
 
@@ -82,7 +86,8 @@ ride = tf < 23.0
 bed[ride] = 0.15 * read_at(ENG, 13.0 + np.maximum(W[ride] + 3.0, 0))          # cruise section, tape-stops with the world
 bed[ride] *= np.interp(tf[ride], [0, 1.2, 14.2, 14.8], [0, 1, 1, 0])
 # braking: engine pitch falls with speed (rate ∝ speed, floor 0.55), then idle
-wb = np.clip(W - 11.5, 0, None); v = np.clip(1 - 4.4 * wb / 8.889, 0, 1)
+V0 = SC["kmh"] / 3.6
+wb = np.clip(W - (11.5 + SC["react"]), 0, None); v = np.clip(1 - SC["aBike"] * wb / V0, 0, 1)
 brake = (tf >= 22.6) & (tf < 26.0)
 rate = 0.55 + 0.45 * v[brake]
 pos = 20.0 + np.cumsum(rate) / SR
@@ -104,16 +109,23 @@ cue(14.05, "423798", 0.55, "VISION lock-on brackets fly in, mid-flight (whoosh B
 cue(14.23, "278205", 1.20, "brackets bite (switch)")
 cue(15.00, "879272", 0.80, "hard cut to the vote screen (impact)")
 for k, at in enumerate([15.6, 16.6, 17.6]):
+    if k == 2 and not SC["auto"]:
+        cue(at, "558238", 0.55, "panel 3 REJECTS: EGO outside 5–50 km/h (heavy impact)")
+        cue(at, "778444", 0.85, "panel 3 relay")
+        continue
     cue(at, "778444" if k % 2 == 0 else "278205", 0.85, f"panel {k + 1} flips to AGREE (relay)")
     cue(at, "879272", 0.30, f"panel {k + 1} weight (impact, low)")
 cue(18.30, "859482", 0.45, "riser lands on the verdict")
-cue(18.30, "558238", 0.65, "verdict BRAKE stamps (impact)")
+cue(18.30, "558238", 0.65, "verdict BRAKE stamps (impact)" if SC["auto"] else "verdict WARN stamps (impact)")
 cue(19.65, "423798", 0.35, "freeze orbit swings out, mid-move (whoosh B)")
 cue(22.35, "486234", 0.35, "freeze orbit swings back, mid-move (whoosh A)")
 cue(23.00, "859482", 0.40, "riser into time resuming")
 cue(23.00, "879272", 0.70, "brake: impact, music drop")
-cue(23.00, "264592", 0.60, "brake actuator fires (servo motor)")
-cue(23.05, "536769", 0.55, "motorcycle tyres scrub under braking")
+if SC["auto"]:
+    cue(23.00, "264592", 0.60, "brake actuator fires (servo motor)")
+    cue(23.05, "536769", 0.55, "motorcycle tyres scrub under braking")
+else:
+    cue(23.45, "536769", 0.60, "rider brakes after 0.5 s: tyres")
 for k in range(7):
     cue(22.8 + 0.35 * k + 0.17, "642314", 0.50 - 0.02 * k, f"haptic pulse {k + 1}, left+right grips (vibration motor)")
 cue(26.70, "423798", 0.45, "crane pull-back, mid-move (whoosh B)")
@@ -125,10 +137,11 @@ cue(28.10, "428073", 0.40, "title ARAS lands (sub drop)", length=2.4)
 syn = np.zeros(N)
 # FCW: diegetic. Aras's real speaker plays a forward-collision warning; shotcraft §3.3 allows a
 # system tone when the film portrays a system alert. Kept short and dry.
-for k in range(4):
+fcw_times = [14.0 + 0.2 * k for k in range(4)] + ([] if SC["auto"] else [22.8 + 0.2 * k for k in range(8)])
+for k, at in enumerate(fcw_times):
     f = 1000 if k % 2 == 0 else 1250; d = 0.09
     s = np.sin(2 * np.pi * f * ta(d)) * np.minimum(ta(d) / 0.004, 1) * np.exp(-ta(d) / 0.05)
-    put(syn, s, 14.0 + 0.2 * k, 0.16)
+    put(syn, s, at, 0.16)
 # freeze bed: a low drone while time is stopped (19.0–23.0)
 t = ta(4.0)
 drone = (np.sin(2 * np.pi * 55 * t) + 0.6 * np.sin(2 * np.pi * 82.4 * t)) * np.interp(t, [0, 0.5, 3.4, 4.0], [0, 1, 1, 0])
@@ -138,7 +151,8 @@ put(syn, drone[: int(4.0 * SR)], 15.0, 0.07)
 t = ta(1.6)
 sh = sum(np.sin(2 * np.pi * f * t + p) for f, p in [(2093, 0), (2637, 1), (3136, 2), (4186, 3)]) / 4
 sh *= np.minimum(t / 0.05, 1) * np.exp(-t / 0.45)
-put(syn, sh, 18.40, 0.10); put(syn, sh, 28.20, 0.10)
+if SC["auto"]: put(syn, sh, 18.40, 0.10)   # no sparkle on a WARN verdict
+put(syn, sh, 28.20, 0.10)
 
 
 def finish(buf):
@@ -157,9 +171,10 @@ def write(name, x):
 
 
 fx = sfx + bed + syn
-write("aras_mix.wav", finish(fx + 0.60 * music))
-write("aras_mix_nobgm.wav", finish(fx))
-(ROOT / "assets" / "audio" / "cue-sheet.json").write_text(json.dumps(sorted(CUES), indent=1))
+suffix = "" if SCN == "city" else f"_{SCN}"
+write(f"aras_mix{suffix}.wav", finish(fx + 0.60 * music))
+write(f"aras_mix{suffix}_nobgm.wav", finish(fx))
+(ROOT / "assets" / "audio" / f"cue-sheet{suffix}.json").write_text(json.dumps(sorted(CUES), indent=1))
 print(len(CUES), "cues")
 def sec_db(x, a, b):
     seg = x[int(a * SR):int(b * SR)]; return 20 * np.log10(np.sqrt(np.mean(seg ** 2)) + 1e-9)

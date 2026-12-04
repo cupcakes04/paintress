@@ -1,15 +1,16 @@
 // Player. ?style=magi|aras|holo  ?t=<sec> start time  ?capture=1 (no UI, paused; driven by window.__setT)
-// Keys: space play/pause · ←/→ ±1 s · 1–8 jump to beat · o free orbit camera · m mute
+// Keys: space play/pause · ←/→ ±1 s · 1–8 jump to beat · o free orbit camera · m mute · h city/highway
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { STYLES } from './styles.js';
 import { buildScene } from './scene.js';
 import { hudSVG } from './hud.js';
-import { at, DUR, BEATS } from './timeline.js';
+import { at, DUR, BEATS, SCENARIOS } from './timeline.js';
 
 const q = new URLSearchParams(location.search);
 const S = STYLES[q.get('style') || 'magi'];
 const capture = q.has('capture');
+const SC = SCENARIOS[q.get('scenario') || 'city'];
 const W = 1920, H = 1080;
 
 function fit() {
@@ -31,7 +32,7 @@ orbit.enabled = false;
 const v = (a) => new THREE.Vector3(a[0], a[1], a[2]);
 
 function apply(t) {
-  const s = at(t);
+  const s = at(t, SC);
   // world
   bike.position.set(0, 0, s.ph.bikeZ);
   bike.rotation.x = -s.scene.pitch;
@@ -68,7 +69,7 @@ function apply(t) {
 // ---------- player UI ----------
 let t = q.has('t') ? +q.get('t') : 0, playing = false, last = performance.now();
 // sound (src/sound.py: Freesound CC0 Foley + Mixkit music + a few synthesised cues). The picture clock leads; audio is re-synced when it drifts.
-const audio = capture ? null : new Audio('../assets/audio/aras_mix.wav');
+const audio = capture ? null : new Audio(SC.id === 'city' ? '../assets/audio/aras_mix.wav' : `../assets/audio/aras_mix_${SC.id}.wav`);
 let muted = false;
 function seekAudio() { if (audio) audio.currentTime = t; }
 function setPlaying(p) {
@@ -82,6 +83,9 @@ else {
   const bar = document.getElementById('scrub'), tl = document.getElementById('time'), btn = document.getElementById('play');
   document.getElementById('marks').innerHTML = BEATS.map((b, i) => `<span style="left:${(b.t0 / DUR) * 100}%">${i + 1} ${b.label}</span>`).join('');
   bar.max = DUR; bar.step = 0.01;
+  const scn = document.getElementById('scn');
+  scn.textContent = SC.id === 'city' ? 'Try 70 km/h (h)' : 'Back to 32 km/h (h)';
+  scn.addEventListener('click', () => { const u = new URL(location.href); u.searchParams.set('scenario', SC.id === 'city' ? 'highway' : 'city'); location.href = u.href; });
   bar.addEventListener('input', () => { t = +bar.value; setPlaying(false); });
   btn.addEventListener('click', () => setPlaying(!playing));
   addEventListener('keydown', (e) => {
@@ -89,12 +93,13 @@ else {
     if (e.code === 'ArrowRight') { t = Math.min(DUR, t + 1); seekAudio(); }
     if (e.code === 'ArrowLeft') { t = Math.max(0, t - 1); seekAudio(); }
     if (e.key >= '1' && e.key <= '8') { t = BEATS[+e.key - 1].t0; seekAudio(); }
+    if (e.key === 'h') { const u = new URL(location.href); u.searchParams.set('scenario', SC.id === 'city' ? 'highway' : 'city'); location.href = u.href; }
     if (e.key === 'm') { muted = !muted; if (muted) audio.pause(); else if (playing) setPlaying(true); }
     if (e.key === 'o') { orbit.enabled = !orbit.enabled; camera.clearViewOffset(); camera.updateProjectionMatrix(); }
   });
   setInterval(() => {
     bar.value = t; btn.textContent = playing ? 'Pause' : 'Play ▶';
-    document.getElementById('time').textContent = `${t.toFixed(2)} / ${DUR.toFixed(2)} s${muted ? '  · muted' : ''}${orbit.enabled ? '  · free orbit' : ''}`;
+    document.getElementById('time').textContent = `${SC.kmh} km/h · ${t.toFixed(2)} / ${DUR.toFixed(2)} s${muted ? '  · muted' : ''}${orbit.enabled ? '  · free orbit' : ''}`;
   }, 50);
 }
 function loop(now) {

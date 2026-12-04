@@ -168,6 +168,16 @@ private jobs, decision 25). Shot-card checks (S) compare against the cards' para
 | Q sharpness, framing, shake, light | ✓ native 1080p SVG text; shake only on the brake pulse; bloom subtle |
 | Q transitions | deliberate: hard cuts (Eva grammar); the hook's scan is the in-medium transition Lemo asks for |
 
+**Round 11: 70 km/h scenario + packaging test**
+- `SCENARIOS` in `timeline.js` (city / highway); physics, votes, verdict, HUD text, actuator and
+  sound all derive from it. City output unchanged (regression frames + identical loudness profile).
+- Highway: car 3.0 m/s², τ 1.8 s → decision gap 9.64 m, closing 5.4 m/s, TTC 1.79 s; EGO rejects;
+  rider reacts 0.5 s, brakes 8.5 m/s² → closest 2.24 m; bike stops at w = 14.29 (t ≈ 25.7).
+- Sound: `src/sound.py highway` → `aras_mix_highway.wav`: no servo; heavy impact on the reject;
+  FCW keeps sounding while the rider brakes; no sparkle on WARN.
+- Review catch: the highway heading said "WARN ONLY" before EGO voted (spoiler); now it stays
+  "AUTO-BRAKE" until the verdict.
+
 ## Credits
 
 - "Motorcycle" by Poly by Google, https://poly.pizza/m/dse64pqMKAR, CC-BY 3.0

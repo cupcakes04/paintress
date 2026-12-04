@@ -28,8 +28,9 @@ const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
 page.on('pageerror', (e) => console.error('[pageerror]', e.message));
 page.on('console', (m) => { if (m.type() === 'error') console.error('[page]', m.text()); });
 
+const SCN = process.env.SCENARIO || 'city';
 async function open(style) {
-  await page.goto(`http://localhost:5173/src/index.html?style=${style}&capture=1`);
+  await page.goto(`http://localhost:5173/src/index.html?style=${style}&capture=1&scenario=${SCN}`);
   await page.waitForFunction(() => window.__ready === true, null, { timeout: 90000 });
 }
 async function shoot(t, file) {
