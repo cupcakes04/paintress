@@ -209,6 +209,44 @@ def gold_flow(seed, n, Lr, wr, bendr):
 VARIANTS["h_flow_fine"] = gold_flow(7, 52, (30, 120), (2.5, 6), (8, 36))
 VARIANTS["i_flow_bold"] = gold_flow(12, 24, (70, 200), (5, 11), (20, 70))
 
+# J/K: red STRIPES (long flowing ribbons in the pen's wake) over a cold background taken from
+# reference 1's atmosphere (navy glow + white halo arc). The character itself is never drawn.
+HALO_DEFS = """<radialGradient id="coldglow" cx="0.36" cy="0.34" r="0.62"><stop offset="0" stop-color="#26376e"/><stop offset="0.5" stop-color="#0f1630"/><stop offset="1" stop-color="#040508"/></radialGradient>"""
+
+
+def stripes(seed, n, width, spread, lift):
+    """parallel-ish ribbons following the pen, offset to its lower-right, curling away at the top"""
+    r = random.Random(seed); out = []
+    reds = ["#e0283c", "#c0182e", "#ff4a3a", "#a3122a"]
+    sx, sy = 866 - 214, 186 - 812; m = math.hypot(sx, sy); sx, sy = sx / m, sy / m
+    nx, ny = -sy, sx
+    for i in range(n):
+        o = 105 + i * spread + r.uniform(-6, 6)                     # stacked just outside the pen's edge
+        u0, u1 = r.uniform(0.02, 0.25), r.uniform(0.75, 0.98)
+        L = (u1 - u0) * math.hypot(866 - 214, 186 - 812)
+        x0 = 214 + (866 - 214) * u0 + nx * o; y0 = 812 + (186 - 812) * u0 + ny * o
+        a = math.radians(r.uniform(-4, 6))
+        dx, dy = sx * math.cos(a) + nx * math.sin(a), sy * math.cos(a) + ny * math.sin(a)
+        out.append(streak(x0, y0, math.atan2(-dy, dx), L, lift * (1 + 0.3 * i), width * r.uniform(0.75, 1.1),
+                          reds[i % len(reds)], r.uniform(0.75, 0.95), i == n - 1))
+    return "\n".join(out)
+
+
+def halo_stripes(seed, n, width, spread, lift):
+    return svg(f"""
+<circle cx="390" cy="360" r="300" fill="none" stroke="#dfe8ff" stroke-width="18" opacity="0.55" filter="url(#glow)" stroke-dasharray="1300 700" transform="rotate(150 390 360)"/>
+<circle cx="390" cy="360" r="300" fill="none" stroke="#9fb6ff" stroke-width="60" opacity="0.12" filter="url(#softglow)"/>
+{drips(3, 14, "#c9d6ff", 0.22)}
+{stripes(seed, n, width, spread, lift)}
+<path d="{WIDE}" fill="#ff9a2a" opacity="0.6" filter="url(#softglow)"/>
+<path d="{WIDE}" fill="url(#gold)" filter="url(#rough)"/>
+<path d="M 300 790 C 460 610, 630 440, 840 226" fill="none" stroke="#ffffff" stroke-width="30" stroke-linecap="round" filter="url(#glow)"/>
+{sparks(5, 22, ["#ffd27a", "#ff9a2a", "#ffffff"])}""", "url(#coldglow)").replace("<defs>", "<defs>" + FLOW_DEFS + HALO_DEFS, 1)
+
+
+VARIANTS["j_halo_stripes"] = halo_stripes(3, 5, 12, 30, 30)
+VARIANTS["k_halo_ribbons"] = halo_stripes(8, 3, 20, 44, -40)
+
 for name, s in VARIANTS.items():
     (OUT / f"{name}.html").write_text(f'<!DOCTYPE html><html><body style="margin:0;background:transparent">{s}</body></html>')
     print("wrote", OUT / f"{name}.html")
