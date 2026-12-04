@@ -54,8 +54,9 @@ shows two or three variants for you to pick. It never asks you to choose a font 
 | Backend: `manim` | tested (`dev/tests/manim/main.py`): install, data-driven scene, renders, previews |
 | Blender (via blender-mcp) | asset stage working (setup: `dev/setup-blender-mcp.md`) |
 | Other backends | stubs, listed in the routing table |
-| Styles | one default (a job-specific look stays in its Brief until reused) |
-| Recipes | none yet; two candidates from aras-showcase awaiting a decision |
+| Recipes | `showcase--web-interactive--decision-timeline` |
+| Style packs | `default`, `phosphor-hazard` |
+| Known gaps | `dev/unproven.md` |
 
 ## Install (local, while developing)
 
@@ -74,6 +75,7 @@ plugin/                the plugin itself; the only folder that gets installed
   .claude-plugin/      plugin manifest
   skills/paintress/    the plugin's single skill: core, backends, styles, recipes
 canvas/                the maintainer's own jobs (not shipped)
+showcase/              finished pieces, self-contained (not shipped)
 dev/                   decisions, setup guides, scripts (not shipped)
 vendor/                git submodules: engine and skill sources, for reference only
                        (not needed to use the plugin, see vendor/README.md)

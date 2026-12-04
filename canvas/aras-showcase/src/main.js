@@ -12,6 +12,8 @@ const S = STYLES[q.get('style') || 'magi'];
 const capture = q.has('capture');
 const SC = SCENARIOS[q.get('scenario') || 'city'];
 const W = 1920, H = 1080;
+const ASSETS = window.ARAS_ASSETS || '../assets/';     // the showcase build sets './'
+const AUDIO_EXT = window.ARAS_AUDIO_EXT || 'wav';
 
 function fit() {
   const avail = innerHeight - (capture ? 0 : 56);
@@ -21,7 +23,7 @@ function fit() {
 addEventListener('resize', fit); fit();
 
 await Promise.all([document.fonts.load("900 40px 'SerifC'"), document.fonts.load("900 40px 'ArchivoV'"), document.fonts.load("600 40px 'Mono'")]);
-const world = await buildScene(S, { width: W, height: H, canvas: document.getElementById('gl'), assetBase: '../assets/' });
+const world = await buildScene(S, { width: W, height: H, canvas: document.getElementById('gl'), assetBase: ASSETS });
 const { camera, bike, lead, traffic, corridor } = world;
 const fx = document.getElementById('fx'), hudEl = document.getElementById('hud'), dimEl = document.getElementById('dim');
 const scan = S.scanlines > 0 ? `repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 2px, rgba(0,0,0,${S.scanlines * 3}) 2px 3px),` : '';
@@ -69,7 +71,7 @@ function apply(t) {
 // ---------- player UI ----------
 let t = q.has('t') ? +q.get('t') : 0, playing = false, last = performance.now();
 // sound (src/sound.py: Freesound CC0 Foley + Mixkit music + a few synthesised cues). The picture clock leads; audio is re-synced when it drifts.
-const audio = capture ? null : new Audio(SC.id === 'city' ? '../assets/audio/aras_mix.wav' : `../assets/audio/aras_mix_${SC.id}.wav`);
+const audio = capture ? null : new Audio(`${ASSETS}audio/aras_mix${SC.id === 'city' ? '' : '_' + SC.id}.${AUDIO_EXT}`);
 let muted = false;
 function seekAudio() { if (audio) audio.currentTime = t; }
 function setPlaying(p) {

@@ -203,7 +203,8 @@ private jobs, decision 25). Shot-card checks (S) compare against the cards' para
 
 ## Promote?
 
-Candidates, **awaiting the user's agreement** (learn.md: promote only what the user agrees to):
+**Decided (round 12):** 1 promoted, 2 not promoted (lessons kept in the kit index), 3 promoted as
+`phosphor-hazard`. Original candidates:
 1. Recipe `showcase--web-interactive--decision-timeline`: two-clock timeline (film vs world),
    HUD modes as a pure SVG function, scan-in hook via clipping plane, frame-exact capture
    (`__setT` + Playwright) → trailer, sound on the same clock (tape-stop). Minimal `src/` without assets.

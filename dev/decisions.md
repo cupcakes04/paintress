@@ -7,6 +7,9 @@ Newest first. Each entry: what was decided, why, and who decided.
 
 | # | Decision | Why | By |
 |---|---|---|---|
+| 31 | Dev docs: `dev/setup-plugin.md` (maintainer works in the IDE here, local scope; release checklist; trigger test), `dev/unproven.md` (claims no job has exercised). | Keep the workflow and the gaps visible. | user |
+| 30 | Promoted: recipe `showcase--web-interactive--decision-timeline` (minimal, tested skeleton) and style pack `phosphor-hazard`. Not promoted: the Blender rider recipe (its lessons live in the kit index). | First job's learning carried forward deliberately. | user |
+| 29 | `showcase/<job>/`: finished pieces, self-contained (`build.sh` bundles the player with only its assets). Videos and the web build are git-ignored (size; music licence covers use in video, not redistribution). | A place to see results that doesn't depend on job internals. | user (folder), Claude (contents) |
 | 28 | Manim backend tested with a committed fixture (`dev/tests/manim/main.py`); `manim.md` fixed: uv + `--media_dir` commands, font registration (silent fallback otherwise), duration-aware contact sheet, measured timings. | Backends should be proven by a run, not described from memory. | user ("can test") |
 | 27 | Plugin lives in **`plugin/`**; the marketplace points at `./plugin`. Icon added. | Installing from the repo root copied 1.3 GB (vendor/, canvas/) into every install; now 144 KB. Tested: validate passes, install works, the skill auto-triggers on a plain request (headless, plan mode, $0.30). | Claude (found in the packaging test the user asked for) |
 | 26 | **Kit plan** at routing: `deep` / `outs` / `not_used` (with reasons) in the Brief; revisit on failure. | Can't read every tool up front, but the depth decision should be explicit, with fallbacks named. | user |

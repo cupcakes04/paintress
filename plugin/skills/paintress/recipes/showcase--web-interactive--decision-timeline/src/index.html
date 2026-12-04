@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>decision timeline</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}#stage{position:relative;width:1920px;height:1080px;transform-origin:0 0}#gl,#hud{position:absolute;inset:0;width:1920px;height:1080px}</style>
+<script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js" } }</script>
+</head><body><div id="stage"><canvas id="gl"></canvas><div id="hud"></div></div>
+<script>const f=()=>{const s=Math.min(innerWidth/1920,innerHeight/1080);document.getElementById('stage').style.transform=`scale(${s})`};addEventListener('resize',f);addEventListener('DOMContentLoaded',f)</script>
+<script type="module" src="./main.js"></script></body></html>

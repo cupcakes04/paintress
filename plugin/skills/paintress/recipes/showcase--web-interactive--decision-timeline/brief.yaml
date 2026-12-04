@@ -1,0 +1,12 @@
+# Recipe brief: from aras-showcase (canvas/aras-showcase), generalised.
+takeaway: >
+  Several independent checks watch a situation; only when all agree does the system act.
+audience: { who: "the maker, peers, or a jury", knows: "the domain, not the internals" }
+venue: { where: "web, then video", duration_or_size: "~30 s, 16:9", interaction: "scrub, orbit" }
+truth: illustrative          # scripted, but consistent with the system's real thresholds
+route:
+  form: "showcase, with a mechanism inside (the vote)"
+  backend: "web-interactive (three.js + SVG HUD), trailer by frame capture"
+kit:
+  deep: [three.js, "Blender via blender-mcp (models)", "video-shotcraft rules + cards", "lemo DIRECTOR", librosa]
+  outs: [remotion]
