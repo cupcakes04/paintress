@@ -4,7 +4,7 @@ takeaway: >
   Aras is three independent minds (vision, radar, ego-motion) watching the road;
   when all three agree a collision is coming, the motorcycle brakes itself.
 audience:
-  who: nicholas only (first end-to-end test of Paintress)
+  who: user only (first end-to-end test of Paintress)
   knows: everything about Aras
 venue:
   where: web, then video
@@ -31,7 +31,7 @@ assets:
     status: todo
   - need: real prototype footage (bicycle)
     source: provide
-    status: not used        # trailer stays pure renders (nicholas, round 3)
+    status: not used        # trailer stays pure renders (user, round 3)
   - need: look reference
     source: provide
     status: ready           # assets/refs/eva-magi-screen.png
@@ -63,7 +63,7 @@ success:
   - The scenario is internally consistent with Aras's thresholds (TTC < 2.0 s, 2 m corridor, 5-50 km/h envelope)
   - Smooth on a laptop (about 60 fps); trailer renders to 1080p MP4
   - "Stretch: a contrast beat at 70 km/h where EGO votes no (2/3), so it warns but doesn't brake"
-  - nicholas would want to show it to someone
+  - the user would want to show it to someone
 route:
   form: showcase (with mechanism inside it: the three-way vote)
   backend: web-interactive (three.js scene + HTML/CSS HUD overlay), then trailer via capture + ffmpeg

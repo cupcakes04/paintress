@@ -17,7 +17,8 @@ Claude Code (WSL) ──stdio──▶ MCP server: uvx mcp-for-blender (WSL)
 ```
 
 WSL must be in **mirrored networking** so WSL's `localhost` is Windows' `localhost`.
-Check: `wslinfo --networking-mode` → `mirrored`. If it says `nat`, add to
+Check: `wslinfo --networking-mode`. If it says `mirrored` (it did on this machine), skip
+the rest of this paragraph; no restart is needed. Only if it says `nat`, add to
 `C:\Users\<you>\.wslconfig`:
 
 ```ini
@@ -50,8 +51,12 @@ Done by Claude (from WSL):
 
 Done by you, in Blender:
 
-4. **Enable the add-on**: Edit → Preferences → Add-ons → search "MCP for Blender" →
-   tick **Interface: MCP for Blender**.
+4. **Restart Blender, then enable the add-on**: Edit → Preferences → Add-ons → search
+   "MCP for Blender" → tick **Interface: MCP for Blender**.
+   If you get *"Add-on not loaded: blender_mcp, cause: No module named 'blender_mcp'"*: the
+   `scripts/addons` folder was created while Blender was running, and Blender only adds it
+   to its import path at startup. Fully quit and reopen Blender. If it persists: Add-ons →
+   ⌄ menu (top right) → **Install from Disk…** → pick `blender_mcp.py` from that folder.
 5. **Start it**: in the 3D viewport press `N` → **MCP for Blender** tab → tick
    **Poly Haven** (CC0, no key) → **Start MCP Server**. Leave Bind Address on `localhost`.
 6. *(Optional, recommended)* **Poly Pizza** (~10k low-poly models, good for stylised
@@ -74,7 +79,7 @@ In a new Claude Code session, the `blender` tools should be listed; ask for
 ## Exporting into the repo
 
 Blender (Windows) can write straight into the WSL filesystem:
-`\\wsl.localhost\Ubuntu\home\nic\projects\paintress\canvas\<job>\assets\...`
+`\\wsl.localhost\Ubuntu\home\<you>\projects\paintress\canvas\<job>\assets\...`
 Export glTF binary (`.glb`) for three.js.
 
 ## Safety and licences

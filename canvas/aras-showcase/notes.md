@@ -3,7 +3,7 @@
 ## Intake log
 
 **Round 1** (2026-12-04)
-- Audience: nicholas only. Purpose: test Paintress end to end.
+- Audience: user only. Purpose: test Paintress end to end.
 - Takeaway: C (showcase) chosen over A (how it works) and B (radar vs camera).
 - Truth: illustrative is fine (private).
 - Footage: private use, so the third-party YouTube clip is fine; own demo clips preferred anyway.
@@ -35,7 +35,7 @@
 - **Trailer = capture of the web piece**, not a separate animation, so there's one
   source of truth. Avoids building the Remotion stub just for this.
 
-**Vendor consult** (2026-12-04, prompted by nicholas)
+**Vendor consult** (2026-12-04, prompted by the user)
 - shotcraft `tension-camera-moves` A (bullet-time freeze orbit) → signature shot at the vote lock.
 - shotcraft `fui-hud-moves` (reticle lock-on, ≤2 per film) → VISION locking the lead car.
 - shotcraft aesthetic rules R1, R3, Q4, Q5, Q7, Q11 → hold ≥1 s, slow by default, one glow per shot, one hero in the opening, object close-up grammar, min text height.
@@ -58,13 +58,13 @@ rendered lighter than bg (clear colour → scene.background), bloom blew out the
 Known, deferred to the build: the procedural bike is blocky and reads a bit dirt-bike;
 rear radar and black-box placement floats off the tail; no rider.
 
-**Pick (round 4):** A. nicholas asked why a rider would be hand-coded when vendors exist →
+**Pick (round 4):** A. The user asked why a rider would be hand-coded when vendors exist →
 kit check rule added (decision 18). Finding: blender-mcp can source (Poly Haven,
 Sketchfab, Poly Pizza) or generate (Meshy, Tripo, Rodin, Hunyuan) a motorcycle and
 rider, but Blender isn't installed here. Decision pending: set up Blender, or a code
 mannequin, or no rider.
 
-**Round 5:** (a) Blender route. Blender 5.3 installed by nicholas; add-on + MCP server set up
+**Round 5:** (a) Blender route. Blender 5.3 installed by the user; add-on + MCP server set up
 (`dev/setup-blender-mcp.md`). Next: source a motorcycle + rider (Poly Pizza / Poly Haven),
 export GLB into `assets/models/`, render in style A edges. Record model credits here.
 
