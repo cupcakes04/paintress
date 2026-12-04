@@ -1,4 +1,4 @@
-# showcase/
+# portrait/
 
 Finished pieces from `canvas/` jobs, packaged to be watched or opened on their own.
 Each folder is rebuilt from its job by a `build.sh`; heavy or licence-bound media

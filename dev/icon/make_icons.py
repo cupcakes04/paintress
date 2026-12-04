@@ -92,6 +92,30 @@ VARIANTS = {
 {flecks(21, 34, ["#d0263a", "#8a3bd1", "#5a0f24"])}''', "url(#cream)"),
 }
 
+# merged B + C (the user liked both): crimson paint under a blazing gold stroke of light
+GOLD = "M 262 786 C 410 606, 590 418, 838 214 C 752 360, 590 560, 340 800 Z"
+CRIMSON_BG = """<radialGradient id="oxblood" cx="0.55" cy="0.45" r="0.8"><stop offset="0" stop-color="#4a0d1c"/><stop offset="0.55" stop-color="#1c0509"/><stop offset="1" stop-color="#050204"/></radialGradient>
+<radialGradient id="litcanvas" cx="0.42" cy="0.38" r="0.85"><stop offset="0" stop-color="#fff6e6"/><stop offset="0.55" stop-color="#f1cfb2"/><stop offset="1" stop-color="#9a5a44"/></radialGradient>"""
+
+
+def merged(bg, hatch, hatch_op, ember_cols, fleck_cols, glow_col, glow_op):
+    return svg(f"""
+{''.join(f'<path d="M {x} 150 L {x - 260} 900" stroke="{hatch}" stroke-width="2" opacity="{hatch_op}"/>' for x in range(260, 1160, 46))}
+<g transform="translate(-58 58)">
+  <path d="{STRANDS[1]}" fill="url(#crimson)" opacity="0.8" filter="url(#rough)"/>
+  <path d="{RIBBON}" fill="url(#crimson)" filter="url(#rough)"/>
+  <path d="{STRANDS[0]}" fill="#6a1028" opacity="0.65" filter="url(#rough)"/>
+</g>
+<path d="{GOLD}" fill="{glow_col}" opacity="{glow_op}" filter="url(#softglow)"/>
+<path d="{GOLD}" fill="url(#gold)" filter="url(#rough)"/>
+<path d="M 318 760 C 460 600, 620 450, 812 250" fill="none" stroke="#ffffff" stroke-width="20" stroke-linecap="round" filter="url(#glow)"/>
+{sparks(5, 64, ember_cols)}
+{flecks(21, 30, fleck_cols)}""", bg).replace("<defs>", "<defs>" + CRIMSON_BG, 1)
+
+
+VARIANTS["d_merged_dark"] = merged("url(#oxblood)", "#7a3a2a", 0.22, ["#ffd27a", "#ff9a2a", "#ffffff", "#ff5a4a"], ["#d0263a", "#8a3bd1", "#ffb35a"], "#ff9a2a", 0.55)
+VARIANTS["e_merged_lit"] = merged("url(#litcanvas)", "#b97a5e", 0.35, ["#e0701a", "#c0301e", "#ffffff", "#ffb020"], ["#d0263a", "#8a3bd1", "#5a0f24"], "#ffb347", 0.45)
+
 for name, s in VARIANTS.items():
     (OUT / f"{name}.html").write_text(f'<!DOCTYPE html><html><body style="margin:0;background:transparent">{s}</body></html>')
     print("wrote", OUT / f"{name}.html")

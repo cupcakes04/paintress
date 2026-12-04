@@ -7,6 +7,7 @@ Newest first. Each entry: what was decided, why, and who decided.
 
 | # | Decision | Why | By |
 |---|---|---|---|
+| 32 | `showcase/` renamed **`portrait/`**. | The user's name for the folder of finished pieces. | user |
 | 31 | Dev docs: `dev/setup-plugin.md` (maintainer works in the IDE here, local scope; release checklist; trigger test), `dev/unproven.md` (claims no job has exercised). | Keep the workflow and the gaps visible. | user |
 | 30 | Promoted: recipe `showcase--web-interactive--decision-timeline` (minimal, tested skeleton) and style pack `phosphor-hazard`. Not promoted: the Blender rider recipe (its lessons live in the kit index). | First job's learning carried forward deliberately. | user |
 | 29 | `showcase/<job>/`: finished pieces, self-contained (`build.sh` bundles the player with only its assets). Videos and the web build are git-ignored (size; music licence covers use in video, not redistribution). | A place to see results that doesn't depend on job internals. | user (folder), Claude (contents) |
