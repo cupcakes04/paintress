@@ -1,12 +1,13 @@
 {
   "name": "paintress",
+  "description": "Paintress: turn what you want someone to understand into a visual, in any medium.",
   "owner": {
     "name": "nicholas"
   },
   "plugins": [
     {
       "name": "paintress",
-      "source": "./",
+      "source": "./plugin",
       "description": "Turn what you want someone to understand into a visual, in any medium."
     }
   ]

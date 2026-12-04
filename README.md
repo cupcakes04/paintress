@@ -49,7 +49,7 @@ shows two or three variants for you to pick. It never asks you to choose a font 
 
 | Piece | State |
 |---|---|
-| Core pipeline (`skills/paintress/`) | v1, tested end to end on one real job (`canvas/aras-showcase/`) |
+| Core pipeline (`plugin/skills/paintress/`) | v1, tested end to end on one real job (`canvas/aras-showcase/`) |
 | Backend: `web-interactive` | used: 3D showcase + frame-captured trailer |
 | Backend: `manim` | draft, untested |
 | Blender (via blender-mcp) | asset stage working (setup: `dev/setup-blender-mcp.md`) |
@@ -69,8 +69,12 @@ Then ask for a visual in plain words, or invoke the skill directly.
 ## Repo layout
 
 ```
-.claude-plugin/        plugin + marketplace manifests
-skills/paintress/      the plugin's single skill: core, backends, styles, recipes
+.claude-plugin/        marketplace manifest (points at plugin/)
+plugin/                the plugin itself; the only folder that gets installed
+  .claude-plugin/      plugin manifest
+  skills/paintress/    the plugin's single skill: core, backends, styles, recipes
+canvas/                the maintainer's own jobs (not shipped)
+dev/                   decisions, setup guides, scripts (not shipped)
 vendor/                git submodules: engine and skill sources, for reference only
                        (not needed to use the plugin, see vendor/README.md)
 ```

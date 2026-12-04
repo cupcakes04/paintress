@@ -1,6 +1,7 @@
 # Working on Paintress
 
-This repo is a Claude Code plugin. The product is `skills/paintress/`; read its
+This repo is a Claude Code plugin marketplace; the plugin is `plugin/` and the product is
+`plugin/skills/paintress/`; read its
 `SKILL.md` first. Decisions and open questions are in `dev/decisions.md`: read it
 at the start of a session and update it whenever something is decided. Project state
 lives in this repo, not in Claude's memory.

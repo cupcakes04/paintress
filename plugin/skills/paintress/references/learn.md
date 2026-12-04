@@ -27,7 +27,7 @@ recipes/<form>--<backend>--<short-name>/
 
 ## Where recipes go
 
-- While developing Paintress: into `skills/paintress/recipes/` in this repo, by PR or commit.
+- While developing Paintress: into `plugin/skills/paintress/recipes/` in this repo, by PR or commit.
 - In someone else's project: into `<project>/paintress/recipes/`. Paintress checks
   both locations at step 6.
 

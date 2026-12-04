@@ -7,6 +7,7 @@ Newest first. Each entry: what was decided, why, and who decided.
 
 | # | Decision | Why | By |
 |---|---|---|---|
+| 27 | Plugin lives in **`plugin/`**; the marketplace points at `./plugin`. Icon added. | Installing from the repo root copied 1.3 GB (vendor/, canvas/) into every install; now 144 KB. Tested: validate passes, install works, the skill auto-triggers on a plain request (headless, plan mode, $0.30). | Claude (found in the packaging test the user asked for) |
 | 26 | **Kit plan** at routing: `deep` / `outs` / `not_used` (with reasons) in the Brief; revisit on failure. | Can't read every tool up front, but the depth decision should be explicit, with fallbacks named. | user |
 | 25 | Independent (clean-context) reviewer: **not required for private jobs**; offer it for jobs that ship or go public. Self-review is always labelled as such. | Cost vs value; vendor checklists still run as self-review. | user |
 | 24 | aras-showcase sound v2: Freesound CC0 Foley + Mixkit music on a librosa beat grid, music/engine tape-stop on the world clock; synthesis only with a stated reason. | v1 broke shotcraft S1/S4. | user ("redo"), Claude (craft) |
