@@ -150,6 +150,65 @@ def gold_petals(seed, n, big):
 VARIANTS["f_petals_trail"] = gold_petals(31, 30, False)
 VARIANTS["g_petals_bold"] = gold_petals(44, 9, True)
 
+# H/I: wider gold pen on black, red "flow" streaks (tapered, curved slivers carried away
+# by a flow; not shapes). User direction: high contrast like the black-gold reference.
+import math
+WIDE = "M 214 812 C 380 600, 580 392, 866 186 C 790 360, 610 610, 340 866 Z"
+FLOW_DEFS = """<filter id="blur2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2"/></filter>
+<radialGradient id="night2" cx="0.5" cy="0.48" r="0.75"><stop offset="0" stop-color="#17110d"/><stop offset="0.6" stop-color="#080605"/><stop offset="1" stop-color="#010101"/></radialGradient>"""
+
+
+def streak(x0, y0, ang, L, bend, wmax, color, op, blur):
+    """one tapered sliver along a quadratic curve; width ~ sin(pi t)^0.6 (thin ends)"""
+    dx, dy = math.cos(ang), -math.sin(ang)
+    x2, y2 = x0 + dx * L, y0 + dy * L
+    cx, cy = (x0 + x2) / 2 - dy * bend, (y0 + y2) / 2 + dx * bend       # control point off the chord
+    left, right = [], []
+    for i in range(13):
+        t = i / 12
+        px = (1 - t) ** 2 * x0 + 2 * (1 - t) * t * cx + t * t * x2
+        py = (1 - t) ** 2 * y0 + 2 * (1 - t) * t * cy + t * t * y2
+        tx = 2 * (1 - t) * (cx - x0) + 2 * t * (x2 - cx); ty = 2 * (1 - t) * (cy - y0) + 2 * t * (y2 - cy)
+        n = math.hypot(tx, ty) or 1; nx, ny = -ty / n, tx / n
+        w = wmax * (math.sin(math.pi * t) ** 0.6) * (1 - 0.35 * t)           # heavier at the head
+        left.append((px + nx * w, py + ny * w)); right.append((px - nx * w, py - ny * w))
+    pts = left + right[::-1]
+    d = "M " + " L ".join(f"{x:.1f} {y:.1f}" for x, y in pts) + " Z"
+    return f'<path d="{d}" fill="{color}" opacity="{op:.2f}"{" filter=\"url(#blur2)\"" if blur else ""}/>'
+
+
+def flow(seed, n, Lr, wr, bendr, off=(50, 230)):
+    """streaks start beside the pen (lower-right side, in the dark) and flow along it while peeling away"""
+    r = random.Random(seed); out = []
+    reds = ["#e0283c", "#c0182e", "#ff4a3a", "#8e0f22", "#ff6a4a"]
+    sx, sy = 866 - 214, 186 - 812; m = math.hypot(sx, sy); sx, sy = sx / m, sy / m   # along the pen (screen coords)
+    nx, ny = -sy, sx                                                                 # normal → lower-right
+    for _ in range(n):
+        u = r.uniform(0.08, 0.95)
+        bx, by = 214 + (866 - 214) * u, 812 + (186 - 812) * u
+        o = r.uniform(*off) * (1 if r.random() < 0.85 else -0.5)                     # most on the dark side
+        x0, y0 = bx + nx * o, by + ny * o
+        a = math.radians(r.uniform(5, 55))                                           # peel away from the pen
+        dx, dy = sx * math.cos(a) + nx * math.sin(a), sy * math.cos(a) + ny * math.sin(a)
+        ang = math.atan2(-dy, dx)
+        L = r.uniform(*Lr); bend = r.uniform(*bendr) * r.choice([1, 1, -1])
+        if not (150 < x0 < 874 and 150 < y0 < 874): continue
+        out.append(streak(x0, y0, ang, L, bend, r.uniform(*wr), r.choice(reds), r.uniform(0.7, 1.0), r.random() < 0.25))
+    return "\n".join(out)
+
+
+def gold_flow(seed, n, Lr, wr, bendr):
+    return svg(f"""
+<path d="{WIDE}" fill="#ff9a2a" opacity="0.6" filter="url(#softglow)"/>
+<path d="{WIDE}" fill="url(#gold)" filter="url(#rough)"/>
+<path d="M 300 790 C 460 610, 630 440, 840 226" fill="none" stroke="#ffffff" stroke-width="30" stroke-linecap="round" filter="url(#glow)"/>
+{sparks(5, 26, ["#ffd27a", "#ff9a2a", "#ffffff"])}
+{flow(seed, n, Lr, wr, bendr)}""", "url(#night2)").replace("<defs>", "<defs>" + FLOW_DEFS, 1)
+
+
+VARIANTS["h_flow_fine"] = gold_flow(7, 52, (30, 120), (2.5, 6), (8, 36))
+VARIANTS["i_flow_bold"] = gold_flow(12, 24, (70, 200), (5, 11), (20, 70))
+
 for name, s in VARIANTS.items():
     (OUT / f"{name}.html").write_text(f'<!DOCTYPE html><html><body style="margin:0;background:transparent">{s}</body></html>')
     print("wrote", OUT / f"{name}.html")

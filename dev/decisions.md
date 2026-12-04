@@ -7,6 +7,8 @@ Newest first. Each entry: what was decided, why, and who decided.
 
 | # | Decision | Why | By |
 |---|---|---|---|
+| 34 | **Portrait videos are committed** (finals only, ~14 MB each). | The user wants the finals in the repo; music licence covers use inside a video. | user |
+| 34 | **Portrait stays git-ignored** (briefly committed, then reversed). Default for future large jobs too: finals live on disk; the repo keeps sources, notes and build scripts. | Keep the public repo light. | user |
 | 33 | No top-level `portrait/`: each job has **`canvas/<job>/portrait/`** with the finals only (e.g. MP4s); builds stay in `out/`, the build script in the job. Skill's job-folder layout gained `portrait/`. Videos git-ignored by default. | One self-contained place per job; no duplicated build output. | user |
 | 32 | `showcase/` renamed **`portrait/`**. | The user's name for the folder of finished pieces. | user |
 | 31 | Dev docs: `dev/setup-plugin.md` (maintainer works in the IDE here, local scope; release checklist; trigger test), `dev/unproven.md` (claims no job has exercised). | Keep the workflow and the gaps visible. | user |
