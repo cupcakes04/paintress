@@ -179,7 +179,9 @@ private jobs, decision 25). Shot-card checks (S) compare against the cards' para
   "AUTO-BRAKE" until the verdict.
 
 **Round 12-13: portrait + icon**
-- Finals: `portrait/aras_trailer.mp4`, `portrait/aras_trailer_nobgm.mp4`.
+- Finals (on disk only, git-ignored): `portrait/aras_trailer.mp4`, `portrait/aras_trailer_nobgm.mp4`,
+  `portrait/aras_trailer_70kmh.mp4`, `portrait/aras_trailer_70kmh_nobgm.mp4` (each 31 s, 1080p30,
+  peak −1.2 dB, AAC offset measured 0 samples).
 - `build.sh` (in this job) → `out/web/` (self-contained interactive player, tested in both
   scenarios) + `out/posters/`. Serve: `python3 -m http.server 8000 --directory out/web`.
 
