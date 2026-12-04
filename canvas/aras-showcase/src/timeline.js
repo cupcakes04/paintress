@@ -5,7 +5,7 @@
 // time w (physics) slows to a stop at the decision instant, stays frozen through the
 // vote screen and the freeze orbit, then resumes into the brake.
 
-export const DUR = 29;
+export const DUR = 31;
 export const BEATS = [
   { id: 'hook', t0: 0, t1: 3, label: 'Hook' },
   { id: 'ride', t0: 3, t1: 8, label: 'Ride' },
@@ -14,7 +14,7 @@ export const BEATS = [
   { id: 'vote', t0: 15, t1: 19, label: 'Vote' },
   { id: 'freeze', t0: 19, t1: 23, label: 'Freeze' },
   { id: 'brake', t0: 23, t1: 26, label: 'Brake' },
-  { id: 'resolve', t0: 26, t1: 29, label: 'Resolve' },
+  { id: 'resolve', t0: 26, t1: 31, label: 'Resolve' },
 ];
 
 // ---- scenario (city): real Aras thresholds, internally consistent numbers ----
@@ -35,7 +35,7 @@ const seg = (t, t0, t1) => clamp01((t - t0) / (t1 - t0));
 
 // world clock: speed 1 until 14.2, ramps to 0 by 14.8, 0 until 22.6, ramps to 1 by 23.2
 export function worldTime(t) {
-  if (t < 3) return 0;
+  if (t < 3) return t - 3;                 // already riding during the hook
   if (t <= 14.2) return t - 3;
   if (t <= 14.8) { const u = t - 14.2; return 11.2 + u - (u * u) / 1.2; }
   if (t <= 22.6) return 11.5;
@@ -66,7 +66,7 @@ export function physics(w) {
 }
 
 // ---- camera per beat (positions relative to the bike) ----
-const CHASE_A = [3.8, 2.7, 8.2], CHASE_B = [2.9, 2.0, 5.8], CHASE_C = [2.6, 1.9, 5.2];
+const HOOK = [6.0, 4.2, 14.0], CHASE_A = [3.8, 2.7, 8.2], CHASE_B = [2.9, 2.0, 5.8], CHASE_C = [2.6, 1.9, 5.2];
 const LOOK_CHASE = [-0.2, 0.8, -5];
 const KEY_POS = [2.95, 2.05, 5.9], KEY_LOOK = [-0.1, 0.8, -4.0];   // the approved key frame
 
@@ -74,7 +74,9 @@ function camera(t, ph) {
   const B = [0, 0, ph.bikeZ];
   const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
   let pos, look, fov = 32, offset = null, shake = 0;
-  if (t < 8) {
+  if (t < 3) {                               // hook: wide, high, pushing in as the scan draws the world
+    pos = lerp3(HOOK, CHASE_A, smooth(seg(t, 0, 3))); look = LOOK_CHASE;
+  } else if (t < 8) {
     pos = lerp3(CHASE_A, CHASE_B, smooth(seg(t, 3, 8))); look = LOOK_CHASE;
   } else if (t < 12) {                       // low orbit around the bike (move 2)
     const k = smooth(seg(t, 8, 12));
@@ -101,10 +103,6 @@ function camera(t, ph) {
 
 // ---- panel votes over film time ----
 function votes(t) {
-  if (t < 3) {                                   // hook: standby, VISION flashes "contact"
-    const blink = t > 1.0 && Math.floor((t - 1.0) / 0.25) % 2 === 0;
-    return { vision: blink ? 'contact' : 'standby', radar: 'standby', ego: 'standby' };
-  }
   if (t < 15.6) return { vision: 'standby', radar: 'standby', ego: 'standby' };
   if (t < 26.8) {
     return { vision: t >= 15.6 ? 'yes' : 'standby', radar: t >= 16.6 ? 'yes' : 'standby', ego: t >= 17.6 ? 'yes' : 'standby' };
@@ -121,7 +119,8 @@ export function at(t) {
 
   // what the 3D scene shows
   const scene = {
-    visible: !(t < 3 || (t >= 15 && t < 19) || t >= 27.4),
+    visible: !((t >= 15 && t < 19) || t >= 27.4),
+    scan: t < 2.6 ? lerp(1.6, -48, smooth(seg(t, 0.1, 2.6))) : null,   // scan plane, metres ahead of the bike (+ = behind)
     corridor: t >= 13.7 && t < 26.6 ? smooth(seg(t, 13.7, 14.3)) : 0,
     brakeLights: ph.carBraking || (t >= 13.5 && t < 26) ? 1 : 0,
     pitch: ph.bikeBraking ? 0.035 : 0,           // nose dips under braking
@@ -131,12 +130,12 @@ export function at(t) {
 
   // HUD
   let mode = 'drive';
-  if (t < 3 || (t >= 15 && t < 19) || t >= 27.4) mode = 'screen';
+  if ((t >= 15 && t < 19) || t >= 27.4) mode = 'screen';
   else if (t >= 8 && t < 12) mode = 'parts';
   else if (t >= 19 && t < 23) mode = 'freeze';
   const hud = {
-    mode, t, beat: beat.id, w, ph, votes: votes(t),
-    screenTitle: t < 3 ? 'MONITOR' : t < 19 ? 'AUTO-BRAKE' : 'ALL CLEAR',
+    mode, t, beat: beat.id, w, ph, votes: votes(t), hook: t < 3,
+    screenTitle: t < 19 ? 'AUTO-BRAKE' : 'ALL CLEAR',
     flipTimes: { vision: 15.6, radar: 16.6, ego: 17.6 },
     verdict: t >= 18.3 && t < 27.4 ? 'BRAKE' : t >= 27.4 ? 'CLEAR' : null,
     verdictT: t >= 27.4 ? 27.4 : 18.3,

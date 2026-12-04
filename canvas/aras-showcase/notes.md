@@ -104,6 +104,22 @@ Lessons (recipe candidates):
 View it: `cd canvas/aras-showcase && python3 -m http.server 8000`, then open
 http://localhost:8000/src/index.html (WSL mirrored networking: the Windows browser works).
 
+**Round 9: review of the first draft.** The user: pacing ok; the hook felt "a bit cringe" on
+first watch, better on rewatch; the end card looked cut off.
+- Diagnosis, hook: it opened on an unexplained UI panel flashing CONTACT, so the viewer
+  had to decode an interface before knowing the subject. Lemo: the hook is the subject,
+  no logo reveal before anything happens. Now a scan-in of the world around the moving
+  bike; the three-panel screen's first appearance is saved for the vote (bigger reveal).
+- Diagnosis, end card: the tagline was still scrambling when the loop restarted, and the
+  card held only ~0.5 s (shotcraft R1 wants ≥1 s). Now 31 s, the tagline resolves in
+  0.45 s and holds ~2 s; the stage is centred in the window.
+- Sound: synthesised in `src/sfx.py` (uv + numpy) → `assets/audio/aras_sfx.wav`: pad bed,
+  scan sweep, callout ticks, FCW two-tone, lock-on click, rising flip beeps, verdict stamp,
+  time-stop ring, brake thump + clack, haptic buzz every 0.35 s (matching the rings), title hit.
+  First mix had the title hit dominating, so it was rebalanced. Not yet listened to by a human.
+- Player: picture clock leads, audio re-synced on drift > 80 ms (audio-as-master stalled
+  headless and while loading). `m` mutes.
+
 ## Credits
 
 - "Motorcycle" by Poly by Google, https://poly.pizza/m/dse64pqMKAR, CC-BY 3.0

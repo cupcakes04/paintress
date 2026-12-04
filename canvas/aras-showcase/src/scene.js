@@ -144,12 +144,28 @@ export async function buildScene(S, { width, height, canvas, assetBase }) {
     return { x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) };
   }
 
+  // scan-in (hook): everything is clipped to z >= scan plane; a lit plane marks the front
+  renderer.localClippingEnabled = true;
+  const clip = new THREE.Plane(new THREE.Vector3(0, 0, 1), 1e6);
+  scene.traverse((o) => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
+    for (const m of ms) m.clippingPlanes = [clip]; });
+  const scanG = new THREE.Group(); scanG.visible = false; scene.add(scanG);
+  const sw = 13, sh = 2.6;
+  scanG.add(new THREE.Mesh(new THREE.PlaneGeometry(sw, sh), new THREE.MeshBasicMaterial({ color: S.hw, transparent: true, opacity: 0.025, side: THREE.DoubleSide, depthWrite: false, fog: false })));
+  scanG.children[0].position.y = sh / 2;
+  const sl = new THREE.BufferGeometry(); sl.setAttribute('position', new THREE.Float32BufferAttribute([-sw / 2, 0, 0, sw / 2, 0, 0, -sw / 2, sh, 0, sw / 2, sh, 0, -sw / 2, 0, 0, -sw / 2, sh, 0, sw / 2, 0, 0, sw / 2, sh, 0], 3));
+  scanG.add(new THREE.LineSegments(sl, new THREE.LineBasicMaterial({ color: S.hw, fog: false })));
+  function setScan(z) {
+    if (z === null) { clip.constant = 1e6; scanG.visible = false; return; }
+    clip.constant = -z; scanG.visible = true; scanG.position.z = z;
+  }
+
   // world point → 1920x1080 screen point (respects any view offset in the projection)
   function project(v) {
     const p = v.clone().project(camera);
     return { x: (p.x + 1) / 2 * width, y: (1 - p.y) / 2 * height, behind: p.z > 1 };
   }
 
-  return { renderer, scene, camera, composer, bike, lead, traffic, corridor: corr, screenRect, project,
+  return { renderer, scene, camera, composer, bike, lead, traffic, corridor: corr, screenRect, project, setScan,
     render: () => composer.render() };
 }

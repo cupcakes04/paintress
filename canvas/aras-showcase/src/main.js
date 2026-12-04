@@ -1,5 +1,5 @@
 // Player. ?style=magi|aras|holo  ?t=<sec> start time  ?capture=1 (no UI, paused; driven by window.__setT)
-// Keys: space play/pause · ←/→ ±1 s · 1–8 jump to beat · o free orbit camera
+// Keys: space play/pause · ←/→ ±1 s · 1–8 jump to beat · o free orbit camera · m mute
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { STYLES } from './styles.js';
@@ -13,8 +13,9 @@ const capture = q.has('capture');
 const W = 1920, H = 1080;
 
 function fit() {
-  const s = Math.min(innerWidth / W, (innerHeight - (capture ? 0 : 56)) / H);
-  document.getElementById('stage').style.transform = `scale(${s})`;
+  const avail = innerHeight - (capture ? 0 : 56);
+  const s = Math.min(innerWidth / W, avail / H);
+  document.getElementById('stage').style.transform = `translate(${(innerWidth - W * s) / 2}px, ${(avail - H * s) / 2}px) scale(${s})`;
 }
 addEventListener('resize', fit); fit();
 
@@ -37,6 +38,7 @@ function apply(t) {
   lead.position.set(0, 0, s.ph.carZ);
   lead.userData.brakeMat.opacity = s.scene.brakeLights ? 0.95 : 0;
   s.ph.traffic.forEach(([x, z], i) => traffic[i].position.set(x, 0, z));
+  world.setScan(s.scene.scan === null ? null : s.ph.bikeZ + s.scene.scan);
   corridor.position.z = s.ph.bikeZ;
   corridor.visible = s.scene.corridor > 0;
   corridor.scale.z = Math.max(0.001, s.scene.corridor);
@@ -64,33 +66,48 @@ function apply(t) {
 }
 
 // ---------- player UI ----------
-let t = q.has('t') ? +q.get('t') : 0, playing = !capture, last = performance.now();
+let t = q.has('t') ? +q.get('t') : 0, playing = false, last = performance.now();
+// sound (synthesised, src/sfx.py). The picture clock leads; audio is re-synced when it drifts.
+const audio = capture ? null : new Audio('../assets/audio/aras_sfx.wav');
+let muted = false;
+function seekAudio() { if (audio) audio.currentTime = t; }
+function setPlaying(p) {
+  playing = p;
+  if (!audio) return;
+  if (p && !muted) { seekAudio(); audio.play().catch(() => {}); } else audio.pause();
+}
 const ui = document.getElementById('ui');
 if (capture) ui.remove();
 else {
   const bar = document.getElementById('scrub'), tl = document.getElementById('time'), btn = document.getElementById('play');
   document.getElementById('marks').innerHTML = BEATS.map((b, i) => `<span style="left:${(b.t0 / DUR) * 100}%">${i + 1} ${b.label}</span>`).join('');
   bar.max = DUR; bar.step = 0.01;
-  bar.addEventListener('input', () => { t = +bar.value; playing = false; });
-  btn.addEventListener('click', () => { playing = !playing; });
+  bar.addEventListener('input', () => { t = +bar.value; setPlaying(false); });
+  btn.addEventListener('click', () => setPlaying(!playing));
   addEventListener('keydown', (e) => {
-    if (e.code === 'Space') { playing = !playing; e.preventDefault(); }
-    if (e.code === 'ArrowRight') t = Math.min(DUR, t + 1);
-    if (e.code === 'ArrowLeft') t = Math.max(0, t - 1);
-    if (e.key >= '1' && e.key <= '8') t = BEATS[+e.key - 1].t0;
+    if (e.code === 'Space') { setPlaying(!playing); e.preventDefault(); }
+    if (e.code === 'ArrowRight') { t = Math.min(DUR, t + 1); seekAudio(); }
+    if (e.code === 'ArrowLeft') { t = Math.max(0, t - 1); seekAudio(); }
+    if (e.key >= '1' && e.key <= '8') { t = BEATS[+e.key - 1].t0; seekAudio(); }
+    if (e.key === 'm') { muted = !muted; if (muted) audio.pause(); else if (playing) setPlaying(true); }
     if (e.key === 'o') { orbit.enabled = !orbit.enabled; camera.clearViewOffset(); camera.updateProjectionMatrix(); }
   });
   setInterval(() => {
-    bar.value = t; btn.textContent = playing ? 'Pause' : 'Play';
-    document.getElementById('time').textContent = `${t.toFixed(2)} / ${DUR}.00 s${orbit.enabled ? '  · free orbit (o)' : ''}`;
+    bar.value = t; btn.textContent = playing ? 'Pause' : 'Play ▶';
+    document.getElementById('time').textContent = `${t.toFixed(2)} / ${DUR.toFixed(2)} s${muted ? '  · muted' : ''}${orbit.enabled ? '  · free orbit' : ''}`;
   }, 50);
 }
 function loop(now) {
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
-  if (playing) { t += dt; if (t > DUR) t = 0; }
+  if (playing) {
+    t += dt;                                                         // picture clock leads
+    if (audio && !muted && !audio.paused && Math.abs(audio.currentTime - t) > 0.08) audio.currentTime = t;  // audio follows
+    if (t >= DUR - 0.01) { t = 0; seekAudio(); if (audio && !muted) audio.play().catch(() => {}); }
+  }
   apply(t);
   requestAnimationFrame(loop);
 }
 if (capture) { window.__setT = (x) => { apply(x); return true; }; apply(t); }
 else requestAnimationFrame(loop);
+window.__DUR = DUR;
 window.__ready = true;

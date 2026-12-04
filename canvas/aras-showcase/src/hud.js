@@ -93,7 +93,7 @@ function lockOn(S, r, label, t, t0) {
 function footer(S, h) {
   return `<line x1="70" y1="1020" x2="1850" y2="1020" stroke="${S.line}" stroke-opacity="0.5" stroke-width="1.5"/>
     <text x="70" y="1052" fill="${S.text}" fill-opacity="0.8" style="font-family:${S.font.mono};font-weight:600;font-size:22px;letter-spacing:3px">ARAS // ADVANCED RIDER ASSISTANCE SYSTEM</text>
-    <text x="1850" y="1052" text-anchor="end" fill="${S.text}" fill-opacity="0.8" style="font-family:${S.font.mono};font-weight:600;font-size:22px;letter-spacing:3px">T+${fmt(h.w)} s</text>`;
+    <text x="1850" y="1052" text-anchor="end" fill="${S.text}" fill-opacity="0.8" style="font-family:${S.font.mono};font-weight:600;font-size:22px;letter-spacing:3px">T${h.w < 0 ? '−' : '+'}${fmt(Math.abs(h.w))} s</text>`;
 }
 function readouts(h) {
   const ph = h.ph;
@@ -104,8 +104,7 @@ function readouts(h) {
 // ---------- modes ----------
 function screenMode(S, h) {
   const nYes = Object.values(h.votes).filter((v) => v === 'yes').length;
-  const lines = h.t < 3 ? [['STATUS', 'ARMED'], ['SENSORS', 'CAM · RADAR ×2 · GNSS · IMU'], ['PRIORITY', 'A--']]
-    : h.t < 19 ? readouts(h) : [['GAP', `${fmt(h.ph.gap, 1)} m  HELD`], ['EGO', '0 km/h'], ['PRIORITY', '—']];
+  const lines = h.t < 19 ? readouts(h) : [['GAP', `${fmt(h.ph.gap, 1)} m  HELD`], ['EGO', '0 km/h'], ['PRIORITY', '—']];
   const end = h.title;
   const fade = end ? 1 - seg(h.t, end.t0, end.t0 + 0.35) : 1;
   let out = `<rect width="${W}" height="${H}" fill="${S.bg}"/>
@@ -118,7 +117,7 @@ function screenMode(S, h) {
     const k = seg(h.t, end.t0, end.t0 + 0.35);
     out += `<g opacity="${k.toFixed(3)}">
       <text x="960" y="610" text-anchor="middle" fill="${S.line}" style="font-family:${S.font.heading};${fv(62.5, 900)};font-size:260px;letter-spacing:10px">ARAS</text>
-      <text x="960" y="690" text-anchor="middle" fill="${S.text}" style="font-family:${S.font.label};${fv(115, 800)};font-size:40px;letter-spacing:12px">${esc(roll('THREE MINDS. ONE DECISION.', h.t, end.t0 + 0.2, 0.03))}</text>
+      <text x="960" y="690" text-anchor="middle" fill="${S.text}" style="font-family:${S.font.label};${fv(115, 800)};font-size:40px;letter-spacing:12px">${esc(roll('THREE MINDS. ONE DECISION.', h.t, end.t0 + 0.15, 0.016))}</text>
       <text x="960" y="985" text-anchor="middle" fill="${S.text}" fill-opacity="0.55" style="font-family:${S.font.mono};font-size:16px;letter-spacing:1px">Models: "Motorcycle" by Poly by Google · "Helmet" by CreativeTechLab (CC-BY 3.0, poly.pizza) · "Animated Human" by Quaternius (CC0)</text>
     </g>`;
   }
@@ -127,8 +126,9 @@ function screenMode(S, h) {
 function driveMode(S, h) {
   const ph = h.ph, threat = h.t >= 13.5;
   const ttcCol = Number.isFinite(ph.ttc) && ph.ttc < 2.5 ? S.no : S.text;
-  let out = `<text x="70" y="86" fill="${S.line}" style="font-family:${S.font.mono};font-weight:700;font-size:24px;letter-spacing:4px">ARAS // ${h.t >= 25.2 ? 'STOPPED · GAP HELD' : h.t >= 23 ? 'AUTO-BRAKE ENGAGED' : threat ? 'FORWARD COLLISION RISK' : 'MONITORING'}</text>
+  let out = `<text x="70" y="86" fill="${S.line}" style="font-family:${S.font.mono};font-weight:700;font-size:24px;letter-spacing:4px">ARAS // ${h.hook ? esc(roll('SYSTEM ONLINE · SENSORS 5/5', h.t, 0.4, 0.03)) : h.t >= 25.2 ? 'STOPPED · GAP HELD' : h.t >= 23 ? 'AUTO-BRAKE ENGAGED' : threat ? 'FORWARD COLLISION RISK' : 'MONITORING'}</text>
     <line x1="70" y1="100" x2="560" y2="100" stroke="${S.line}" stroke-width="2"/>
+    <g opacity="${h.hook ? seg(h.t, 2.1, 2.7).toFixed(3) : 1}">
     <rect x="1090" y="836" width="760" height="150" fill="rgba(0,0,0,0.78)" stroke="${S.line}" stroke-opacity="0.6" stroke-width="1.5"/>
     <g style="font-family:${S.font.mono};font-weight:600">
       <text x="1116" y="876" fill="${S.text}" font-size="24" letter-spacing="3">EGO</text>
@@ -137,6 +137,7 @@ function driveMode(S, h) {
       <text x="1376" y="954" fill="${S.text}" style="font-family:${S.font.label};${fv(100, 850)};font-size:72px">${fmt(ph.gap, 1)}<tspan font-size="28" dx="10">m</tspan></text>
       <text x="1616" y="876" fill="${S.text}" font-size="24" letter-spacing="3">TTC</text>
       <text x="1616" y="954" fill="${ttcCol}" style="font-family:${S.font.label};${fv(100, 850)};font-size:72px">${Number.isFinite(ph.ttc) && ph.ttc < 60 ? fmt(ph.ttc) : '—'}<tspan font-size="28" dx="10">s</tspan></text>
+    </g>
     </g>`;
   if (h.lock && h.leadRect) out += lockOn(S, h.leadRect, 'VISION·1 LOCK · CAR', h.t, h.lock.t0);
   if (h.t >= 23 && h.t < 26) {

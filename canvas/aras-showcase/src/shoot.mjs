@@ -13,7 +13,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
 const [mode = 'keyframes', ...rest] = process.argv.slice(2);
 
-const KEY = [1.6, 5.5, 9.0, 11.6, 14.1, 15.8, 17.9, 18.6, 20.6, 22.0, 23.4, 24.6, 26.9, 28.6];
+const KEY = [0.8, 1.7, 5.5, 9.0, 11.6, 14.1, 15.8, 17.9, 18.6, 20.6, 22.0, 23.4, 24.6, 26.9, 28.6, 30.5];
 
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.ttf': 'font/ttf', '.png': 'image/png', '.json': 'application/json' };
 const server = http.createServer((req, res) => {
@@ -59,7 +59,7 @@ if (mode === 'keyframes' || mode === 'frames') {
   const style = rest[0] || 'magi', fps = +(rest[1] || 30);
   const out = path.join(root, 'out', 'video', 'frames'); fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
   await open(style);
-  const n = Math.round(29 * fps);
+  const n = Math.round((await page.evaluate(() => window.__DUR)) * fps);
   for (let i = 0; i <= n; i++) {
     await shoot(i / fps, path.join(out, `f${String(i).padStart(5, '0')}.png`));
     if (i % fps === 0) console.log(`frame ${i}/${n}`);
