@@ -1,0 +1,70 @@
+id: aras-showcase
+status: brief approved; style variants next
+takeaway: >
+  Aras is three independent minds (vision, radar, ego-motion) watching the road;
+  when all three agree a collision is coming, the motorcycle brakes itself.
+audience:
+  who: nicholas only (first end-to-end test of Paintress)
+  knows: everything about Aras
+venue:
+  where: web, then video
+  duration_or_size: web ~25 s scrubbable scenario, 16:9; trailer 30-45 s, 1080p MP4
+  interaction: explore (orbit camera, scrub timeline) on web; none in trailer
+truth: illustrative       # scripted scenario, but internally consistent with Aras's real thresholds
+data:
+  - name: thresholds
+    description: >
+      from Aras README/report: TTC_THRESHOLD 2.0 s, LANE_HALF_WIDTH 1.0 m (2 m corridor),
+      auto-brake envelope 5-50 km/h, track confirm 3 hits @ 20 Hz, radar alpha 0.3
+  - name: class_dimensions
+    path: assets/aras/config.yaml
+    description: object sizes used by the real dashboard
+assets:
+  - need: Aras hardware (black box, radar/camera mounts, actuator casing)
+    source: provide
+    status: ready           # assets/cad/*.stl
+  - need: motorcycle
+    source: generate        # stylised, procedural; must fit the schematic look
+    status: todo
+  - need: other road users (lead car, background traffic)
+    source: generate
+    status: todo
+  - need: real prototype footage (bicycle)
+    source: provide
+    status: not used        # trailer stays pure renders (nicholas, round 3)
+  - need: look reference
+    source: provide
+    status: ready           # assets/refs/eva-magi-screen.png
+style:
+  references:
+    - "Evangelion: the MAGI three-computer decision screen (assets/refs/eva-magi-screen.png)"
+  qualities:
+    - palette: true black; luminous phosphor green for approve/active fills; hazard orange for lines, rules, headings; red for reject/danger
+    - light: CRT glow and bloom on lit panels; slight scanline texture
+    - shape: chamfered (cut-corner) panels, thick connector bars, double rules under headings
+    - type: English only. Heavy condensed serif headings (standing in for the Mincho kanji); heavy all-caps grotesque panel labels with "·N" indices; condensed terminal readouts (CODE:/FILE:/PRIORITY:)
+    - composition: three panels arranged in a triangle around a central label; dense data in corners
+    - motion: hard cuts, blink-on, panel state flips (green/red) with a stamped verdict
+    - mood: clinical, tense, procedural
+  borrow_boundary: >
+    Qualities only. No MAGI / NERV names or logos, no Melchior/Balthasar/Casper, no
+    frames copied from the show. Own labels: VISION·1, RADAR·2, EGO·3, centre "ARAS".
+  chosen: A (magi): faithful; src/styles.js STYLES.magi
+  pack: none yet         # promote to a pack only if picked again in a later job
+constraints:
+  effort: polish
+  other:
+    - web piece is one folder that opens locally (no server needed if possible)
+    - trailer captured from the web piece (deterministic frame capture + ffmpeg), not hand-animated separately
+success:
+  - The opening frame reads as a finished product, not a student prototype (no debug text, one consistent type and colour system)
+  - At the brake moment the three-vote panel is the visual centre; you could say "three systems agreed, then it braked" without any caption
+  - The real CAD parts are recognisable on the motorcycle in the orbit view
+  - The scenario is internally consistent with Aras's thresholds (TTC < 2.0 s, 2 m corridor, 5-50 km/h envelope)
+  - Smooth on a laptop (about 60 fps); trailer renders to 1080p MP4
+  - "Stretch: a contrast beat at 70 km/h where EGO votes no (2/3), so it warns but doesn't brake"
+  - nicholas would want to show it to someone
+route:
+  form: showcase (with mechanism inside it: the three-way vote)
+  backend: web-interactive (three.js scene + HTML/CSS HUD overlay), then trailer via capture + ffmpeg
+  runner_up: remotion for the trailer (rejected for now: stub backend, and capture keeps one source of truth)

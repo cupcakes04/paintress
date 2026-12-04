@@ -12,18 +12,20 @@ the *content*. Paintress carries the *craft*.
 
 ## The idea: three layers, cleanly separated
 
-```
- ┌───────────────────────────────────────────────┐
- │  CORE  (the producer)                         │  you work here
- │  intake → brief → route → assets → review     │  questions you can answer:
- │  medium-agnostic, style-agnostic              │  audience, takeaway, data, venue
- └──────────────┬────────────────────────────────┘
-                │  a Brief (one YAML file)
- ┌──────────────▼──────────────┐  ┌──────────────────────────────┐
- │  BACKENDS  (the crew)       │◄─┤  STYLES  (the art department)│
- │  one per medium / engine    │  │  palette, type, motion, mood │
- │  web, manim, remotion, ...  │  │  engine-agnostic tokens      │
- └─────────────────────────────┘  └──────────────────────────────┘
+```mermaid
+flowchart TB
+    CORE["<b>CORE</b> (the producer)<br/>intake → brief → route → assets → review<br/>medium-agnostic, style-agnostic"]
+    NOTE["you work here<br/>questions you can answer:<br/>audience, takeaway, data, venue"]
+
+    BACKENDS["<b>BACKENDS</b> (the crew)<br/>one per medium / engine<br/>web, manim, remotion, ..."]
+    STYLES["<b>STYLES</b> (the art department)<br/>palette, type, motion, mood<br/>engine-agnostic tokens"]
+
+    CORE -- "a Brief (one YAML file)" --> BACKENDS
+    STYLES --> BACKENDS
+    NOTE -.- CORE
+
+    classDef note fill:none,stroke:none,font-style:italic
+    class NOTE note
 ```
 
 - **Core**: asks only what a non-designer can answer: who it's for, what they

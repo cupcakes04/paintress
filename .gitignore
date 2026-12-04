@@ -4,3 +4,7 @@ out/
 __pycache__/
 node_modules/
 .DS_Store
+
+# canvas jobs: keep brief, notes, src; never commit media (size, privacy, third-party rights)
+canvas/*/assets/
+canvas/*/out/

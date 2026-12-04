@@ -1,16 +1,16 @@
 # Working on Paintress
 
 This repo is a Claude Code plugin. The product is `skills/paintress/`; read its
-`SKILL.md` first. Decisions and open questions are in `docs/decisions.md`: read it
+`SKILL.md` first. Decisions and open questions are in `dev/decisions.md`: read it
 at the start of a session and update it whenever something is decided. Project state
 lives in this repo, not in Claude's memory.
 
 ## Roles
 
-- **nicholas (maintainer)**: owns the intent: what Paintress is for, what each job must
+- **nicholas (maintainer, he/him)**: owns the intent: what Paintress is for, what each job must
   communicate, what counts as good enough. Technical background (data science,
   robotics, control, computer vision); no design or visual-art background. Has taste
-  in the form of references (games, films, art they like) but not design vocabulary.
+  in the form of references (games, films, art he likes) but not design vocabulary.
 - **Claude**: the art department and the engineer. Owns craft decisions (palette,
   type, motion, layout, engine idioms) and the implementation. Proposes; nicholas decides.
 
@@ -23,7 +23,7 @@ lives in this repo, not in Claude's memory.
 - **Don't grill on craft.** Make the design call, show variants when it matters; nicholas will
   usually agree. Do ask for references ("seen anything with the feel you want?").
 - **Think fresh.** Don't inherit framing from earlier chats or from nicholas's other projects
-  (e.g. their final-year project); examples and defaults stay domain-neutral.
+  (e.g. his final-year project); examples and defaults stay domain-neutral.
 - **Low licence friction.** Prefer the path with fewest legal strings, explained plainly.
 
 ## Repo rules
@@ -36,6 +36,14 @@ lives in this repo, not in Claude's memory.
 - `vendor/` is read-only. Licences are listed in `vendor/README.md`; don't copy
   Lemo-Opuscar's Markdown into this repo (CC BY-NC).
 - References inspire qualities, never copies of characters, logos, UI or artwork.
+- **Know the kit before the work.** Start every job from `vendor/INDEX.md` (what each
+  tool can do, what's set up on this machine). Before hand-making an asset in code,
+  check whether a tool sources or generates it.
+- **Consult the vendored craft knowledge before style and storyboard decisions** on any
+  `canvas/` job: `vendor/skills/video-shotcraft/references/aesthetic-rules.md` and
+  `references/shots/` (motion and camera vocabulary), `vendor/skills/lemo-opuscar/DIRECTOR.md`,
+  `TECHNIQUE.md` and `styles/*/STYLE.md` (direction, film looks). Claude is the art
+  department; deciding without them wastes what's vendored. Follow, don't copy text.
 - Examples in skill files should vary across domains. Don't let one domain's
   examples leak in everywhere, because they bias routing.
 - New backends and recipes should come from real jobs, not speculation. A stub stays

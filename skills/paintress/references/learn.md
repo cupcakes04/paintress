@@ -1,7 +1,13 @@
 # Learn
 
-Paintress improves by keeping what worked. After the user is satisfied, offer once:
-"Save this as a recipe?"
+Paintress improves by keeping what worked, **deliberately**. Raw job outputs are
+never learned from implicitly. Only two things carry over between jobs:
+
+- a **recipe**: *how* the job was solved (below);
+- a **style pack**: a *look* the user picked and wants again (`../styles/README.md`).
+
+End every job's `notes.md` with a "promote?" line proposing what (if anything) should
+become a recipe or a pack, then ask the user. Promote only what they agree to.
 
 ## A recipe is
 

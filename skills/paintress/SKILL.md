@@ -34,6 +34,7 @@ never skip the Brief.
 
 | Step | What you do | Read |
 |---|---|---|
+| 0. Kit | Know what you can use before deciding anything: installed skills and plugins, connected MCP servers, local engines and tools, and (in the Paintress repo) `vendor/INDEX.md`. "Know" level is enough; read deeper only for what the job uses. Before hand-making any asset in code, check whether a tool sources or generates it. | `references/routing.md` |
 | 1. Intake | Grill until the Brief is unambiguous (several rounds is normal) | `references/intake.md` |
 | 2. Brief | Write `brief.yaml` in the job folder; show it to the user in one short summary | `references/brief.md` |
 | 3. Route | Takeaway → form → backend. State the choice and one runner-up in a line each | `references/routing.md` |
@@ -52,6 +53,7 @@ don't continue on silence:
 |---|---|
 | Brief | "Here's the Brief in 5 lines. Assuming: … Anything wrong?" |
 | Route | "Building it as <form> in <backend>, because …; runner-up <x>. OK?" |
+| Storyboard (time-based media only) | A strip of key frames with timings and camera moves, before full production. Cheap to change here, expensive later. |
 | First draft | Up to 3 pointed questions from review, e.g. "Is the key moment obvious without the caption?" |
 | Any surprise mid-build | Data contradicts the takeaway, an asset is missing, the backend can't do something: stop and ask. Never paper over it. |
 
@@ -71,12 +73,18 @@ Each job lives in the **user's** project, not in this plugin:
   notes.md          decisions, rejected options and why, open issues
 ```
 
-If the user's project already has a convention for this, follow theirs.
+If the user's project already has a convention for this, follow theirs (e.g. the
+Paintress repo itself uses `canvas/<job-slug>/`).
+
+**Past jobs are not templates.** Don't open other job folders for inspiration unless
+the user asks; habitual copying makes every output look the same. Learning comes
+only through recipes and style packs (`references/learn.md`).
 
 ## Before you start building
 
 Check `recipes/` for a recipe whose form and backend match. If one fits, start from it
-and say so. If none fits, build from the backend file.
+and say so, and also render at least one variant that departs from it, so recipes
+guide without making every job look the same. If none fits, build from the backend file.
 
 ## When the job doesn't fit
 

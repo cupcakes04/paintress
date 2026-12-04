@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ARAS</title>
+<style>
+  @font-face { font-family: 'SerifC'; src: url(fonts/NotoSerif.ttf); font-weight: 100 900; font-stretch: 62.5% 100%; }
+  @font-face { font-family: 'ArchivoV'; src: url(fonts/Archivo.ttf); font-weight: 100 900; font-stretch: 62% 125%; }
+  @font-face { font-family: 'Mono'; src: url(fonts/JetBrainsMono.ttf); font-weight: 100 800; }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  #stage { position: relative; width: 1920px; height: 1080px; transform-origin: 0 0; }
+  #gl, #hud, #fx { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+  #fx { pointer-events: none; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./node_modules/three/build/three.module.js",
+  "three/addons/": "./node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl"></canvas>
+  <div id="hud"></div>
+  <div id="fx"></div>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

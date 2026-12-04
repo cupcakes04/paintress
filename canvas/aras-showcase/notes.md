@@ -1,0 +1,69 @@
+# aras-showcase: notes
+
+## Intake log
+
+**Round 1** (2026-12-04)
+- Audience: nicholas only. Purpose: test Paintress end to end.
+- Takeaway: C (showcase) chosen over A (how it works) and B (radar vs camera).
+- Truth: illustrative is fine (private).
+- Footage: private use, so the third-party YouTube clip is fine; own demo clips preferred anyway.
+
+**Findings while exploring the source**
+- Prototype is on a **bicycle**; the README and report describe a **motorcycle** system.
+- Real footage of 4 scenarios exists (`demo/`), plus CAD for every printed part.
+- No recorded radar/IMU/GPS/tracker logs exist; the dashboard screenshot shows simulated objects.
+- The report says "100 epochs" for training, but results.csv has 10; it says YOLOv5, but the demo used v8s.
+- The demo reel ends with an Evangelion title-card bonus: a likely taste reference.
+
+**Round 2** (2026-12-04)
+- Form: both (web first, then trailer). Vehicle: motorcycle. Hero: Claude decides.
+- Look: Evangelion, specifically the MAGI three-computer screen ("the 3 AI side").
+- Taste references are not saved globally; they stay in this Brief unless promoted later.
+- Success: "we'd want to show it to someone"; made concrete in the Brief.
+
+**Round 3** (2026-12-04): Brief + route approved.
+- Trailer: pure renders, no bicycle footage.
+- Text: English only; the heavy condensed serif stands in for the Eva kanji headings.
+
+## Decisions
+
+- **Hero = forward collision with auto-brake** (Claude). It's the only scenario that
+  needs all three conditions (vision sees it, radar TTC < 2 s, ego speed in 5–50 km/h),
+  so it maps 1:1 onto the three-panel vote. Warnings alone need fewer conditions.
+- **Contrast beat as a stretch goal**: at 70 km/h EGO votes no, so it warns but
+  doesn't brake. It shows the vote isn't decoration.
+- **Trailer = capture of the web piece**, not a separate animation, so there's one
+  source of truth. Avoids building the Remotion stub just for this.
+
+**Vendor consult** (2026-12-04, prompted by nicholas)
+- shotcraft `tension-camera-moves` A (bullet-time freeze orbit) → signature shot at the vote lock.
+- shotcraft `fui-hud-moves` (reticle lock-on, ≤2 per film) → VISION locking the lead car.
+- shotcraft aesthetic rules R1, R3, Q4, Q5, Q7, Q11 → hold ≥1 s, slow by default, one glow per shot, one hero in the opening, object close-up grammar, min text height.
+- shotcraft core principle "visual language grows from the product" → add an Aras-dashboard-palette variant.
+- Lemo `hologram-hud` grammar → CAD parts scanned as wireframe, brackets lock on, numbers roll; accent only on locked values (here: green only on a yes vote).
+- Lemo DIRECTOR → hook in first 3 s, one signature shot, ≥4 camera moves, subject ≥1/3 frame height at key moments.
+
+## Style variants (key frame: the vote locks, T+4.62 s)
+
+Rendered `out/variants/{magi,aras,holo}.png` + `sheet.png` (`node src/shoot.mjs variants`).
+Same layout and data in all three; they differ in palette source and scene rendering:
+- **A faithful**: black, hazard-orange structure, phosphor-green only on yes votes, heavy condensed serif title, orange schematic edges, CRT scanlines.
+- **B Aras-native**: the dashboard's own navy/blue/green, solid shaded models, no glow. Caveat: the dashboard's green ego vehicle clashes with "green = yes".
+- **C hologram**: ice-cyan light-wireframes, green only on yes votes, bloom, translucent plates.
+
+Self-review fixes before showing: bike was cropped off-frame (camera + view offset), sky
+rendered lighter than bg (clear colour → scene.background), bloom blew out the bike in C
+(threshold 0.15 → 0.55, strength 0.9 → 0.6), EGO tag hit the chamfer, connectors floated on rect panels.
+
+Known, deferred to the build: the procedural bike is blocky and reads a bit dirt-bike;
+rear radar and black-box placement floats off the tail; no rider.
+
+**Pick (round 4):** A. nicholas asked why a rider would be hand-coded when vendors exist →
+kit check rule added (decision 18). Finding: blender-mcp can source (Poly Haven,
+Sketchfab, Poly Pizza) or generate (Meshy, Tripo, Rodin, Hunyuan) a motorcycle and
+rider, but Blender isn't installed here. Decision pending: set up Blender, or a code
+mannequin, or no rider.
+
+## Promote?
+
+(at the end of the job)

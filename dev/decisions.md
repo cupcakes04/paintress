@@ -7,6 +7,14 @@ Newest first. Each entry: what was decided, why, and who decided.
 
 | # | Decision | Why | By |
 |---|---|---|---|
+| 19 | **Storyboard checkpoint** for time-based media: key-frame strip with timings and camera moves, approved before full production. | Both vendored video skills have one; changes are cheap there. | Claude (nicholas deferred) |
+| 18 | **Kit check (step 0)**: know available tools before routing; `vendor/INDEX.md` is the capability map; check sourcing/generation tools before hand-making assets. | Claude is the department and must know its tools; nearly hand-coded a rider that blender-mcp could source. | nicholas |
+| 17 | aras-showcase look: **variant A (faithful Eva)**. | Colour carries the story: orange = machine, green = agreement. | nicholas |
+| 16 | Before style/storyboard decisions on a canvas job, **consult vendored craft guides** (shotcraft aesthetic rules + shot cards, Lemo DIRECTOR/TECHNIQUE/STYLE). | Claude acts as the art department; the vendored knowledge is the point of vendoring. | nicholas raised it |
+| 15 | Taste references are **not saved globally** (no "nicholas likes X" file). They live in each job's Brief; a look becomes a style pack only when picked again. | Keep defaults neutral; references come in per job, in chat. | nicholas |
+| 14 | `docs/` renamed to **`dev/`**. | Maintainer's habit. | nicholas |
+| 13 | First real job: **aras-showcase** (`canvas/aras-showcase/`), a private showcase of nicholas's Aras project, to test Paintress end to end. | Real project, real assets, no audience pressure. | nicholas |
+| 12 | Maintainer's jobs live in **`canvas/<job>/`**. Past outputs are **not** read by default; learning carries over only through recipes and style packs, promoted deliberately. Reusing a recipe still requires one departing variant. Media in `canvas/*/assets` and `out` are git-ignored. | Avoid both failure modes: sameness from habitual copying, and no learning at all. | nicholas (folder, concern), Claude (mechanism) |
 | 11 | Taste comes in as **references** (games, films, sites the user likes), not design vocabulary. The art department extracts qualities, makes variants. Borrow qualities, never characters/logos/UI/artwork. | Non-designers can name what they like but not why; references strongly shape the result. | nicholas raised it, Claude designed it |
 | 10 | **Grill on intent, not on craft.** Active, multi-round questioning with assumptions stated out loud; checkpoints after Brief, route, first draft, and any surprise. | Maintainer dislikes ambiguity; productive friction beats silent assumptions. | nicholas |
 | 9 | Project state and working agreement live **in the repo** (`CLAUDE.md`, this file), not in Claude's memory. | Visible, versioned, shared with any future contributor. | nicholas |
@@ -21,7 +29,6 @@ Newest first. Each entry: what was decided, why, and who decided.
 
 ## Open questions
 
-- Which real job is first? It should test the pipeline end to end.
 - The default palette hasn't been checked for colour-blind safety yet.
 - Do hand-off backends need a translation layer from the Brief to each skill's own format, or is the Brief enough?
 - Where a user's own reusable style packs live (their project vs a personal folder).
