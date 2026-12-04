@@ -1,46 +1,96 @@
-// Entry. ?style=magi|aras|holo  &frame=vote (only the key frame exists so far)
+// Player. ?style=magi|aras|holo  ?t=<sec> start time  ?capture=1 (no UI, paused; driven by window.__setT)
+// Keys: space play/pause · ←/→ ±1 s · 1–8 jump to beat · o free orbit camera
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { STYLES } from './styles.js';
 import { buildScene } from './scene.js';
 import { hudSVG } from './hud.js';
+import { at, DUR, BEATS } from './timeline.js';
 
 const q = new URLSearchParams(location.search);
 const S = STYLES[q.get('style') || 'magi'];
+const capture = q.has('capture');
 const W = 1920, H = 1080;
 
-// fit the 1920x1080 stage to the window
 function fit() {
-  const s = Math.min(innerWidth / W, innerHeight / H);
+  const s = Math.min(innerWidth / W, (innerHeight - (capture ? 0 : 56)) / H);
   document.getElementById('stage').style.transform = `scale(${s})`;
 }
 addEventListener('resize', fit); fit();
 
-await Promise.all([
-  document.fonts.load("900 40px 'SerifC'"), document.fonts.load("900 40px 'ArchivoV'"), document.fonts.load("600 40px 'Mono'"),
-]);
-
+await Promise.all([document.fonts.load("900 40px 'SerifC'"), document.fonts.load("900 40px 'ArchivoV'"), document.fonts.load("600 40px 'Mono'")]);
 const world = await buildScene(S, { width: W, height: H, canvas: document.getElementById('gl'), assetBase: '../assets/' });
+const { camera, bike, lead, traffic, corridor } = world;
+const fx = document.getElementById('fx'), hudEl = document.getElementById('hud'), dimEl = document.getElementById('dim');
+const scan = S.scanlines > 0 ? `repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 2px, rgba(0,0,0,${S.scanlines * 3}) 2px 3px),` : '';
+fx.style.background = scan + 'radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%)';
 
-// Key frame: the vote locks. Bike at origin, 32 km/h; lead car braking hard ahead.
-const st = {
-  t: 4.62, cls: 'CAR', conf: 0.91, dist: 11.4, closing: -6.2, kmh: 32, lean: 2,
-  votes: { vision: 'yes', radar: 'yes', ego: 'yes' },
-};
-st.ttc = st.dist / Math.abs(st.closing);
-world.lead.position.set(0, 0, -(0.75 + st.dist + 2.25)); // bike front + gap + half car length
+const orbit = new OrbitControls(camera, document.getElementById('hud'));
+orbit.enabled = false;
+const v = (a) => new THREE.Vector3(a[0], a[1], a[2]);
 
-const cam = world.camera;
-cam.position.set(2.95, 2.05, 5.9);
-cam.lookAt(-0.1, 0.8, -4.0);
-cam.setViewOffset(W, H, 280, -45, W, H); // push the scene left/up: bike left third, HUD cluster right
-world.render();
+function apply(t) {
+  const s = at(t);
+  // world
+  bike.position.set(0, 0, s.ph.bikeZ);
+  bike.rotation.x = -s.scene.pitch;
+  lead.position.set(0, 0, s.ph.carZ);
+  lead.userData.brakeMat.opacity = s.scene.brakeLights ? 0.95 : 0;
+  s.ph.traffic.forEach(([x, z], i) => traffic[i].position.set(x, 0, z));
+  corridor.position.z = s.ph.bikeZ;
+  corridor.visible = s.scene.corridor > 0;
+  corridor.scale.z = Math.max(0.001, s.scene.corridor);
+  for (const { m, base } of bike.userData.actMats) m.color.copy(base).lerp(new THREE.Color('#ffffff'), s.scene.actuatorPulse);
+  // camera
+  if (!orbit.enabled) {
+    camera.fov = s.cam.fov;
+    const p = v(s.cam.pos);
+    if (s.cam.shake) p.add(new THREE.Vector3(Math.sin(t * 91) * 0.05, Math.sin(t * 77) * 0.04, 0).multiplyScalar(s.cam.shake));
+    camera.position.copy(p); camera.lookAt(v(s.cam.look));
+    if (s.cam.offset) camera.setViewOffset(W, H, s.cam.offset.x, s.cam.offset.y, W, H); else camera.clearViewOffset();
+    camera.updateProjectionMatrix();
+  } else {
+    orbit.target.set(0, 0.8, s.ph.bikeZ); orbit.update();
+  }
+  if (s.scene.visible) world.render();
+  dimEl.style.opacity = s.scene.dim.toFixed(3);
+  // HUD needs screen positions of the lead car, parts and grips
+  const h = s.hud;
+  h.leadRect = world.screenRect(lead);
+  h.anchors = {};
+  for (const [n, a] of Object.entries(bike.userData.anchor)) h.anchors[n] = world.project(bike.localToWorld(a.clone()));
+  hudEl.innerHTML = hudSVG(S, h);
+  return s;
+}
 
-st.leadRect = world.screenRect(world.lead);
-document.getElementById('hud').innerHTML = hudSVG(S, st);
-
-const fx = document.getElementById('fx');
-const layers = [];
-if (S.scanlines > 0) layers.push(`repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 2px, rgba(0,0,0,${S.scanlines * 3}) 2px 3px)`);
-layers.push('radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%)');
-fx.style.background = layers.join(',');
-
+// ---------- player UI ----------
+let t = q.has('t') ? +q.get('t') : 0, playing = !capture, last = performance.now();
+const ui = document.getElementById('ui');
+if (capture) ui.remove();
+else {
+  const bar = document.getElementById('scrub'), tl = document.getElementById('time'), btn = document.getElementById('play');
+  document.getElementById('marks').innerHTML = BEATS.map((b, i) => `<span style="left:${(b.t0 / DUR) * 100}%">${i + 1} ${b.label}</span>`).join('');
+  bar.max = DUR; bar.step = 0.01;
+  bar.addEventListener('input', () => { t = +bar.value; playing = false; });
+  btn.addEventListener('click', () => { playing = !playing; });
+  addEventListener('keydown', (e) => {
+    if (e.code === 'Space') { playing = !playing; e.preventDefault(); }
+    if (e.code === 'ArrowRight') t = Math.min(DUR, t + 1);
+    if (e.code === 'ArrowLeft') t = Math.max(0, t - 1);
+    if (e.key >= '1' && e.key <= '8') t = BEATS[+e.key - 1].t0;
+    if (e.key === 'o') { orbit.enabled = !orbit.enabled; camera.clearViewOffset(); camera.updateProjectionMatrix(); }
+  });
+  setInterval(() => {
+    bar.value = t; btn.textContent = playing ? 'Pause' : 'Play';
+    document.getElementById('time').textContent = `${t.toFixed(2)} / ${DUR}.00 s${orbit.enabled ? '  · free orbit (o)' : ''}`;
+  }, 50);
+}
+function loop(now) {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  if (playing) { t += dt; if (t > DUR) t = 0; }
+  apply(t);
+  requestAnimationFrame(loop);
+}
+if (capture) { window.__setT = (x) => { apply(x); return true; }; apply(t); }
+else requestAnimationFrame(loop);
 window.__ready = true;

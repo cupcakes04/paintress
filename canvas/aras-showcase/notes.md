@@ -89,6 +89,21 @@ Lessons (recipe candidates):
   rotate via `matrix_world`.
 - WSL ↔ Windows Blender temp paths: see `dev/setup-blender-mcp.md` (wrapper script).
 
+**Round 8: first draft** (web player, full 29 s timeline)
+- `src/timeline.js`: two clocks (film t, world w); physics consistent with Aras thresholds:
+  both at 32 km/h, gap 14.5 m; car brakes 6.2 m/s² at w = 10.5, so at the decision
+  (w = 11.5) gap 11.4 m, closing 6.2 m/s, TTC 1.84 s; bike brakes 4.4 m/s² and stops 3.0 m short.
+- `src/hud.js`: modes screen / drive / parts / freeze, plus brake and end layers.
+- `src/main.js`: player (space, ←/→, 1–8 beats, o free orbit); `?capture=1` + `window.__setT` for frame-exact capture.
+- Review fixes: vote-screen layout collided with the title block; the freeze orbit lost the
+  subject (it aimed at a fixed point) → now orbits the bike, looking at it; hardware orbit
+  cropped the head; label after the stop; end card cleared; telemetry moved onto a dark
+  plate, off the wireframe (Lemo: text never on the subject).
+- Key frames: `out/keyframes/sheet.png` (`node src/shoot.mjs keyframes`).
+
+View it: `cd canvas/aras-showcase && python3 -m http.server 8000`, then open
+http://localhost:8000/src/index.html (WSL mirrored networking: the Windows browser works).
+
 ## Credits
 
 - "Motorcycle" by Poly by Google, https://poly.pizza/m/dse64pqMKAR, CC-BY 3.0

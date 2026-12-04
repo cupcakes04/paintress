@@ -1,20 +1,21 @@
-// Capture key frames. Serves the job folder, opens each variant in headless Chromium,
-// screenshots to ../out/<dir>/. Usage: node shoot.mjs [dir] [style ...]
+// Capture frames from the timeline, frame-exact (the page is driven by window.__setT).
+//   node shoot.mjs keyframes [style]          key moments of every beat → out/keyframes/ + contact sheet
+//   node shoot.mjs frames <dir> <style> t...  given times
+//   node shoot.mjs video [style] [fps]        every frame → out/video/frames/ (for the trailer)
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 import { chromium } from 'playwright';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
-const dir = process.argv[2] || 'variants';
-const styles = process.argv.slice(3).length ? process.argv.slice(3) : ['magi', 'aras', 'holo'];
-const outDir = path.join(root, 'out', dir);
-fs.mkdirSync(outDir, { recursive: true });
+const [mode = 'keyframes', ...rest] = process.argv.slice(2);
 
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.ttf': 'font/ttf',
-  '.stl': 'application/octet-stream', '.png': 'image/png', '.json': 'application/json' };
+const KEY = [1.6, 5.5, 9.0, 11.6, 14.1, 15.8, 17.9, 18.6, 20.6, 22.0, 23.4, 24.6, 26.9, 28.6];
+
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.ttf': 'font/ttf', '.png': 'image/png', '.json': 'application/json' };
 const server = http.createServer((req, res) => {
   const p = path.join(root, decodeURIComponent(new URL(req.url, 'http://x').pathname));
   if (!p.startsWith(root) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
@@ -22,18 +23,47 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(p).pipe(res);
 });
 await new Promise((r) => server.listen(5173, r));
-
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
-page.on('console', (m) => { if (m.type() === 'error') console.error('[page]', m.text()); });
 page.on('pageerror', (e) => console.error('[pageerror]', e.message));
-for (const s of styles) {
-  await page.goto(`http://localhost:5173/src/index.html?style=${s}`);
-  await page.waitForFunction(() => window.__ready === true, null, { timeout: 60000 });
-  await page.waitForTimeout(300);
-  const f = path.join(outDir, `${s}.png`);
-  await page.screenshot({ path: f });
-  console.log('wrote', path.relative(root, f));
+page.on('console', (m) => { if (m.type() === 'error') console.error('[page]', m.text()); });
+
+async function open(style) {
+  await page.goto(`http://localhost:5173/src/index.html?style=${style}&capture=1`);
+  await page.waitForFunction(() => window.__ready === true, null, { timeout: 90000 });
+}
+async function shoot(t, file) {
+  await page.evaluate((x) => window.__setT(x), t);
+  await page.screenshot({ path: file });
+}
+
+if (mode === 'keyframes' || mode === 'frames') {
+  const dir = mode === 'keyframes' ? 'keyframes' : rest.shift();
+  const style = rest.shift() || 'magi';
+  const times = mode === 'keyframes' ? KEY : rest.map(Number);
+  const out = path.join(root, 'out', dir); fs.mkdirSync(out, { recursive: true });
+  await open(style);
+  const files = [];
+  for (const t of times) { const f = path.join(out, `t${t.toFixed(2).padStart(5, '0')}.png`); await shoot(t, f); files.push(f); console.log('wrote', path.relative(root, f)); }
+  if (mode === 'keyframes') {   // contact sheet: 4 columns, labelled with time
+    const cols = 4, inputs = files.flatMap((f) => ['-i', f]);
+    const lab = files.map((f, i) => `[${i}]scale=480:-1,drawtext=text='${times[i].toFixed(1)} s':x=10:y=10:fontsize=22:fontcolor=white:box=1:boxcolor=black@0.6[v${i}]`).join(';');
+    const pad = (cols - (files.length % cols)) % cols;
+    const pads = Array.from({ length: pad }, (_, i) => `color=black:size=480x270:d=1[p${i}]`).join(';');
+    const all = [...files.map((_, i) => `[v${i}]`), ...Array.from({ length: pad }, (_, i) => `[p${i}]`)].join('');
+    const fc = `${lab}${pad ? ';' + pads : ''};${all}xstack=inputs=${files.length + pad}:layout=${Array.from({ length: files.length + pad }, (_, i) => `${(i % cols) * 480}_${Math.floor(i / cols) * 270}`).join('|')}`;
+    execFileSync('ffmpeg', ['-v', 'error', '-y', ...inputs, ...(pad ? [] : []), '-filter_complex', fc, '-frames:v', '1', path.join(out, 'sheet.png')]);
+    console.log('wrote', path.relative(root, path.join(out, 'sheet.png')));
+  }
+} else if (mode === 'video') {
+  const style = rest[0] || 'magi', fps = +(rest[1] || 30);
+  const out = path.join(root, 'out', 'video', 'frames'); fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
+  await open(style);
+  const n = Math.round(29 * fps);
+  for (let i = 0; i <= n; i++) {
+    await shoot(i / fps, path.join(out, `f${String(i).padStart(5, '0')}.png`));
+    if (i % fps === 0) console.log(`frame ${i}/${n}`);
+  }
 }
 await browser.close();
 server.close();

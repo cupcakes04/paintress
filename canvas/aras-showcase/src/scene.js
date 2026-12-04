@@ -38,19 +38,19 @@ function styled(geo, S, role) {
 
 function road(S) {
   const g = new THREE.Group();
-  const plane = new THREE.Mesh(new THREE.PlaneGeometry(400, 400),
+  const plane = new THREE.Mesh(new THREE.PlaneGeometry(120, 900),
     new THREE.MeshBasicMaterial({ color: S.sceneMode === 'solid' ? '#0b0b1e' : S.bg }));
-  plane.rotation.x = -Math.PI / 2; plane.position.y = -0.002; g.add(plane);
+  plane.rotation.x = -Math.PI / 2; plane.position.set(0, -0.002, -300); g.add(plane);
   if (S.sceneMode !== 'solid' || true) {
-    const grid = new THREE.GridHelper(400, 200, S.lineDim, S.lineDim);
+    const grid = new THREE.GridHelper(900, 450, S.lineDim, S.lineDim); grid.position.z = -300;
     grid.material.transparent = true; grid.material.opacity = S.sceneMode === 'solid' ? 0.35 : 0.5;
     g.add(grid);
   }
   // lane markings: 3 lanes, 3.5 m, bike in the middle lane
   const dashMat = new THREE.LineBasicMaterial({ color: S.line, transparent: true, opacity: 0.55 });
   const pts = [];
-  for (const x of [-1.75, 1.75]) for (let z = 30; z > -150; z -= 6) pts.push(x, 0.01, z, x, 0.01, z - 3);
-  for (const x of [-5.25, 5.25]) pts.push(x, 0.01, 30, x, 0.01, -150);
+  for (const x of [-1.75, 1.75]) for (let z = 30; z > -420; z -= 6) pts.push(x, 0.01, z, x, 0.01, z - 3);
+  for (const x of [-5.25, 5.25]) pts.push(x, 0.01, 30, x, 0.01, -420);
   const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
   g.add(new THREE.LineSegments(dg, dashMat));
   return g;
@@ -103,13 +103,28 @@ export async function buildScene(S, { width, height, canvas, assetBase }) {
     if (role === 'hw') bike.userData.parts[name] = part;
   });
   scene.add(bike);
+  // bike-local anchors for HUD callouts and effects
+  bike.userData.anchor = {};
+  for (const [n, p] of Object.entries(bike.userData.parts)) bike.userData.anchor[n] = new THREE.Box3().setFromObject(p).getCenter(new THREE.Vector3());
+  bike.userData.anchor.gripL = new THREE.Vector3(-0.29, 0.96, -0.40);
+  bike.userData.anchor.gripR = new THREE.Vector3(0.29, 0.96, -0.40);
+  bike.userData.anchor.center = new THREE.Vector3(0, 0.75, 0);
 
   // lead car (the threat) and traffic
   const carGeo = mergeGeometries(carGeometries().map((g) => g.toNonIndexed()));
-  const lead = styled(carGeo, S, 'threat'); scene.add(lead);
+  const lead = new THREE.Group(); lead.add(styled(carGeo, S, 'threat')); scene.add(lead);
+  const brakeMat = new THREE.MeshBasicMaterial({ color: S.threat, transparent: true, opacity: 0, depthWrite: false });
+  for (const x of [-0.62, 0.62]) {
+    const l = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.14), brakeMat); l.position.set(x, 0.74, 2.26); lead.add(l);
+  }
+  lead.userData.brakeMat = brakeMat;
   const traffic = [[-3.5, -16], [-3.5, -34], [3.5, -24], [3.5, 9]].map(([x, z]) => {
     const c = styled(carGeo, S, 'car'); c.position.set(x, 0, z); scene.add(c); return c;
   });
+  // actuator: materials to pulse on the brake beat
+  const actMats = [];
+  bike.userData.parts.HW_Actuator?.traverse((o) => { if (o.material) actMats.push(o.material); });
+  bike.userData.actMats = actMats.map((m) => ({ m, base: m.color.clone() }));
 
   const camera = new THREE.PerspectiveCamera(32, width / height, 0.1, 400);
 
@@ -129,6 +144,12 @@ export async function buildScene(S, { width, height, canvas, assetBase }) {
     return { x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) };
   }
 
-  return { renderer, scene, camera, composer, bike, lead, traffic, corridor: corr, screenRect,
+  // world point → 1920x1080 screen point (respects any view offset in the projection)
+  function project(v) {
+    const p = v.clone().project(camera);
+    return { x: (p.x + 1) / 2 * width, y: (1 - p.y) / 2 * height, behind: p.z > 1 };
+  }
+
+  return { renderer, scene, camera, composer, bike, lead, traffic, corridor: corr, screenRect, project,
     render: () => composer.render() };
 }
