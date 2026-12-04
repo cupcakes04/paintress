@@ -71,6 +71,31 @@ export GLB into `assets/models/`, render in style A edges. Record model credits 
 **Round 6:** blender tools live (Blender 5.3, add-on 2.2, telemetry off). Poly Haven has
 no motorcycle or people; waiting on a Poly Pizza key. Storyboard v1 drafted (`storyboard.md`).
 
+**Round 7** (storyboard approved; sound: "try a bit"; tagline kept)
+- Models (Blender, `assets/models/aras_rider.{blend,glb}`):
+  - Bike: Poly Pizza `dse64pqMKAR`, picked from 5 candidates (side + 3/4 renders).
+  - Rider: Quaternius "Animated Human", posed seated: hands on grips, feet on pegs, torso leaned.
+  - Helmet: Poly Pizza `uSCGe4LD2v`.
+  - Aras CAD mounted: front radar + camera in the lower nose, rear radar on the plate hanger,
+    black box (shell + body) on the pillion seat, actuator by the right grip.
+- three.js now loads the GLB (`scene.js`); roles by node name (Bike, Rider/Helmet, HW_*).
+- Key frame re-rendered: `out/variants/magi.png`.
+
+Lessons (recipe candidates):
+- The Quaternius/Mixamo glTF rig imports with ~6 mm bones, so Blender IK can't reach.
+  Solve two-bone IK by hand from joint positions (aim bones in world space).
+- Character orientation: check shoulder axis in the **rest** pose; the animated pose misled.
+- glTF roots use quaternion rotation, so `rotation_euler` edits silently do nothing;
+  rotate via `matrix_world`.
+- WSL ↔ Windows Blender temp paths: see `dev/setup-blender-mcp.md` (wrapper script).
+
+## Credits
+
+- "Motorcycle" by Poly by Google, https://poly.pizza/m/dse64pqMKAR, CC-BY 3.0
+- "Helmet" by CreativeTechLab, https://poly.pizza/m/uSCGe4LD2v, CC-BY 3.0
+- "Animated Human" by Quaternius, https://poly.pizza/m/c3Ibh9I3udk, CC0 1.0
+- Fonts: Archivo, Noto Serif, JetBrains Mono (SIL OFL 1.1), see `src/fonts/SOURCES.md`
+
 ## Promote?
 
 (at the end of the job)

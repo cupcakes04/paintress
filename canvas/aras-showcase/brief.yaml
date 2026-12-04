@@ -1,5 +1,5 @@
 id: aras-showcase
-status: brief approved; style variants next
+status: storyboard approved; building the timeline
 takeaway: >
   Aras is three independent minds (vision, radar, ego-motion) watching the road;
   when all three agree a collision is coming, the motorcycle brakes itself.
@@ -23,9 +23,9 @@ assets:
   - need: Aras hardware (black box, radar/camera mounts, actuator casing)
     source: provide
     status: ready           # assets/cad/*.stl
-  - need: motorcycle
-    source: generate        # stylised, procedural; must fit the schematic look
-    status: todo
+  - need: motorcycle + rider + helmet
+    source: generate        # sourced from Poly Pizza via blender-mcp, posed in Blender
+    status: ready           # assets/models/aras_rider.glb; credits in notes.md
   - need: other road users (lead car, background traffic)
     source: generate
     status: todo

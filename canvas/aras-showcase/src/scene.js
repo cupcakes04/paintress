@@ -6,14 +6,15 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { bikeGeometries, carGeometries, loadHardware } from './bike.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { carGeometries } from './bike.js';
 
 // Real Aras thresholds (README / report)
 export const ARAS = { TTC: 2.0, LANE_HALF_WIDTH: 1.0, BRAKE_MIN_KMH: 5, BRAKE_MAX_KMH: 50 };
 
 function styled(geo, S, role) {
   const roleColor = {
-    bike: S.line, hw: S.hw, car: S.lineDim, threat: S.threat, road: S.lineDim,
+    bike: S.line, rider: S.line, hw: S.hw, car: S.lineDim, threat: S.threat, road: S.lineDim,
   }[role];
   const group = new THREE.Group();
   if (S.sceneMode === 'schematic') {
@@ -22,14 +23,14 @@ function styled(geo, S, role) {
     group.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25),
       new THREE.LineBasicMaterial({ color: roleColor })));
   } else if (S.sceneMode === 'solid') {
-    const fill = { bike: '#4caf50', hw: '#ffffff', car: '#2196f3', threat: '#f44336' }[role] || S.fill;
+    const fill = { bike: '#4caf50', rider: '#9ccc9f', hw: '#ffffff', car: '#2196f3', threat: '#f44336' }[role] || S.fill;
     group.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
       color: fill, roughness: 0.55, metalness: 0.15, transparent: role === 'car', opacity: role === 'car' ? 0.55 : 1 })));
     group.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30),
       new THREE.LineBasicMaterial({ color: '#000000', transparent: true, opacity: 0.35 })));
   } else { // wire: light lines, no faces
     group.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 20),
-      new THREE.LineBasicMaterial({ color: role === 'bike' ? S.line : roleColor,
+      new THREE.LineBasicMaterial({ color: (role === 'bike' || role === 'rider') ? S.line : roleColor,
         transparent: true, opacity: role === 'car' ? 0.45 : 0.95, blending: THREE.AdditiveBlending, depthWrite: false })));
   }
   return group;
@@ -87,10 +88,20 @@ export async function buildScene(S, { width, height, canvas, assetBase }) {
   const corr = corridor(S); scene.add(corr);
 
   // motorcycle + hardware
+  // motorcycle + rider + Aras hardware, posed and mounted in Blender (assets/models/aras_rider.blend)
   const bike = new THREE.Group();
-  bike.add(styled(mergeGeometries(bikeGeometries().map((g) => g.toNonIndexed())), S, 'bike'));
-  const hw = await loadHardware(assetBase);
-  for (const h of hw) bike.add(styled(h.geo, S, 'hw'));
+  const gltf = await new GLTFLoader().loadAsync(assetBase + 'models/aras_rider.glb');
+  gltf.scene.updateMatrixWorld(true);
+  bike.userData.parts = {};
+  gltf.scene.traverse((o) => {
+    if (!o.isMesh) return;
+    const name = (o.parent && o.parent.type !== 'Scene' && !o.name.startsWith('HW_') ? o.parent.name : o.name) || o.name;
+    const role = /^HW_/.test(name) ? 'hw' : /Rider|Helmet/i.test(name) ? 'rider' : 'bike';
+    const g = o.geometry.clone(); g.applyMatrix4(o.matrixWorld);
+    const part = styled(g, S, role); part.name = name;
+    bike.add(part);
+    if (role === 'hw') bike.userData.parts[name] = part;
+  });
   scene.add(bike);
 
   // lead car (the threat) and traffic

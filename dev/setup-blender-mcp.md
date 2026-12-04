@@ -41,11 +41,15 @@ Done by Claude (from WSL):
    mkdir -p "$ADDONS"
    BLENDERMCP_ADDONS_DIR="$ADDONS" DISABLE_TELEMETRY=true uvx mcp-for-blender@2.5.0 install-addon
    ```
-3. **Register the MCP server** with Claude Code, local scope (this project, this machine),
-   pinned, telemetry off:
+3. **Register the MCP server** with Claude Code through the wrapper (local scope, pinned,
+   telemetry off):
    ```bash
-   claude mcp add blender --scope local -e DISABLE_TELEMETRY=true -- uvx mcp-for-blender@2.5.0
+   claude mcp add blender --scope local -- /path/to/paintress/dev/scripts/blender-mcp.sh
    ```
+   Why a wrapper: the server hands Blender temp paths like `/tmp/blender_look_<pid>.png`.
+   Blender on Windows resolves that as `C:\tmp\...`, so the server (in WSL) never finds the
+   file and `look` fails. The wrapper sets `TMPDIR=/tmp/bmcp` and symlinks it to
+   `/mnt/c/tmp/bmcp`, which is the same directory Windows resolves `/tmp/bmcp` to.
    (In the VS Code extension, the CLI is at
    `~/.vscode-server/extensions/anthropic.claude-code-<ver>/resources/native-binary/claude`.)
 

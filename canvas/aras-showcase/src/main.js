@@ -18,7 +18,7 @@ await Promise.all([
   document.fonts.load("900 40px 'SerifC'"), document.fonts.load("900 40px 'ArchivoV'"), document.fonts.load("600 40px 'Mono'"),
 ]);
 
-const world = await buildScene(S, { width: W, height: H, canvas: document.getElementById('gl'), assetBase: '../assets/cad/' });
+const world = await buildScene(S, { width: W, height: H, canvas: document.getElementById('gl'), assetBase: '../assets/' });
 
 // Key frame: the vote locks. Bike at origin, 32 km/h; lead car braking hard ahead.
 const st = {
@@ -29,9 +29,9 @@ st.ttc = st.dist / Math.abs(st.closing);
 world.lead.position.set(0, 0, -(0.75 + st.dist + 2.25)); // bike front + gap + half car length
 
 const cam = world.camera;
-cam.position.set(2.75, 1.95, 5.4);
+cam.position.set(2.95, 2.05, 5.9);
 cam.lookAt(-0.1, 0.8, -4.0);
-cam.setViewOffset(W, H, 300, 30, W, H); // push the scene left/up: bike left third, HUD cluster right
+cam.setViewOffset(W, H, 280, -45, W, H); // push the scene left/up: bike left third, HUD cluster right
 world.render();
 
 st.leadRect = world.screenRect(world.lead);

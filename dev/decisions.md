@@ -7,6 +7,8 @@ Newest first. Each entry: what was decided, why, and who decided.
 
 | # | Decision | Why | By |
 |---|---|---|---|
+| 22 | aras-showcase sound: **synthesised SFX** (lock-on click, warning tone, brake pulse, stamp) made in code; music only if a CC0 track is easy to find. | The user wants to try sound; synthesis has no licence friction and no sourcing step. | Claude (user: "try a bit") |
+| 21 | aras-showcase models: Poly Pizza sport bike + Quaternius rider + helmet, posed and mounted with the real Aras CAD in Blender, exported to one GLB. | Real models beat hand-coded ones; Blender is the place to pose and mount. | Claude (craft) |
 | 20 | **Blender + blender-mcp set up** (Windows Blender, MCP server in WSL over mirrored localhost, pinned 2.5.0, telemetry off, local scope). Steps in `dev/setup-blender-mcp.md`. | Real models (motorcycle, rider) instead of hand-coded ones; unlocks the blender backend. | user |
 | 19 | **Storyboard checkpoint** for time-based media: key-frame strip with timings and camera moves, approved before full production. | Both vendored video skills have one; changes are cheap there. | Claude (user deferred) |
 | 18 | **Kit check (step 0)**: know available tools before routing; `vendor/INDEX.md` is the capability map; check sourcing/generation tools before hand-making assets. | Claude is the department and must know its tools; nearly hand-coded a rider that blender-mcp could source. | user |
