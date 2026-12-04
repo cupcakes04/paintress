@@ -68,6 +68,9 @@ mannequin, or no rider.
 (`dev/setup-blender-mcp.md`). Next: source a motorcycle + rider (Poly Pizza / Poly Haven),
 export GLB into `assets/models/`, render in style A edges. Record model credits here.
 
+**Round 6:** blender tools live (Blender 5.3, add-on 2.2, telemetry off). Poly Haven has
+no motorcycle or people; waiting on a Poly Pizza key. Storyboard v1 drafted (`storyboard.md`).
+
 ## Promote?
 
 (at the end of the job)

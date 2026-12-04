@@ -25,6 +25,11 @@ when a submodule is added, updated, or set up on this machine.
 | video-shotcraft | Remotion product-promo pipeline: 124 shot recipe cards (camera, data, opening, outro, typography, effects, transitions), aesthetic rules, SFX/BGM sourcing, co-creation checkpoints | product/promo videos; any single shot needing a proven motion recipe | `SKILL.md`, `references/aesthetic-rules.md`, `references/shots/` |
 | pixelfx | 244 code-drawn pixel-art effects; drop into browser games; sprite sheet export | pixel-art games or effects | `skills/pixelfx/SKILL.md` |
 
+## Sourcing notes (learned on jobs)
+
+- Poly Haven (CC0, no key) is props, nature, HDRIs and textures: **no vehicles, no people**.
+  For those use Poly Pizza (free key; low-poly; CC0 or CC-BY) or Sketchfab (free key; per-model licences).
+
 ## Set up on this machine (as of 2026-12-04)
 
 | Ready | Not set up |
