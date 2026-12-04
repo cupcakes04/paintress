@@ -47,5 +47,7 @@ lives in this repo, not in Claude's memory.
   department; deciding without them wastes what's vendored. Follow, don't copy text.
 - Examples in skill files should vary across domains. Don't let one domain's
   examples leak in everywhere, because they bias routing.
+- **Bump `plugin/.claude-plugin/plugin.json` `version` when the skill changes.** Installs update
+  by version; an unchanged version leaves every install on the old copy.
 - New backends and recipes should come from real jobs, not speculation. A stub stays
   a stub until a job needs it.
