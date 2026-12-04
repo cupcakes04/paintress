@@ -49,12 +49,13 @@ shows two or three variants for you to pick. It never asks you to choose a font 
 
 | Piece | State |
 |---|---|
-| Core pipeline (`skills/paintress/`) | draft |
-| Backend: `web-interactive` | draft, v1 |
-| Backend: `manim` | draft, v1 |
+| Core pipeline (`skills/paintress/`) | v1, tested end to end on one real job (`canvas/aras-showcase/`) |
+| Backend: `web-interactive` | used: 3D showcase + frame-captured trailer |
+| Backend: `manim` | draft, untested |
+| Blender (via blender-mcp) | asset stage working (setup: `dev/setup-blender-mcp.md`) |
 | Other backends | stubs, listed in the routing table |
-| Styles | one default |
-| Recipes | none yet (they come from real jobs) |
+| Styles | one default (a job-specific look stays in its Brief until reused) |
+| Recipes | none yet; two candidates from aras-showcase awaiting a decision |
 
 ## Install (local, while developing)
 

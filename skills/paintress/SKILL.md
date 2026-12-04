@@ -37,7 +37,7 @@ never skip the Brief.
 | 0. Kit | Know what you can use before deciding anything: installed skills and plugins, connected MCP servers, local engines and tools, and (in the Paintress repo) `vendor/INDEX.md`. "Know" level is enough; read deeper only for what the job uses. Before hand-making any asset in code, check whether a tool sources or generates it. | `references/routing.md` |
 | 1. Intake | Grill until the Brief is unambiguous (several rounds is normal) | `references/intake.md` |
 | 2. Brief | Write `brief.yaml` in the job folder; show it to the user in one short summary | `references/brief.md` |
-| 3. Route | Takeaway → form → backend. State the choice and one runner-up in a line each | `references/routing.md` |
+| 3. Route | Takeaway → form → backend, then a **kit plan**: what to deep-dive, what to keep as outs, what's not used and why. State it in a few lines | `references/routing.md` |
 | 4. Assets | List every asset; tag each provide / generate / placeholder; send one request list | `references/assets.md` |
 | 5. Style | Turn the user's references (if any) into a pack; render variants when the look matters | `styles/README.md` |
 | 6. Build | Follow the chosen backend's file | `backends/<name>.md` |

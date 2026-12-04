@@ -43,6 +43,11 @@ route:                             # filled at step 3
   form: comparison
   backend: web-interactive
   runner_up: manim (rejected: venue needs exploring)
+kit:                               # filled at step 3, see routing.md → Kit plan
+  deep: [d3]                       # read before building; run their review checklists
+  outs: [manim]                    # known fallbacks, read only if needed
+  not_used:
+    - remotion: no video in this venue
 ```
 
 ## `truth` levels

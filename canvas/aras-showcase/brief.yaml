@@ -1,5 +1,5 @@
 id: aras-showcase
-status: storyboard approved; building the timeline
+status: done (trailer + web player delivered; sound verified by the user)
 takeaway: >
   Aras is three independent minds (vision, radar, ego-motion) watching the road;
   when all three agree a collision is coming, the motorcycle brakes itself.
@@ -68,3 +68,21 @@ route:
   form: showcase (with mechanism inside it: the three-way vote)
   backend: web-interactive (three.js scene + HTML/CSS HUD overlay), then trailer via capture + ffmpeg
   runner_up: remotion for the trailer (rejected for now: stub backend, and capture keeps one source of truth)
+kit:                               # back-filled after the job: what was actually used
+  deep:
+    - three.js (npm): scene, GLB loading, clipping-plane scan, bloom
+    - blender-mcp + Poly Pizza: sourcing, posing and mounting the bike, rider and CAD
+    - video-shotcraft: aesthetic rules (R/Q/S), shot cards fui-hud-moves and tension-camera-moves,
+      sound-design, sfx-source.py (Freesound CC0), final-review
+    - lemo-opuscar: DIRECTOR (hook, signature shot, camera moves), hologram-hud STYLE (rolling values, plates)
+    - librosa: beat grid and drop of the music
+    - Playwright + ffmpeg: frame-exact capture, encoding, offset measurement
+  outs:
+    - remotion: if capture had failed or the trailer needed editing beyond the timeline
+  not_used:
+    - manim: no maths explainer in a showcase
+    - motion-canvas: the SVG HUD covered 2D motion
+    - d3: no charts
+    - react-three-rapier: braking is scripted from Aras's thresholds, not simulated
+    - rerun: no recorded Aras logs exist
+    - pixelfx: not pixel art

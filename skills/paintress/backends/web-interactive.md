@@ -74,3 +74,21 @@ named in the Brief's `success` and screenshot each. Save to `out/frames/`.
 - SVG with more than a few thousand elements gets slow: switch those layers to Canvas.
 - `file://` blocks `fetch` of sibling files in some browsers: inline the data, or say
   the page needs to be served.
+
+## Learned on jobs
+
+From aras-showcase (3D showcase + trailer):
+- **One timeline, pure function of time.** `at(t)` returns scene, camera and HUD state; the
+  player, scrubbing and capture all call it, so they always agree. Keep a separate world clock
+  when the story stops time (freeze, slow motion) while the camera keeps moving.
+- **HUD as SVG in a fixed 1920×1080 design space**, regenerated per frame from state; project
+  3D anchors to screen for brackets and callouts. Put text on dark plates, never on the subject.
+- **Models from Blender as one GLB** with meaningful node names; style by name in three.js
+  (edges over dark fills for line looks).
+- **Video = frame-exact capture.** `?capture=1` disables the UI; `window.__setT(t)` renders one
+  frame; Playwright screenshots every frame (Chromium flags: `--use-angle=swiftshader
+  --enable-unsafe-swiftshader`); ffmpeg encodes. Slow (~1 s/frame) but deterministic.
+- **ES modules + fetch need a server** (`python3 -m http.server`); `file://` won't load.
+- **Audio in the player:** the picture clock leads and the audio re-syncs on drift; browsers
+  need a click before sound plays.
+

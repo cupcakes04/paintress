@@ -7,6 +7,8 @@ Newest first. Each entry: what was decided, why, and who decided.
 
 | # | Decision | Why | By |
 |---|---|---|---|
+| 26 | **Kit plan** at routing: `deep` / `outs` / `not_used` (with reasons) in the Brief; revisit on failure. | Can't read every tool up front, but the depth decision should be explicit, with fallbacks named. | user |
+| 25 | Independent (clean-context) reviewer: **not required for private jobs**; offer it for jobs that ship or go public. Self-review is always labelled as such. | Cost vs value; vendor checklists still run as self-review. | user |
 | 24 | aras-showcase sound v2: Freesound CC0 Foley + Mixkit music on a librosa beat grid, music/engine tape-stop on the world clock; synthesis only with a stated reason. | v1 broke shotcraft S1/S4. | user ("redo"), Claude (craft) |
 | 23 | **Vendor pass** added to review (`references/review.md` 2b): run each consulted vendor's own review checklist, log a result table in the job notes. | Consulting guidance at decision time isn't enough; the sound pass skipped two rule sets until asked. | Claude proposed, user agreed to the redo |
 | 22 | aras-showcase sound: **synthesised SFX** (lock-on click, warning tone, brake pulse, stamp) made in code; music only if a CC0 track is easy to find. | The user wants to try sound; synthesis has no licence friction and no sourcing step. | Claude (user: "try a bit") |
@@ -34,7 +36,6 @@ Newest first. Each entry: what was decided, why, and who decided.
 
 ## Open questions
 
-- Independent reviewer: shotcraft's final review wants a clean-context reviewer agent. Use one (costs a subagent run) for jobs that ship, or keep self-review for private ones?
 
 - The default palette hasn't been checked for colour-blind safety yet.
 - Do hand-off backends need a translation layer from the Brief to each skill's own format, or is the Brief enough?

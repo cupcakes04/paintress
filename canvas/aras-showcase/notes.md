@@ -151,6 +151,23 @@ independent clean-context reviewer; not done, see open items):
 
 Not verified: nobody has listened yet (Claude can't hear); independent reviewer not run.
 
+Rest of shotcraft `final-review.md`, **self-review** (independent reviewer not required for
+private jobs, decision 25). Shot-card checks (S) compare against the cards' parameters.
+
+| Item | Result |
+|---|---|
+| P1–P2 positioning, focus | ✓ the three-way vote and the brake carry the piece |
+| P3 misleading claims | ✓ callouts state only real capabilities (an invented "77 GHz" was removed); the scenario is illustrative by Brief; motorcycle vs the bicycle prototype is the user's choice |
+| F1–F3 every feature visible, no repeats | ✓ four hardware parts, vote, brake, haptics; tagline once |
+| V1–V4 look | ✓ style A tokens throughout; no Eva names, logos or kanji |
+| S3 lock-on vs card | ✓ fly-in + overshoot 2.2 → 0.94 → 1 in 0.33 s; used once (card limit 2) |
+| S3 bullet-time vs card | ✓ ~27 frames out to 52°, slow drift, ~27 frames back; world fully still (world clock 0) while the camera moves |
+| B1 storyboard | ✓ v2 (hook changed after review, approved by the user's second watch) |
+| B3 holds | ✓ title ~2.6 s; callouts rest 0.5 s after the last lock |
+| D1–D4 data and assets | ✓ illustrative declared; personal footage unused; fonts awaited before render |
+| Q sharpness, framing, shake, light | ✓ native 1080p SVG text; shake only on the brake pulse; bloom subtle |
+| Q transitions | deliberate: hard cuts (Eva grammar); the hook's scan is the in-medium transition Lemo asks for |
+
 ## Credits
 
 - "Motorcycle" by Poly by Google, https://poly.pizza/m/dse64pqMKAR, CC-BY 3.0
@@ -176,4 +193,10 @@ Not verified: nobody has listened yet (Claude can't hear); independent reviewer 
 
 ## Promote?
 
-(at the end of the job)
+Candidates, **awaiting the user's agreement** (learn.md: promote only what the user agrees to):
+1. Recipe `showcase--web-interactive--decision-timeline`: two-clock timeline (film vs world),
+   HUD modes as a pure SVG function, scan-in hook via clipping plane, frame-exact capture
+   (`__setT` + Playwright) → trailer, sound on the same clock (tape-stop). Minimal `src/` without assets.
+2. Recipe `asset--blender--rider-on-vehicle`: sourcing on Poly Pizza, posing a glTF rig with
+   hand-solved two-bone IK, mounting real CAD, GLB export. Mostly notes plus one script.
+3. Style pack `magi`: not yet (rule: only when picked again).

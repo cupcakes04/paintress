@@ -28,7 +28,7 @@ can't satisfy the Brief, it says so and stops instead of quietly changing the Br
 | remotion | | stub (check licence: free for individuals and small teams only) |
 | r3f-rapier | | stub |
 | rerun | | stub |
-| blender | | stub (needs Blender + blender-mcp on the user's machine) |
+| blender | | partial: used as the asset stage (source/pose/export) on aras-showcase; no render backend file yet |
 | hand-off: lemo-opuscar | | stub |
 | hand-off: pixelfx | | stub |
 | hand-off: video-shotcraft | | stub |

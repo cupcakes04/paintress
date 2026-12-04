@@ -29,6 +29,11 @@ when a submodule is added, updated, or set up on this machine.
 
 - Poly Haven (CC0, no key) is props, nature, HDRIs and textures: **no vehicles, no people**.
   For those use Poly Pizza (free key; low-poly; CC0 or CC-BY) or Sketchfab (free key; per-model licences).
+- Quaternius rigs from Poly Pizza import with ~6 mm bones: Blender IK can't reach; solve limbs by hand.
+- Sound effects: shotcraft's `assets/scripts/sfx-source.py` searches and downloads Freesound with no
+  key (CC0 by default) and writes a manifest + credits. Run with `python3 -I`, from the skill root.
+- Music: shotcraft bundles Mixkit tracks (`assets/audio/bgm/`, licence table in `ATTRIBUTION.md`).
+  Beat grid / drop: librosa via `uv run --with librosa --with numpy`.
 
 ## Set up on this machine (as of 2026-12-04)
 
