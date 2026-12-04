@@ -22,7 +22,7 @@ can't satisfy the Brief, it says so and stops instead of quietly changing the Br
 
 | Backend | File | State |
 |---|---|---|
-| web-interactive | `web-interactive.md` | v1 draft |
+| web-interactive | `web-interactive.md` | v1, used on aras-showcase (3D + trailer) |
 | manim | `manim.md` | v1 draft |
 | motion-canvas | | stub |
 | remotion | | stub (check licence: free for individuals and small teams only) |
