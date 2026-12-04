@@ -64,6 +64,10 @@ Sketchfab, Poly Pizza) or generate (Meshy, Tripo, Rodin, Hunyuan) a motorcycle a
 rider, but Blender isn't installed here. Decision pending: set up Blender, or a code
 mannequin, or no rider.
 
+**Round 5:** (a) Blender route. Blender 5.3 installed by nicholas; add-on + MCP server set up
+(`dev/setup-blender-mcp.md`). Next: source a motorcycle + rider (Poly Pizza / Poly Haven),
+export GLB into `assets/models/`, render in style A edges. Record model credits here.
+
 ## Promote?
 
 (at the end of the job)

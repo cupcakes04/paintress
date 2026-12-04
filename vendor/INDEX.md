@@ -29,4 +29,4 @@ when a submodule is added, updated, or set up on this machine.
 
 | Ready | Not set up |
 |---|---|
-| node, npm, python3, ffmpeg, Playwright Chromium (per job `src/`), three.js (per job) | Blender + blender-mcp, manim, LaTeX |
+| node, npm, python3, ffmpeg, uv, Playwright Chromium (per job `src/`), three.js (per job); **Blender 5.3 (Windows) + mcp-for-blender 2.5.0**, setup in `dev/setup-blender-mcp.md` | manim, LaTeX |
