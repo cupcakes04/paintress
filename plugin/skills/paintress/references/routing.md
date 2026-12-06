@@ -39,6 +39,9 @@ Rough first draft, to be corrected by real jobs. ✅ = backend file is written,
 | pixel-art game effects | ◻ hand-off: pixelfx |
 | product or promo video | ◻ hand-off: video-shotcraft |
 | audio-driven (beat-synced) | ◻ `remotion` + librosa for beat times |
+| 3D object that must be correct (parts fit, joints move), any venue | ◻ hand-off: text-to-cad (exact CAD → GLB/STEP); look in Blender or on the web |
+| invented, highly detailed 3D object that only has to look right | ◻ hand-off: blender-by-parts (costly: many agents, hours of build) |
+| web, a 3D model to turn, recolour by part or pull apart | ◻ hand-off: blender-to-web (any Blender model or GLB) |
 
 ### Tie-breakers
 
@@ -47,7 +50,9 @@ Rough first draft, to be corrected by real jobs. ✅ = backend file is written,
 2. Faster feedback wins when two backends fit equally: web-interactive renders and
    screenshots in seconds; video backends take minutes.
 3. Prefer what the user can open and share without installing anything.
-4. `play` with real physics claims → render with a game engine but simulate with the
+4. 3D geometry: if the user has real CAD, import it and never re-model it; build new
+   geometry as exact CAD when fit or motion must hold, as meshes when only the look matters.
+5. `play` with real physics claims → render with a game engine but simulate with the
    user's model. Game physics is tuned to look right, not to be right.
 
 ### Hand-offs
@@ -71,8 +76,40 @@ them). Write it into the Brief's `kit:` and say it in the route checkpoint:
 Revisit the plan when something fails or the route changes; move tools between buckets and
 log it in `notes.md`.
 
-## Say it in two lines
+## Pitch directions, not one route
 
-After routing, tell the user: the form, the backend, and one runner-up with why it
-lost. Example: "A comparison, built as an interactive web page. Runner-up: a Manim
-animation, but your viewers need to click into the examples."
+The user knows what must be understood; they usually don't know what's possible. This is
+where you bring the ideas. Once the takeaway passes intake, pitch **2–3 directions** before
+committing to a backend, and let the user pick. Run steps A and B once per direction.
+
+Each direction, in a few lines:
+
+- **Name and one sentence**: what the viewer sees and does.
+- **Deciding frame**: the one frame that carries the takeaway.
+- **Form and backend** (hand-offs included).
+- **Cost**: build effort, installs, anything the user must provide.
+- **Gives up**: what this direction loses compared with the others.
+
+Rules:
+
+- Directions differ **in kind** (form, medium, interaction), not in look. Looks come later,
+  as style variants.
+- Draw on the whole kit from step 0, outs included: the pitch is how the user learns what
+  the kit can do.
+- When there's a case for it, at least one direction goes beyond the literal request (asked
+  for a video, but letting viewers try it would prove the claim better). Say why.
+- Recommend one and say why. The user may pick, mix, or reject all; then pitch again.
+- One direction is enough only when the user already fixed the form and medium exactly.
+  Then name it and one runner-up with why it lost.
+- Record what was pitched and why the pick won in the Brief (`route.pitched`).
+
+Example, for the takeaway "the new checkout halves abandoned carts", on a web page:
+
+| | A. Funnel race | B. Shop it yourself | C. Thirty-second cut |
+|---|---|---|---|
+| Viewer | watches two funnels drain side by side | clicks through both checkouts, sees their own drop-off point | watches a promo built from real screen captures |
+| Deciding frame | the old funnel's bottom bar at half the new one's | their abandoned basket beside the new flow's receipt | the before/after numbers over the new flow |
+| Backend | `web-interactive` (D3), data-true | `web-interactive`, illustrative flows + real rates | hand-off: video-shotcraft |
+| Gives up | no sense of *why* carts drop | slower to build; needs both flows mocked | can't be explored; needs captures |
+
+Recommend B if the audience must believe the *why*, A if they only need the number.

@@ -12,6 +12,7 @@ lives in this repo, not in Claude's memory.
   communicate, what counts as good enough. Technical background (data science,
   robotics, control, computer vision); no design or visual-art background. Has taste
   in the form of references (games, films, art he likes) but not design vocabulary.
+  Use his background to pitch explanations, never to predict what he'll make: his work varies.
 - **Claude**: the art department and the engineer. Owns craft decisions (palette,
   type, motion, layout, engine idioms) and the implementation. Proposes; the user decides.
 

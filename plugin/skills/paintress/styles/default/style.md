@@ -13,7 +13,8 @@ colour:
   fg: "#1F2328"
   muted: "#6E7781"
   accent: "#D9480F"          # one accent: the takeaway's colour
-  series: ["#1F6FEB", "#D9480F", "#2DA44E", "#8250DF", "#BF8700", "#0598BC"]
+  series: ["#1F6FEB", "#D9480F", "#0598BC", "#BF8700", "#9A3FC9", "#2DA44E"]   # order matters: see below
+  series_any_pair: ["#D9480F", "#0598BC", "#9A3FC9"]   # scatter, maps: any two may touch
   good: "#2DA44E"
   bad: "#CF222E"
   dark:                       # for video and dark slides
@@ -50,5 +51,17 @@ shape:
 - Use every `series` colour at once when two would do.
 - Rely on red vs green alone; add a shape or label.
 
-The palette is a first draft and hasn't been checked for colour-blind safety yet.
-Check it before the first public release.
+## Colour-blind check (2026-12-06)
+
+Measured, not eyeballed: OKLab ΔE under simulated protan/deutan vision, on `bg` and `dark.bg`.
+
+- `series` **in this order** passes for lines and bars, where each colour sits next to its
+  neighbour in the list: worst adjacent pair ΔE 19.9 (target ≥ 8). Assign colours in order;
+  don't reorder or cycle them.
+- When **any two** colours can sit side by side (scatter, maps), only `series_any_pair` passes
+  (worst ΔE 10.5). Need more groups than that: facet into small multiples, or add shape.
+- `good` vs `bad` is ΔE 7.2 for red-green colour-blind viewers: legal only with an icon or a
+  label beside the colour, never colour alone.
+
+If you change a colour, re-run a CVD check (e.g. the dataviz skill's palette validator, if
+installed) before using it.

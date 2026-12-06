@@ -42,7 +42,9 @@ success:                           # checkable statements, used in review
 route:                             # filled at step 3
   form: comparison
   backend: web-interactive
-  runner_up: manim (rejected: venue needs exploring)
+  pitched:                         # the directions offered, and why the pick won
+    - interactive bars by hour, click for examples (picked: viewers need to explore)
+    - manim walk-through of three failure cases (rejected: venue needs exploring)
 kit:                               # filled at step 3, see routing.md → Kit plan
   deep: [d3]                       # read before building; run their review checklists
   outs: [manim]                    # known fallbacks, read only if needed

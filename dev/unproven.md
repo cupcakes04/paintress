@@ -8,9 +8,9 @@ a job proves it (link the job).
 | `truth: data-true` path | aras-showcase was illustrative | build a visual where every mark traces to real data (e.g. a CSV) and pass review's truth audit |
 | `truth: model-true` path | no job drove motion from a user's model | animate from equations or simulation output the user provides |
 | Reusing a recipe | the first recipe was just promoted | start from `recipes/showcase--web-interactive--decision-timeline` and render the required departing variant |
+| Pitching 2–3 directions at routing | added before any job used it (the maintainer asked for it) | a job where the user picks from a pitch; note whether the pick beat the literal request |
 | Reusing a style pack | `phosphor-hazard` was just promoted | apply it to a different subject and check it still reads |
 | Intake with someone other than the maintainer | only the maintainer has been interviewed | run a job for another person or audience |
-| Hand-off backends (lemo-opuscar, pixelfx, video-shotcraft) | all stubs | route a job to one and review its output against the Brief |
+| Hand-off backends (lemo-opuscar, pixelfx, video-shotcraft, text-to-cad, blender-by-parts, blender-to-web) | all stubs | route a job to one and review its output against the Brief |
 | Blender as a render backend | used only as the asset stage | render final frames in Blender |
 | Default style pack | never used on a job | a job with no references |
-| Colour-blind safety of the default palette | never checked | run a CVD simulation on the default swatch |
