@@ -7,6 +7,7 @@ Newest first. Each entry: what was decided, why, and who decided.
 
 | # | Decision | Why | By |
 |---|---|---|---|
+| 43 | A user's own style packs live **in their project** (`<project>/paintress/styles/`), like recipes; no personal/global folder. | A look comes back on purpose (decision 15); packs travel with the project. | user |
 | 42 | **Blind judging against a reference stays inside the blender-by-parts hand-off**, not in core `review.md`. Revisit if a public job needs a quality bar against a reference. | Cost (28 of 34 agents on his engine were judges or inspectors); decision 25 already offers an independent reviewer for jobs that ship. | Claude |
 | 41 | `routing.md` gains 3D rows as ◻ hand-off stubs (text-to-cad, blender-by-parts, blender-to-web) and a geometry tie-breaker (real CAD → import; fit/motion → exact CAD; looks only → meshes). Backend files wait for a job. | Routing knows the options now; proving them needs a run (decision 28). | Claude |
 | 40 | **Default palette fixed and measured**: series reordered and purple `#8250DF` → `#9A3FC9`; adjacent pairs ΔE ≥ 19.9 under protan/deutan on light and dark; a 3-colour `series_any_pair` set for scatter and maps; good/bad needs an icon or label. Measured with the dataviz skill's validator. | It failed: green↔orange adjacent (ΔE 5.6 deutan), blue↔purple hard to tell apart even with full colour vision. | Claude |
@@ -60,4 +61,3 @@ Newest first. Each entry: what was decided, why, and who decided.
 ## Open questions
 
 - Do hand-off backends need a translation layer from the Brief to each skill's own format, or is the Brief enough? Needs the first hand-off job to answer.
-- Where a user's own reusable style packs live (their project vs a personal folder).

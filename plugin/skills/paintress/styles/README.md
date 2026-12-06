@@ -37,7 +37,7 @@ When the Brief has `style.references`, this is your job, not the user's:
    propose how to keep the feel without losing legibility.
 3. **Make 2–3 variants** that interpret the qualities differently (e.g. faithful,
    restrained, bold), render the same key frame in each, and let the user pick.
-4. **Save the winner** as a pack if the user is likely to reuse it.
+4. **Save the winner** as a pack if the user is likely to reuse it (see *Where packs live*).
 
 ### Borrow qualities, not the thing
 
@@ -53,6 +53,14 @@ quality; a recognisable character or the game's title card is not.
 - If the look matters to the user (`effort: polish`, a showcase, public release),
   render the **same key frame** in 2–3 packs and let them pick. Don't describe styles in words.
 - A choice the user makes repeatedly is a signal: offer to save it as their own pack.
+
+## Where packs live
+
+- Packs that ship with Paintress: `styles/` in this plugin.
+- A user's own packs: **in their project**, `<project>/paintress/styles/<name>/`, next to
+  their recipes. Never in a personal or global folder: a look comes back on purpose, not by
+  default. To use a pack in another project, copy it there.
+- Check both locations when choosing a pack (step 5).
 
 ## Borrowing
 
