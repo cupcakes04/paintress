@@ -3,6 +3,14 @@
 Newest first. Each entry: what was decided, why, and who decided.
 "user" = maintainer decided; "Claude" = Claude proposed and the user accepted or didn't object.
 
+## 2026-12-06: 3D geometry sources
+
+| # | Decision | Why | By |
+|---|---|---|---|
+| 37 | Vendored **text-to-cad** (earthtojake, MIT) as `vendor/skills/text-to-cad`. We use its `cad`, `render` and `robot-simulation` skills; the manufacturing, PCB and fabrication skills are out of scope. | Real CAD (exact solids, joints, exact interference, GLB/STEP/URDF) for objects that must be correct: the CAD-first route, already packaged. Searched alternatives: build123d-mcp and agentcad (lower level, covered), Zoo (paid key, proprietary language), blender-modeler (weaker), EL4CTEO/blender-skills (craft pack, not a pipeline). | user |
+| 36 | Vendored **blender-to-web** (cth9191, MIT; from a video on the method) as `vendor/skills/blender-to-web`: `blender-by-parts` (invented detailed objects built from a numbers file by parallel agents, judged blind) and `blender-to-web` (any Blender model to a three.js page). Not redundant with blender-mcp (live single assets) or lemo/shotcraft (look, promo shots); its overlap is with Paintress core (own intake, contracts, judges). | Fills the "original detailed 3D object" and "3D model on a page, pulled apart" gaps. Hand-off plus knowledge source, per decision 2. | user |
+| — | Geometry source follows the Brief's truth: real CAD if it exists (never re-modelled), text-to-cad when fit/motion must hold, blender-by-parts for looks-only hero objects. Table in `vendor/INDEX.md`. No backend or recipe until a job needs it. | Blender is meshes for appearance; CAD is exact solids. Pick by what must be true. | Claude |
+
 ## 2026-12-04: Founding decisions
 
 | # | Decision | Why | By |
@@ -50,3 +58,5 @@ Newest first. Each entry: what was decided, why, and who decided.
 - The default palette hasn't been checked for colour-blind safety yet.
 - Do hand-off backends need a translation layer from the Brief to each skill's own format, or is the Brief enough?
 - Where a user's own reusable style packs live (their project vs a personal folder).
+- Blind judging against a reference with a pass rule fixed before round 1 (blender-by-parts): adopt in `review.md` for public jobs, or leave it to hand-off? Costly (28 of 34 agents were judges/inspectors on his engine).
+- `routing.md` doesn't yet route "3D object" jobs by geometry source; wait for the first real 3D-object job.

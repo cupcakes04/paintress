@@ -42,3 +42,11 @@
 	path = vendor/skills/lemo-opuscar
 	url = https://github.com/lemomo-ai/lemo-opuscar
 	shallow = true
+[submodule "vendor/skills/blender-to-web"]
+	path = vendor/skills/blender-to-web
+	url = https://github.com/cth9191/blender-to-web
+	shallow = true
+[submodule "vendor/skills/text-to-cad"]
+	path = vendor/skills/text-to-cad
+	url = https://github.com/earthtojake/text-to-cad
+	shallow = true

@@ -28,6 +28,8 @@ then a backend. A repo being here is not a reason to use it. See
 | `skills/lemo-opuscar` | lemomo-ai/lemo-opuscar | `plugin/skills/lemo-opuscar/SKILL.md` | code MIT; **docs and style prompts CC BY-NC 4.0**; demo films CC BY 4.0 |
 | `skills/pixelfx` | patch-gg/pixelfx | `skills/pixelfx/SKILL.md` | MIT |
 | `skills/video-shotcraft` | Vincentwei1021/video-shotcraft | `SKILL.md` | Apache-2.0 |
+| `skills/blender-to-web` | cth9191/blender-to-web | `skills/blender-by-parts/SKILL.md`, `skills/blender-to-web/SKILL.md` | MIT |
+| `skills/text-to-cad` | earthtojake/text-to-cad | `skills/cad/SKILL.md` (plugin: `.claude-plugin/`) | MIT |
 
 To *use* one of these skills, install it as a plugin from its upstream. These copies
 are for reading how it works.

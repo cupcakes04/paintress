@@ -24,6 +24,18 @@ when a submodule is added, updated, or set up on this machine.
 | lemo-opuscar | Film direction in code: ~80 film styles, each a full `STYLE.md` (look, materials, colour, type, camera, native moves); director's workflow; render technique; CC0 Poly Haven assets in `core/assets/` | short films, any time-based piece needing a strong look; picking a film look | `DIRECTOR.md`, `TECHNIQUE.md`, `styles/*/STYLE.md` (docs CC BY-NC: follow, don't copy) |
 | video-shotcraft | Remotion product-promo pipeline: 124 shot recipe cards (camera, data, opening, outro, typography, effects, transitions), aesthetic rules, SFX/BGM sourcing, co-creation checkpoints | product/promo videos; any single shot needing a proven motion recipe | `SKILL.md`, `references/aesthetic-rules.md`, `references/shots/` |
 | pixelfx | 244 code-drawn pixel-art effects; drop into browser games; sprite sheet export | pixel-art games or effects | `skills/pixelfx/SKILL.md` |
+| text-to-cad | Real CAD as build123d Python (exact solids, mm): parts, assemblies, **joints and mechanism poses**, exact interference check, explode/reveal animations baked into the GLB; exports STEP/GLB/STL; Blender renders (stills, turntables, mechanism films, headless `bpy`); URDF/SRDF/MJCF from the CAD. Also manufacturing checks, drawings, FEA, PCB (not ours) | an object that must be **correct**: a real or engineered mechanism, parts that fit and move; robot descriptions | `skills/cad/SKILL.md`, `skills/render/SKILL.md`, `skills/robot-simulation/SKILL.md` |
+| blender-by-parts (in blender-to-web) | An **invented**, highly detailed object built in Blender from a numbers file (`parts.json`): parts inspector before building, one builder agent per section in parallel, assembly check by numbers, blind judges against a reference, film render on own or rented GPUs. Costly (his engine: 34 agents, ~9 h) | a cinematic hero object that only has to look right; no CAD exists | `skills/blender-by-parts/SKILL.md`, `references/lessons.md` |
+| blender-to-web | Any Blender model → live three.js page that keeps the render's look: `web.json` contract first, cut what can't be seen, bake materials, per-part colour, named sections (pull apart), page patterns (film hero dissolving into live 3D, teardown) | putting a 3D model (from either of the above, or sourced) on a web page | `skills/blender-to-web/SKILL.md`, `references/heavy-model.md`, `page-patterns.md` |
+
+## Where 3D geometry comes from (by the Brief's truth)
+
+| Truth | Source | Then |
+|---|---|---|
+| data-true / model-true, CAD exists | the real CAD (import it; **never re-model**) | Blender for look; blender-to-web for a page |
+| illustrative, but fit or motion must be believable (explode, joints) | text-to-cad (build123d) | its render skill or Blender; GLB to blender-to-web |
+| illustrative, looks only (hero film) | blender-by-parts | its own render; blender-to-web for a page |
+| props, people, set dressing | blender-mcp sourcing/generation | — |
 
 ## Sourcing notes (learned on jobs)
 
@@ -35,8 +47,8 @@ when a submodule is added, updated, or set up on this machine.
 - Music: shotcraft bundles Mixkit tracks (`assets/audio/bgm/`, licence table in `ATTRIBUTION.md`).
   Beat grid / drop: librosa via `uv run --with librosa --with numpy`.
 
-## Set up on this machine (as of 2026-12-04)
+## Set up on this machine (as of 2026-12-06)
 
 | Ready | Not set up |
 |---|---|
-| node, npm, python3, ffmpeg, uv, Playwright Chromium (per job `src/`), three.js (per job); **Blender 5.3 (Windows) + mcp-for-blender 2.5.0**, setup in `dev/setup-blender-mcp.md`; manim 0.22.1 via `uv run --with manim` (system libs installed: cairo, pango) | LaTeX (`MathTex` needs it; use `Text` otherwise) |
+| node, npm, python3, ffmpeg, uv, Playwright Chromium (per job `src/`), three.js (per job); **Blender 5.3 (Windows) + mcp-for-blender 2.5.0**, setup in `dev/setup-blender-mcp.md`; manim 0.22.1 via `uv run --with manim` (system libs installed: cairo, pango) | LaTeX (`MathTex` needs it; use `Text` otherwise); text-to-cad's `cad` CLI (`uv tool install cad`; first render run downloads bpy, 260–430 MB); blender-by-parts' headless Blender from WSL (untested against the Windows install) |
