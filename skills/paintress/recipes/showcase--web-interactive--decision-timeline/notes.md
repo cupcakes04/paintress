@@ -37,8 +37,8 @@ that look was the job's, not this recipe's).
 ## Pitfalls
 - Swiftshader capture is ~1 s/frame: render a contact sheet before a full video.
 - `file://` won't load modules: serve the folder.
-- Test installs from `node_modules` inside the plugin folder get copied into installs: test
-  recipes outside the plugin, or delete `node_modules/` and `out/` after.
+- `node_modules` left inside the skill folder gets copied along with it: test
+  recipes outside the skill folder, or delete `node_modules/` and `out/` after.
 
 ## Files
 `src/`: minimal skeleton of the pattern (`timeline.js`, `hud.js`, `main.js`, `shoot.mjs`).

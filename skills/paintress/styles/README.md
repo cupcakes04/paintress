@@ -56,7 +56,7 @@ quality; a recognisable character or the game's title card is not.
 
 ## Where packs live
 
-- Packs that ship with Paintress: `styles/` in this plugin.
+- Packs that ship with Paintress: `styles/` in this skill.
 - A user's own packs: **in their project**, `<project>/paintress/styles/<name>/`, next to
   their recipes. Never in a personal or global folder: a look comes back on purpose, not by
   default. To use a pack in another project, copy it there.

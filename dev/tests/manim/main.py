@@ -1,4 +1,4 @@
-"""Backend check for plugin/skills/paintress/backends/manim.md.
+"""Backend check for skills/paintress/backends/manim.md.
 
 Follows the file's skeleton and claims: one takeaway, data drives motion through a
 ValueTracker + always_redraw (no hand keyframes), style tokens from styles/default (dark),

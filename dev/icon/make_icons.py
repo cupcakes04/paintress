@@ -1,4 +1,4 @@
-"""Paint the plugin icon variants as SVG (no AI images, no source artwork).
+"""Paint the icon variants as SVG (no AI images, no source artwork).
 Qualities borrowed from the user's references: halo arc, light ribbons, drips, flecks,
 painterly texture. Run: python3 dev/icon/make_icons.py → dev/icon/out/<name>.html
 (rendered to PNG by dev/icon/render.mjs)."""

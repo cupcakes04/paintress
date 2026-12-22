@@ -1,7 +1,16 @@
 # Decisions
 
 Newest first. Each entry: what was decided, why, and who decided.
-"user" = maintainer decided; "Claude" = Claude proposed and the user accepted or didn't object.
+Older entries keep the names used then (`plugin/`, `CLAUDE.md`). "user" = maintainer decided; "Claude" = Claude proposed and the user accepted or didn't object.
+
+## 2026-12-22: move to Windows, model-neutral
+
+| # | Decision | Why | By |
+|---|---|---|---|
+| 47 | **Blender route proven on Windows** by `canvas/blender-smoke/` (Poly Haven chair + HDRI, lit, EEVEE render, GLB export). Poly Haven had to be switched on in the add-on first. The MCP server didn't connect because `uv` was installed after the client started (restart the client); `canvas/blender-smoke/src/bl.py` drives the add-on socket directly as a fallback. Still no `backends/blender.md`: it waits for a real job (decision 6). | Setup was only checked by version numbers; a run found the gaps. | Claude |
+| 46 | `CLAUDE.md` renamed **`AGENTS.md`**, and no `CLAUDE.md` is kept. Wording made agent-neutral. Updates decision 9. | One instruction file for every agent. Claude Code (2.1.277+) reads `AGENTS.md` itself when there is no `CLAUDE.md`. | user |
+| 45 | **Plugin packaging removed**; Paintress is a plain skill folder, **`skills/paintress/`**, copied into whichever agent's skills folder. Icon kept in `dev/icon/icon.png` and shown in the README. Supersedes decisions 1, 27 and the plugin parts of 31. No version number any more. | The user wants to be model-free; the plugin only served Claude Code. Cost: no one-command install or automatic updates. | user |
+| 44 | The repo is worked on **natively in Windows** (`D:\Projects\paintress`; not under `D:\gdrive`, which syncs to Google Drive), no longer in WSL. Blender MCP is registered in **`.mcp.json`** (`uvx`, pinned 2.5.0, telemetry off); the WSL wrapper is kept but unused. Supersedes the WSL part of decision 20. | Blender (and possibly AutoCAD later) runs on Windows; no cross-system networking or temp-path workaround. | user |
 
 ## 2026-12-06: 3D geometry sources, pitching, palette
 

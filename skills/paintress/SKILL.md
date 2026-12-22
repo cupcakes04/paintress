@@ -62,7 +62,7 @@ not a rendering problem.
 
 ## Job folder
 
-Each job lives in the **user's** project, not in this plugin:
+Each job lives in the **user's** project, not in this skill's folder:
 
 ```
 <project>/paintress/<job-slug>/

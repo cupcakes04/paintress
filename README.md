@@ -1,8 +1,11 @@
+<img src="dev/icon/icon.png" alt="Paintress icon" width="160">
+
 # Paintress
 
 > Draft. Expect everything here to change after the first few real jobs.
 
-Paintress is a Claude Code plugin for making visuals that **communicate something**:
+Paintress is an agent skill (plain Markdown, for Claude Code, Codex and
+other AI agents that read `SKILL.md`) for making visuals that **communicate something**:
 an explainer animation, an interactive slide, a data replay, a 3D demo, a short film,
 a game-like toy. You say what the viewer should understand. Paintress works out how
 to show it, what it needs from you, and builds it.
@@ -49,7 +52,7 @@ shows two or three variants for you to pick. It never asks you to choose a font 
 
 | Piece | State |
 |---|---|
-| Core pipeline (`plugin/skills/paintress/`) | v1, tested end to end on one real job (`canvas/aras-showcase/`) |
+| Core pipeline (`skills/paintress/`) | v1, tested end to end on one real job (`canvas/aras-showcase/`) |
 | Backend: `web-interactive` | used: 3D showcase + frame-captured trailer |
 | Backend: `manim` | tested (`dev/tests/manim/main.py`): install, data-driven scene, renders, previews |
 | Blender (via blender-mcp) | asset stage working (setup: `dev/setup-blender-mcp.md`) |
@@ -58,26 +61,28 @@ shows two or three variants for you to pick. It never asks you to choose a font 
 | Style packs | `default`, `phosphor-hazard` |
 | Known gaps | `dev/unproven.md` |
 
-## Install (local, while developing)
+## Install
 
-```
-/plugin marketplace add /path/to/paintress
-/plugin install paintress@paintress
-```
+Copy `skills/paintress/` into the folder your agent reads skills from:
 
-Then ask for a visual in plain words, or invoke the skill directly.
+| Agent | All your projects | One project |
+|---|---|---|
+| Claude Code | `~/.claude/skills/paintress/` | `.claude/skills/paintress/` |
+| Codex | `~/.agents/skills/paintress/` | `.agents/skills/paintress/` |
+
+Then ask for a visual in plain words, or invoke the skill by name. Tested with Claude
+Code only so far. Other agents: point them at `SKILL.md`.
 
 ## Repo layout
 
 ```
-.claude-plugin/        marketplace manifest (points at plugin/)
-plugin/                the plugin itself; the only folder that gets installed
-  .claude-plugin/      plugin manifest
-  skills/paintress/    the plugin's single skill: core, backends, styles, recipes
+AGENTS.md              instructions for AI agents working on this repo
+.mcp.json              Blender MCP server for Claude Code
+skills/paintress/      the skill: core, backends, styles, recipes; the only folder you install
 canvas/                the maintainer's own jobs (not shipped); each has portrait/ for its finals
 dev/                   decisions, setup guides, scripts (not shipped)
 vendor/                git submodules: engine and skill sources, for reference only
-                       (not needed to use the plugin, see vendor/README.md)
+                       (not needed to use the skill, see vendor/README.md)
 ```
 
 ## Licence

@@ -1,12 +1,12 @@
 # vendor/
 
 Git submodules, all shallow. **Reference material for developing Paintress**: source,
-docs and examples to read when writing a backend or a recipe. The plugin never needs
-them at runtime, and people installing the plugin don't get them.
+docs and examples to read when writing a backend or a recipe. The skill never needs
+them at runtime, and people installing the skill don't get them.
 
 **This is a reading list, not a menu.** Routing picks a form from the Brief first,
 then a backend. A repo being here is not a reason to use it. See
-`plugin/skills/paintress/references/routing.md`.
+`skills/paintress/references/routing.md`.
 
 ## Engines (libraries)
 

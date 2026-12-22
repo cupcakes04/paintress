@@ -49,6 +49,10 @@ when a submodule is added, updated, or set up on this machine.
 
 ## Set up on this machine (as of 2026-12-06)
 
+**Moved to native Windows on 2026-12-22.** Found there: node, npm, Python 3.10, ffmpeg, uv, Blender 5.3 +
+mcp-for-blender 2.5.0. The rest of this table was checked in WSL only: Playwright Chromium, manim and
+each job's `node_modules` need installing on Windows when a job first needs them.
+
 | Ready | Not set up |
 |---|---|
-| node, npm, python3, ffmpeg, uv, Playwright Chromium (per job `src/`), three.js (per job); **Blender 5.3 (Windows) + mcp-for-blender 2.5.0**, setup in `dev/setup-blender-mcp.md`; manim 0.22.1 via `uv run --with manim` (system libs installed: cairo, pango) | LaTeX (`MathTex` needs it; use `Text` otherwise); text-to-cad's `cad` CLI (`uv tool install cad`; first render run downloads bpy, 260–430 MB); blender-by-parts' headless Blender from WSL (untested against the Windows install) |
+| node, npm, python3, ffmpeg, uv, Playwright Chromium (per job `src/`), three.js (per job); **Blender 5.3 (Windows) + mcp-for-blender 2.5.0**, setup in `dev/setup-blender-mcp.md`, **tested end to end 2026-12-22** (source, render, GLB export; Poly Haven must be ticked in the add-on panel); manim 0.22.1 via `uv run --with manim` (system libs installed: cairo, pango) | LaTeX (`MathTex` needs it; use `Text` otherwise); text-to-cad's `cad` CLI (`uv tool install cad`; first render run downloads bpy, 260–430 MB); blender-by-parts' headless Blender from WSL (untested against the Windows install) |
