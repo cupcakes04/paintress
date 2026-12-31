@@ -1,20 +1,20 @@
 # Working on Paintress
 
-This repo holds one agent skill, usable from any AI agent; the product is `skills/paintress/`. Read its
-`SKILL.md` first. Decisions and open questions are in `dev/decisions.md`: read it
-at the start of a session and update it whenever something is decided. Project state
-lives in this repo, not in an agent's private memory. Keep it model-neutral: nothing here or in
-the skill may depend on one AI vendor.
+Paintress is one project with two modes, each its own agent skill, usable from any AI agent:
+`skills/paintress-chroma/` and `skills/paintress-canvas/`. Read the `SKILL.md` of the
+mode you're working in first. Decisions and open questions are in `dev/decisions.md`: read it at the
+start of a session and update it whenever something is decided. Project state lives in this repo, not in an agent's private memory. Keep it model-neutral: nothing here or in
+the skills may depend on one AI vendor.
 
 ## Two modes, kept apart
 
-| Folder | Purpose | Works from |
-|---|---|---|
-| `chroma/` | **Explain**: the viewer should understand something. This is Paintress. | the skill: a Brief, then its pipeline |
-| `canvas/` | **Feel**: the viewer should feel something. Films made with generative video. | `canvas/README.md`: an `intent.md`, then its loop |
+| Mode | Purpose | Skill (ships) | Jobs (don't ship) |
+|---|---|---|---|
+| **Chroma** | **Explain**: the viewer should understand something | `skills/paintress-chroma/`: a Brief, then its pipeline | `chroma/<job>/` |
+| **Canvas** | **Feel**: the viewer should feel something. Films made with generative video. | `skills/paintress-canvas/`, a draft: an `intent.md`, then its loop | `canvas/<piece>/`, start from its `state.md` |
 
-Don't blend them: no feeling-only jobs through the skill's Brief, and nothing from `canvas/`
-goes into `skills/paintress/` unless the user decides it.
+Don't blend them: no feeling-only jobs through chroma's Brief, and nothing moves from one skill into
+the other unless the user decides it.
 
 ## Roles
 
@@ -55,7 +55,7 @@ goes into `skills/paintress/` unless the user decides it.
 
 ## Repo rules
 
-- Keep the three layers separate: core (`references/`) never names an engine;
+- In `skills/paintress-chroma/`, keep the three layers separate: core (`references/`) never names an engine;
   backends (`backends/`) never decide what to show; styles (`styles/`) never contain
   engine code.
 - The skill must work without `vendor/`. Read vendor sources to write backends; never
@@ -73,7 +73,7 @@ goes into `skills/paintress/` unless the user decides it.
   department; deciding without them wastes what's vendored. Follow, don't copy text.
 - Examples in skill files should vary across domains. Don't let one domain's
   examples leak in everywhere, because they bias routing.
-- **Everything in `skills/paintress/` ships.** Never leave `node_modules/`, renders or media there; run
+- **Everything in `skills/` ships.** Never leave `node_modules/`, renders or media there; run
   `dev/scripts/check-skill.sh` before committing skill changes (see `dev/setup-skill.md`).
 - New backends and recipes should come from real jobs, not speculation. A stub stays
   a stub until a job needs it.

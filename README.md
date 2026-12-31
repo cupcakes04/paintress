@@ -4,16 +4,27 @@
 
 > Draft. Expect everything here to change after the first few real jobs.
 
-Paintress is an agent skill (plain Markdown, for Claude Code, Codex and
-other AI agents that read `SKILL.md`) for making visuals that **communicate something**:
-an explainer animation, an interactive slide, a data replay, a 3D demo, a short film,
-a game-like toy. You say what the viewer should understand. Paintress works out how
-to show it, what it needs from you, and builds it.
+Paintress helps people who are technical but not designers make visual work with an AI agent.
+You bring what it should say or how it should feel. The agent carries the craft.
 
-It is built for people who are technical but not designers. You are the expert on
-the *content*. Paintress carries the *craft*.
+It has two modes, each its own agent skill (plain Markdown, for Claude Code, Codex and other AI
+agents that read `SKILL.md`):
 
-## The idea: three layers, cleanly separated
+| Mode | The viewer should | For example | State |
+|---|---|---|---|
+| **Paintress Chroma** | **understand** something | an explainer animation, an interactive slide, a data replay, a 3D demo | v1, used on one real job |
+| **Paintress Canvas** | **feel** something | a mood piece, a music video, a scene from a story | draft, nothing finished with it yet |
+
+They are kept apart on purpose. Chroma starts from a takeaway and can be checked against facts. Canvas
+starts from a half-formed thought and is judged by whether it lands. If you want both, pick the one
+that leads.
+
+## Paintress Chroma: explain
+
+You say what the viewer should understand. Chroma works out how to show it, what it needs from
+you, and builds it.
+
+### Three layers, cleanly separated
 
 ```mermaid
 flowchart TB
@@ -42,48 +53,66 @@ flowchart TB
   a web page. You never have to author one: you pick from rendered variants.
 
 The design rule that follows from "not a designer": **grill on intent, show for taste.**
-Paintress questions you hard about what must be communicated. It challenges vague
+Chroma questions you hard about what must be communicated. It challenges vague
 takeaways, names contradictions and states its assumptions for you to correct, because
 ambiguity there wastes the whole build. On looks, it asks for **references** (a game,
 film or site you like) rather than design vocabulary, turns them into a style, and
 shows two or three variants for you to pick. It never asks you to choose a font or a hex code.
 
+## Paintress Canvas: feel
+
+You bring a thought, the agent directs, a generative video model renders, and you judge:
+
+```mermaid
+flowchart LR
+    I["Intent<br/>argued out,<br/>one page"] --> R["References<br/>characters,<br/>places"] --> P["Plan<br/>shots, prompts,<br/>cost"] --> D["Draft<br/>cheap"] --> C["Critique<br/>you, then a<br/>fresh critic"]
+    C -- "redo only what failed" --> D
+    C --> F["Final<br/>full quality,<br/>sound, edit"]
+```
+
+- **The agent argues before agreeing**, without being asked. You decide, and both sides are written down.
+- **Your eyes and ears are the final check.** A model grading its own work is too forgiving.
+- **Tools are replaceable.** The intent and your rulings are the part that lasts.
+
 ## Status
 
 | Piece | State |
 |---|---|
-| Core pipeline (`skills/paintress/`) | v1, tested end to end on one real job (`chroma/aras-showcase/`) |
+| Chroma: core pipeline (`skills/paintress-chroma/`) | v1, tested end to end on one real job (`chroma/aras-showcase/`) |
 | Backend: `web-interactive` | used: 3D showcase + frame-captured trailer |
 | Backend: `manim` | tested (`dev/tests/manim/main.py`): install, data-driven scene, renders, previews |
 | Blender (via blender-mcp) | asset stage working (setup: `dev/setup-blender-mcp.md`) |
 | Other backends | stubs, listed in the routing table |
 | Recipes | `showcase--web-interactive--decision-timeline` |
 | Style packs | `default`, `phosphor-hazard` |
+| Canvas (`skills/paintress-canvas/`) | draft; first piece in progress (`canvas/which-time/`) |
 | Known gaps | `dev/unproven.md` |
 
 ## Install
 
-Copy `skills/paintress/` into the folder your agent reads skills from:
+Copy `skills/paintress-chroma/`, `skills/paintress-canvas/` or both into the folder your agent reads skills from:
 
 | Agent | All your projects | One project |
 |---|---|---|
-| Claude Code | `~/.claude/skills/paintress/` | `.claude/skills/paintress/` |
-| Codex | `~/.agents/skills/paintress/` | `.agents/skills/paintress/` |
+| Claude Code | `~/.claude/skills/` | `.claude/skills/` |
+| Codex | `~/.agents/skills/` | `.agents/skills/` |
 
-Then ask for a visual in plain words, or invoke the skill by name. Tested with Claude
-Code only so far. Other agents: point them at `SKILL.md`.
+Then ask for a visual in plain words, or invoke a skill by name. Only Chroma has been tested,
+and only with Claude Code, before it was renamed from `paintress`. Other agents: point them at `SKILL.md`.
 
 ## Repo layout
 
 ```
 AGENTS.md              instructions for AI agents working on this repo
 .mcp.json              Blender MCP server for Claude Code
-skills/paintress/      the skill: core, backends, styles, recipes; the only folder you install
-chroma/                the maintainer's own Paintress jobs (not shipped); each has portrait/ for its finals
-canvas/                a separate mode: pieces made to be felt, not to explain (not shipped, not part of the skill)
+skills/                the two skills; the only folders you install
+  paintress-chroma/    explain mode: core, backends, styles, recipes
+  paintress-canvas/    feel mode (draft)
+chroma/                the maintainer's own explain jobs (not shipped)
+canvas/                the maintainer's own feel pieces (not shipped)
 dev/                   decisions, setup guides, scripts (not shipped)
 vendor/                git submodules: engine and skill sources, for reference only
-                       (not needed to use the skill, see vendor/README.md)
+                       (not needed to use the skills, see vendor/README.md)
 ```
 
 ## Licence

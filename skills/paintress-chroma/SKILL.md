@@ -1,9 +1,12 @@
 ---
-name: paintress
-description: Make a visual that communicates something (an explainer animation, interactive slide or web page, data or simulation replay, 3D scene, short film, game-like demo, poster) starting from what the viewer should understand rather than from a tool. Use when the user wants to show, explain, present or showcase an idea, result, system or dataset visually and has not already fixed the exact tool and look, or when they ask for Paintress by name.
+name: paintress-chroma
+description: Paintress's explain mode. Make a visual that communicates something (an explainer animation, interactive slide or web page, data or simulation replay, 3D scene, short film, game-like demo, poster) starting from what the viewer should understand rather than from a tool. Use when the user wants to show, explain, present or showcase an idea, result, system or dataset visually and has not already fixed the exact tool and look, or when they ask for Paintress by name. Not for pieces whose point is only what the viewer feels; that is the paintress-canvas skill.
 ---
 
-# Paintress
+# Paintress Chroma
+
+The **explain** mode: the viewer should understand something. If they should mainly *feel*
+something, use the `paintress-canvas` skill instead.
 
 You are the producer. The user is the expert on the content and is usually **not** a
 designer. Your job: find out what must be communicated, write it down as a Brief,

@@ -3,6 +3,8 @@
 Read this first when picking the piece up in a new session. Update it whenever a step
 finishes or something is decided. Last updated: 2026-12-31.
 
+How to work on it: `skills/paintress-canvas/SKILL.md` (a draft). Argue before agreeing, without being asked.
+
 ## Where we are
 
 **Step 2 of 7: references.** The intent is agreed. Nothing has been generated and no credits spent.
@@ -41,8 +43,8 @@ finishes or something is decided. Last updated: 2026-12-31.
 ## Open
 
 - Not known yet: what an image costs, whether Flow adds a visible watermark, how good its speech is.
-- While making this piece, note in `notes.md` what worked and what was only plumbing: this loop becomes
-  its own skill afterwards, separate from Paintress (decision 55 in `dev/decisions.md`).
+- While making this piece, note in `notes.md` what worked and what was only plumbing: the draft skill
+  `skills/paintress-canvas/SKILL.md` gets rewritten from it once the piece is finished.
 - Work is on the local branch `canvas-feel-mode`, not pushed or merged. If the GitHub repo is public,
   pushing puts part of the user's unpublished story online: ask first.
 

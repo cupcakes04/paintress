@@ -7,6 +7,8 @@ Older entries keep the names used then (`plugin/`, `CLAUDE.md`). "user" = mainta
 
 | # | Decision | Why | By |
 |---|---|---|---|
+| 57 | **`skills/paintress-canvas/` drafted now**, marked as a draft, and rewritten from what `which-time` proves once that piece is finished. Changes the timing in decision 55. The loop moved there from `canvas/README.md`; it includes "argue before agreeing", which the chroma skill doesn't. | Gives the lessons a place to land; the draft label keeps it honest. | user |
+| 56 | **Paintress is the project; its two modes are Paintress Chroma (explain) and Paintress Canvas (feel), each its own skill:** `skills/paintress-chroma/` (renamed from `skills/paintress/`) and `skills/paintress-canvas/`. Job folders stay `chroma/` and `canvas/`. Updates decision 45. In a user's project both keep their work under `<project>/paintress/`. | `paintress` next to a second mode made no sense. Bare `chroma` and `canvas` came first; the prefix was added because the bare names are generic once installed elsewhere. | user (two modes), Claude (prefix, user agreed) |
 | 55 | The `canvas/` loop becomes **its own skill, beside Paintress and not inside it**, written after `which-time` is finished, from what that piece proves. | Explaining and feeling stay apart (decision 48); a skill written before anything is tried would only be tidier notes. | user (a skill, separate), Claude (after the first piece) |
 | 54 | `which-time` goes **back to Google Flow, by hand**; Higgsfield is parked for scaling up. Supersedes decision 53, restores 51. | It is only a test, and Flow is already paid for. | user |
 | 53 | `which-time` moves to **Higgsfield**; Google Flow is parked. Supersedes decision 51. | It has an official connector, so the agent can run the loop itself; none was found for Flow. Cost: a paid plan, where Flow was already covered. | user |
@@ -83,4 +85,3 @@ Older entries keep the names used then (`plugin/`, `CLAUDE.md`). "user" = mainta
 ## Open questions
 
 - Do hand-off backends need a translation layer from the Brief to each skill's own format, or is the Brief enough? Needs the first hand-off job to answer.
-- The feel skill (decision 55) needs a name, and `chroma/` and `canvas/` may not say clearly enough which is which. Settle both when the skill is written.

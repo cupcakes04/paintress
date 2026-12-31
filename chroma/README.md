@@ -1,7 +1,7 @@
 # chroma/
 
-The maintainer's own Paintress jobs, one folder each (`chroma/<job-slug>/`, layout as
-in `skills/paintress/SKILL.md` → Job folder). These jobs **explain** something; pieces made
+The maintainer's own chroma jobs, one folder each (`chroma/<job-slug>/`, layout as
+in `skills/paintress-chroma/SKILL.md` → Job folder). These jobs **explain** something; pieces made
 to be felt live in `canvas/`.
 
 ## Don't learn from this folder by default
@@ -14,8 +14,8 @@ Learning goes through two deliberate channels instead:
 
 | Channel | What gets promoted | Where |
 |---|---|---|
-| Recipe | *How* a job was solved: questions that mattered, routing, structure, pitfalls | `skills/paintress/recipes/` |
-| Style pack | A *look* the user explicitly picked and wants to reuse | `skills/paintress/styles/` |
+| Recipe | *How* a job was solved: questions that mattered, routing, structure, pitfalls | `skills/paintress-chroma/recipes/` |
+| Style pack | A *look* the user explicitly picked and wants to reuse | `skills/paintress-chroma/styles/` |
 
 A job's `notes.md` ends with a "promote?" line saying what, if anything, should become
 a recipe or a pack. Promotion happens only after the user agrees.
