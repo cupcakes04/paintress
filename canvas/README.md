@@ -4,12 +4,12 @@ The maintainer's own **feel** pieces, one folder each (`canvas/<piece>/`). How t
 each file is for, is in the draft skill: `skills/paintress-canvas/SKILL.md`. Jobs that **explain** something live
 in `chroma/`.
 
-To pick a piece up in a new session, read its `state.md` first.
+Where the current piece stands is in `dev/state.md`, not in the piece's folder.
 
 The skill is a draft until the first piece, `which-time`, is finished. Note what worked and what was only
 plumbing in that piece's `notes.md`; the skill gets rewritten from it.
 
 ## What's committed
 
-Text only: `state.md`, `intent.md`, notes, prompts. `assets/`, `out/` and the contents of `portrait/`
+Text only: `intent.md`, notes, prompts. `assets/`, `out/` and the contents of `portrait/`
 (the finals) are git-ignored.

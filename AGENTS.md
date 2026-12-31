@@ -2,8 +2,10 @@
 
 Paintress is one project with two modes, each its own agent skill, usable from any AI agent:
 `skills/paintress-chroma/` and `skills/paintress-canvas/`. Read the `SKILL.md` of the
-mode you're working in first. Decisions and open questions are in `dev/decisions.md`: read it at the
-start of a session and update it whenever something is decided. Project state lives in this repo, not in an agent's private memory. Keep it model-neutral: nothing here or in
+mode you're working in first. Where the work stands and what comes next is in `dev/state.md`, the one
+state file for the whole project: start every session there and keep it current. Decisions and open
+questions are in `dev/decisions.md`: read it at the start of a session too, and update it whenever
+something is decided. Project state lives in this repo, not in an agent's private memory. Keep it model-neutral: nothing here or in
 the skills may depend on one AI vendor.
 
 ## Two modes, kept apart
@@ -11,7 +13,7 @@ the skills may depend on one AI vendor.
 | Mode | Purpose | Skill (ships) | Jobs (don't ship) |
 |---|---|---|---|
 | **Chroma** | **Explain**: the viewer should understand something | `skills/paintress-chroma/`: a Brief, then its pipeline | `chroma/<job>/` |
-| **Canvas** | **Feel**: the viewer should feel something. Films made with generative video. | `skills/paintress-canvas/`, a draft: an `intent.md`, then its loop | `canvas/<piece>/`, start from its `state.md` |
+| **Canvas** | **Feel**: the viewer should feel something. Films made with generative video. | `skills/paintress-canvas/`, a draft: an `intent.md`, then its loop | `canvas/<piece>/` |
 
 Don't blend them: no feeling-only jobs through chroma's Brief, and nothing moves from one skill into
 the other unless the user decides it.
@@ -39,7 +41,7 @@ the other unless the user decides it.
   that changes what gets built, do this before acting on it, in a line or two:
   1. **Give a verdict:** agree, agree with a change, or disagree, and why.
   2. **Give the strongest real case against it.** If there isn't one, say so. Never invent one.
-     Do the same for your own recommendations.
+     Do the same for your own recommendations. (you decide when its needed, not everytime)
   3. **If he overrides you without a reason, ask once what's behind it.** "It just feels right"
      is a full answer. It has to be said, not guessed.
   4. **Hold your view until you hear a new reason.** Repeating a choice isn't one. If you change
