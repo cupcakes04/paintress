@@ -1,6 +1,6 @@
 # Intent: the fridge film (working title was "Which Time?")
 
-Status: **approved at 720p** (2026-12-31, `out/cut9-shuts.mp4`). This page describes that cut. How it got here is in the Rulings; a later ruling wins over an
+Status: **reopened**: the user finds it impossible to follow without context. Cut 9 was approved at 720p (2026-12-31, `out/cut9-shuts.mp4`). This page describes that cut. How it got here is in the Rulings; a later ruling wins over an
 earlier one. The title is open. Adapted from "You're It" in the user's story *Unless You Ask* (second draft).
 
 ## What it is
@@ -84,3 +84,5 @@ noise either, which would explain too much.
 | 2026-12-31 | The unseen voice is **Gacrux**, from Flow: a mature woman | Both takes are good; he left the choice to the agent | None. It's the cleaner recording, and at about twice the man's pitch it can't be mistaken for him |
 | 2026-12-31 | To try: **he shuts the door himself**, without thinking, while still listing | The door moving with nobody closing it was the gap | The agent's own proposal. Against it: hands are what Flow does worst, and it is less eerie than a door that moves alone |
 | 2026-12-31 | **Cut 9 is approved**: he shuts the door himself, and his new voice takes stand. What's left is the full-quality version, in a new session. The next clip is kept open | He's happy with both | None. Still untested: nobody who doesn't know the story has seen it. The title is open too; the agent suggested "What Else?" |
+| 2026-12-31 | **The film needs context after all**, from another clip. What it shows is **open** | "Barely understandable, impossible to understand", because the context is just not there. He doesn't know how to fill the gap and wants to discuss it, starting from the story draft | None: he is right, and no outside viewer has ever tested it. It reopens cut 9, so the full-quality version waits |
+| 2026-12-31 | To try: **the bed scene before the fridge** ("He'd quite like to be chased"). "Is that all I am?" "That's all I keep." is kept for later | He likes the third, but agrees the first has to come before it | The agent's own pick. Against it: a lamp going off can look like falling asleep, and he never mentions being chased again. Whether the night list stays is open: rough cut 5 has both versions |

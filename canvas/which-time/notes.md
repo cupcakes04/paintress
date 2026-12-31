@@ -421,6 +421,41 @@ is already holding it. His fingers stay hooked over the rack the whole time, and
 **The user's verdict:** happy with both the door and the voices. **Approved.** `build-cut.py` now reads the size from the clips, so the same script makes the
 1080p version; at 720p it reproduces the approved picture exactly.
 
+### The missing context (open, 2026-12-31)
+
+The user finds cut 9 impossible to follow. **The agent's reading:** the film took the story's answer and left out its question. In the story we first learn that he
+wants something (to be chased), and he is cut off in the middle of finding out why. In the film he is cut off in the middle of a shopping list, so nothing is lost,
+and the black reads as an ordinary film cut. Options (the user chose to try 1 first):
+
+1. **Before the fridge: him in bed, wanting to be chased** (the agent's pick). He asks the voice to find out why, and the dark cuts him off. Against it: a second
+   set, it leaves the fridge camera, and the night list may have to go.
+2. **At the fridge: what he is.** The fridge light. Against it: close to rough cut 4, which the user rejected.
+3. (Kept for later by the user.) **After the fridge: "Is that all I am?" "That's all I keep."** Against it: it explains the idea, and the viewer is lost until then.
+
+A narrator reading the story's own lines over any of these is worth trying: in the story, the narrator carries most of the context.
+
+### Rough cut 5: the bed (2026-12-31), 0 credits
+
+`python build-bed.py <temp folder> out/rough5-bed-<version>.mp4 full|short`. Stills and stand-in lines, so his lips don't move and his bed voice (Kokoro `am_onyx`)
+isn't his fridge voice. The lamp click is made in code. **Not yet seen by the user.**
+
+> Him: "I'd quite like to be chased." "Find out what made me want that." Voice: "What else?" Him: "Find out what made me want to find out." "And then, find out
+> what" (he switches off the lamp and goes dark with it)
+
+- **full**, 49 s: the bed, then all of cut 9. **short**, 37 s: the bed replaces the night list, so "Eggs" and "Butter" go too. The agent prefers short.
+- The camera is where the lamp is, as it is where the light is in the fridge. "What else?" is the recording from the fridge scene, so the voice needed nothing new.
+- **Stills**, edits of the morning still in Flow, versions 11 and 12 of "Puppet man at open fridge", right on the first try: `assets/still-bed-a.jpg` and
+  `assets/still-bed-reach-a.jpg`. In the second his short sleeve has become a long one: fix it before making a clip from it.
+- The voice tools still exist in the temp folder of the first session (`...\s\158276435458\scratchpad\voice`, with `kokoro.onnx` and `voices.bin`).
+
+Prompt, bed:
+
+> Move this man out of the kitchen and into his bed. A completely new place: his small, plain bedroom at night, a handmade miniature stop-motion film set. The fridge, its shelves, the food and the kitchen are all gone. He lies on his side in bed, awake, his head on a slightly crumpled white pillow, a plain grey-blue blanket pulled up to his chest. The camera is where the bedside lamp stands, level with the pillow and close to him, and he faces it. His face takes up nearly half the height of the picture, in the middle of the frame. The only light is the warm, soft lamplight falling on his face from the camera's side; the lamp itself is not visible. Behind him the other half of the bed is empty and flat, and beyond it the room falls into darkness, with one small window of dark blue night. His eyes are open and he looks past the camera at nothing in particular, wide awake, thinking of something from long ago, a little wistful. Both hands are under the blanket. He is the same handmade puppet: same face, hair, eyebrows, stubble and faded navy T-shirt. Real fabric at miniature scale. Quiet and a little lonely, not scary. No phone, no screens, no text, no logos.
+
+Prompt, reaching:
+
+> He reaches out for the bedside lamp to switch it off. His near arm has come out from under the blanket and stretches towards the camera, past its lower right edge, so the forearm is large and slightly out of focus in the foreground and the hand is just outside the picture. His lips are slightly open, in the middle of a sentence, and his eyes are still far away, looking past the camera and not at his hand. The lamp is not visible. Everything else stays the same: the same puppet man, same face, same pillow and blanket, same bed, same window, same warm lamplight, same camera.
+
 ## Working Flow through Chrome
 
 - Ask the user which connected browser to use, then open the project from Flow's front page. It is "testing as a canvas"; the film's stills and clips are in the
@@ -430,6 +465,8 @@ is already holding it. His fingers stay hooked over the rack the whole time, and
   Arrow keys on the slider change the length by a second. Over 10 s costs extra: 12 s was 42 credits.
 - **Check the selected version before typing.** Opening the picture can land on a different one than last time.
 - **Reload before deciding that a clip is missing.** The page doesn't always show new ones. Never resend before checking.
+- **The download icon on a clip in the grid has no menu:** it saves the 720p file at once. For 1080p, open the clip and use the icon at the top right. Upscales
+  run one at a time, about a minute each; free up to 10 s, 2 credits for 12 s.
 - Downloads land in the user's Downloads folder. Choose 720p for drafts. The toolbar is laid out differently for pictures and clips.
 - Typing without a focused text box triggers page shortcuts. Click, look, then type.
 - Uploading a file from disk didn't work: it opens a Windows dialog.

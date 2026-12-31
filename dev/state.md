@@ -6,7 +6,7 @@ is in `dev/decisions.md`. Last updated: 2026-12-31.
 
 ## Now
 
-**`canvas/which-time/`, the first Canvas piece: the film is approved at 720p. What's left is the full-quality version.**
+**`canvas/which-time/`, the first Canvas piece: cut 9 is built in full quality, but the user finds the film impossible to follow. What's next is the missing context.**
 
 A man lists what's missing from his fridge. Each time he shuts the door he goes off in the middle of it, like the fridge light, and each time it
 opens he carries on with the list and doesn't know. 32 seconds, a handmade stop-motion puppet, filmed from inside the fridge.
@@ -15,32 +15,28 @@ Watch `canvas/which-time/out/cut9-shuts.mp4` first: that is the approved cut. `i
 | Step | State |
 |---|---|
 | 1 to 6. Intent to fix | done. The user is happy with cut 9: him shutting the door, and the voices |
-| 7. Final | **next**: 1080p clips, build, final check, title |
+| 7. Final | built at 1080p; on hold, because the story needs context first |
 
-### Next action: the full-quality version
+### Next action: the user watches rough cut 5, the bed scene
 
-1. **Download the four picture clips from Flow in 1080p** (download menu, "1080p Upscaled"). In Flow they are in the project "testing as a canvas",
-   collection "kitchen". Save them in `canvas/which-time/out/1080/` under exactly these names:
+The user finds the film impossible to follow without context. He chose to try a scene before the fridge: the man in bed, wanting to be chased, cut off when he switches off
+the lamp. Built from stills with a stand-in voice, 0 credits, in two versions in `canvas/which-time/out/`: `rough5-bed-short.mp4` (it replaces the night list; the agent's
+pick) and `rough5-bed-full.mp4` (it comes before all of cut 9). Script, prompts and flaws: "Rough cut 5" in `canvas/which-time/notes.md`.
 
-   | Name | In Flow |
-   |---|---|
-   | `clip9-shuts-night-r1.mp4` | "Puppet man closes fridge door", night, 8 s |
-   | `clip10-shuts-morning-r1.mp4` | "Puppet checks fridge contents", morning, **12 s, hand on the door** (the 10 s one with his hands down is an older take) |
-   | `clip11-shuts-evening-r1.mp4` | "Puppet man closing fridge door", evening, 8 s |
-   | `clip12-pull-morning-r1.mp4` | "Puppet man closing fridge door", morning, 4 s |
+1. Get his reaction first, then ask: does he now know what happened to the man, and which version?
+2. If the scene works, fix the sleeve in the second still, quote the price of the real clip, and get his yes.
+3. "Is that all I am?" "That's all I keep." is kept for a later scene.
 
-   Upscaling is free up to 10 s. For the 12 s clip Flow showed a small charge: read the price, tell the user, and get his yes, since he hasn't seen it.
-2. **Check them against the 720p ones:** 1920 × 1080, 24 frames a second, and 192, 288, 192 and 96 frames. The edit is timed to the frame.
-3. **Build**, from `canvas/which-time/`: `python build-cut.py <temp folder> portrait/<title>.mp4 out/1080`. It needs only ffmpeg and numpy and takes
-   about a minute and a half. Tried at 1080p with enlarged stand-ins: it works. The sound comes from the 720p files in `out/`, so keep those.
-4. **Look at it closely.** Upscaling can change faces and hands: compare the frames around each time the door moves and each time he speaks. The agent can't hear or judge movement,
-   so the user watches it with sound.
-5. **Title.** "Which Time?" was the old line. The agent suggested "What Else?", the last thing the voice says; the user hasn't answered.
-6. If he can, **show it to someone who doesn't know the story** and ask only "What happened to him?" Nobody new has seen it yet.
+The full-quality version of cut 9 is built, `canvas/which-time/out/cut9-shuts-1080.mp4`, and stays in `out/` until the story is settled:
+
+- The four 1080p clips are in `out/1080/`, with the right size and frame counts. The user agreed to the 2 credits for the 12 s one.
+- Faces and hands match the 720p cut in the frames checked. The upscale adds a fine wormy pattern to the shirt. The user hasn't watched it yet.
+- **Title:** "Which Time?" goes. The agent suggested "What Else?"; not confirmed, and the context may change it.
+- Nobody who doesn't know the story has seen the film. Ask them only "What happened to him?"
 
 ### After the final
 
-- **The next clip is open.** The user wants another one but hasn't said what. Ask him; don't assume it continues this film.
+- **The next clip** is the one that gives this film its context (see "Next action").
 - **Rewrite `skills/paintress-canvas/SKILL.md`** (still a draft) from what this piece proved: "Lessons" at the end of `canvas/which-time/notes.md`. Prompts,
   prices and tool details stay in the notes. Run `dev/scripts/check-skill.sh` afterwards.
 
@@ -48,7 +44,7 @@ Watch `canvas/which-time/out/cut9-shuts.mp4` first: that is the approved cut. `i
 
 - The agent runs Flow itself in the user's Chrome, through the Claude in Chrome extension: ask which browser (it was the Windows one). How-to and traps are under
   "Working Flow through Chrome" in `notes.md`.
-- **Credits:** 306 used of 1,000 a month, adding up the prices Flow quoted. The user said to put quality before saving credits, so clips and retakes for agreed
+- **Credits:** 308 used of 1,000 a month, adding up the prices Flow quoted. The user said to put quality before saving credits, so clips and retakes for agreed
   scenes don't need a yes each time. Say what was spent, and ask before starting a scene he hasn't agreed to.
 
 ### Files, in `canvas/which-time/`
@@ -73,4 +69,4 @@ The story behind it: `D:\Projects\typewriter\musings\projects\unless-you-ask\dra
 | Where | State |
 |---|---|
 | Paintress Chroma | No job in progress. What it still has to prove is in `dev/unproven.md`. |
-| Git | Branch `canvas-feel-mode`, local only, not pushed or merged. **This session's text and scripts are not committed yet.** If the GitHub repo is public, pushing puts part of the user's unpublished story online: ask first. |
+| Git | `canvas-feel-mode` is merged into `main` on this machine, not pushed. The GitHub repo is **public** (checked 2026-12-31), and `canvas/which-time/` quotes and summarises the user's unpublished story: push only once he has said yes knowing that. |
