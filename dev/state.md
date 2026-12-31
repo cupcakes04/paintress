@@ -69,4 +69,4 @@ The story behind it: `D:\Projects\typewriter\musings\projects\unless-you-ask\dra
 | Where | State |
 |---|---|
 | Paintress Chroma | No job in progress. What it still has to prove is in `dev/unproven.md`. |
-| Git | `canvas-feel-mode` is merged into `main` on this machine, not pushed. The GitHub repo is **public** (checked 2026-12-31), and `canvas/which-time/` quotes and summarises the user's unpublished story: push only once he has said yes knowing that. |
+| Git | `main` is pushed to GitHub, which is public. `canvas-feel-mode` is local and even with it. The user is fine with the film's story notes being public (decision 60). |
