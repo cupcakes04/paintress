@@ -709,7 +709,7 @@ The user: wrap up and polish. Her "Again" sounds like a sarcastic "again?" to hi
 
 ## Lessons, for rewriting the skill
 
-The piece is finished, so this list is complete. How to use it is under "Next action" in `dev/state.md`.
+The piece is finished, so this list is complete. The skill was rewritten from it on 2027-01-01 (decision 68).
 
 **Worked**
 - Stills first: they cost no credits, and look, set and framing were settled before any video.

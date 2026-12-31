@@ -13,7 +13,7 @@ the skills may depend on one AI vendor.
 | Mode | Purpose | Skill (ships) | Jobs (don't ship) |
 |---|---|---|---|
 | **Chroma** | **Explain**: the viewer should understand something | `skills/paintress-chroma/`: a Brief, then its pipeline | `chroma/<job>/` |
-| **Canvas** | **Feel**: the viewer should feel something. Films made with generative video. | `skills/paintress-canvas/`, a draft: an `intent.md`, then its loop | `canvas/<piece>/` |
+| **Canvas** | **Feel**: the viewer should feel something. Films made with generative video. | `skills/paintress-canvas/`: an `intent.md`, then its loop | `canvas/<piece>/` |
 
 Don't blend them: no feeling-only jobs through chroma's Brief, and nothing moves from one skill into
 the other unless the user decides it.

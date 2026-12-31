@@ -10,45 +10,20 @@ is in `dev/decisions.md`. Last updated: 2027-01-01.
 
 The first new viewer followed the story, got it on the second watch, and asked "is it the guy is ai also?", which is the question it was made to raise.
 
-### Next action: rewrite the Canvas skill, in a fresh session
+**The Canvas skill is rewritten from it** (decision 68), in a session that had only the written record. `skills/paintress-canvas/SKILL.md`
+is no longer a draft: its last section says what one film proved and what is still a guess. The user accepted it on 2027-01-01.
 
-`skills/paintress-canvas/SKILL.md` is a draft, written before any piece was finished. Rewrite it from what this one proved. A fresh session, so that the skill comes from the record and not from
-one long conversation. Nothing about the film itself is open.
+### Next action: a second Canvas piece, when the user has a thought for one
 
-**Read, in this order**
+Follow the skill step by step. What the piece has to test is in `dev/unproven.md`. Most useful first:
 
-1. `skills/paintress-canvas/SKILL.md`: the draft, and the loop it promises.
-2. `canvas/what-else/intent.md`: skip to Rulings. They show how the story really got there, and which objections turned out right.
-3. `canvas/what-else/notes.md`: "Lessons" at the end first, then the "Cut" headings from cut 10 on. Skip the prompts, and "Working Flow through Chrome", unless something is unclear.
-4. The film, `portrait/what-else.mp4`. If you can't watch it, take a contact sheet.
-5. `dev/decisions.md`, 48, 55 to 59, 61 to 63, 66 and 67.
+1. **A critic that takes in video and sound.** Can be tried before any new piece: give it `portrait/what-else.mp4` and `intent.md`, and compare its list with the user's.
+2. **A spending limit,** set before the first paid render.
+3. **A stronger video model.** Check what is best at that moment, and its price, before choosing.
 
-**Hold the draft's loop against what happened**
+New viewers are welcome, not required (decision 69).
 
-| The draft says | What happened |
-|---|---|
-| Agree the intent, then make pictures | The words changed until cut 22. The big gains came from judging a cheap draft: the table scene, "Try again", his human answer |
-| The user judges, then a fresh critic | It held, once. A written review of the whole draft came in at cut 21; the agent sorted it and the user agreed. Five changes came from it, among them "Bu", his human answer and the phone voice; three suggestions were turned down. One new viewer saw cut 22 |
-| Ask before spending, every time | Replaced in the middle: agreed scenes needed no yes each time. 770 credits in all; many were for scenes that were dropped later |
-| Shots made separately, joins hidden | It held. Clips from the same still, cuts in the dark, matched light and a glide between poses |
-| Nothing on sound | Voices, hum, thud and silence carry the film, and the agent couldn't hear any of it |
-
-**Settled with the user (2027-01-01, decisions 61 to 63, 66 and 67)**
-
-- A new viewer comes in twice: once on the words alone, once on the first full draft.
-- The skill is written for films with a story. Mood pieces and music videos stay in its description, marked as lightly tested: a Chroma trailer was cut to a music beat, but neither kind has been made in Canvas.
-- The fresh critic stays, on the first full draft. The agent sorts the critique into do and don't, with reasons, and the user decides.
-- Spending: one yes per agreed scene, within a limit the user sets. Not one yes per render.
-- The method for still cameras gets one short, optional section.
-
-**Rules for the rewrite**
-
-- No tool names, prices or prompts, and nothing from this film as the only example (`AGENTS.md`: neutral, varied examples). Leave out what only this film needed. Shorter is better.
-- Say what is proven by one piece and what is still a guess.
-- Keep "argue before agreeing". It worked: the user's own objections led to him shutting the door himself and to the food on the shelf.
-- Done when: the draft label is gone or says exactly what isn't proven, `dev/scripts/check-skill.sh` passes, `canvas/README.md` and the root `README.md` still match, and the decision is in `dev/decisions.md`.
-
-**To start it,** the user can paste: *"Read AGENTS.md and dev/state.md, then do the next action: rewrite the Canvas skill."*
+### About the first piece
 
 **Tried and dropped:** him in bed wanting to be chased (not relatable to him), the day off, and the peach and the railway. Details in `notes.md`.
 **Kept for later:** "Is that all I am?" "That's all I keep."

@@ -13,7 +13,7 @@ agents that read `SKILL.md`):
 | Mode | The viewer should | For example | State |
 |---|---|---|---|
 | **Paintress Chroma** | **understand** something | an explainer animation, an interactive slide, a data replay, a 3D demo | v1, used on one real job |
-| **Paintress Canvas** | **feel** something | a mood piece, a music video, a scene from a story | draft, written before the first film was finished; music and mood pieces only lightly tested |
+| **Paintress Canvas** | **feel** something | a mood piece, a music video, a scene from a story | written from one finished film, not yet used on a second; music and mood pieces only lightly tested |
 
 They are kept apart on purpose. Chroma starts from a takeaway and can be checked against facts. Canvas
 starts from a half-formed thought and is judged by whether it lands. If you want both, pick the one
@@ -65,13 +65,15 @@ You bring a thought, the agent directs, a generative video model renders, and yo
 
 ```mermaid
 flowchart LR
-    I["Intent<br/>argued out,<br/>one page"] --> R["References<br/>characters,<br/>places"] --> P["Plan<br/>shots, prompts,<br/>cost"] --> D["Draft<br/>cheap"] --> C["Critique<br/>you, then a<br/>fresh critic"]
-    C -- "redo only what failed" --> D
-    C --> F["Final<br/>full quality,<br/>sound, edit"]
+    I["Intent<br/>argued out,<br/>one page"] --> W["Words<br/>every line<br/>and sound"] --> S["Stills<br/>people,<br/>places"] --> R["Rough<br/>stand-ins,<br/>almost free"] --> G["Scenes<br/>one yes<br/>each"] --> D["Full draft<br/>you, then a<br/>fresh critic"]
+    D -- "the story fails" --> W
+    D -- "a clip fails" --> G
+    D --> F["Final<br/>full quality,<br/>checked again"]
 ```
 
 - **The agent argues before agreeing**, without being asked. You decide, and both sides are written down.
-- **Your eyes and ears are the final check.** A model grading its own work is too forgiving.
+- **Your eyes and ears are the final check.** You watch first. A fresh critic's list gets sorted, and you decide.
+- **You set a spending limit** and say yes once per scene, not once per render.
 - **Tools are replaceable.** The intent and your rulings are the part that lasts.
 
 ## Status
@@ -85,7 +87,7 @@ flowchart LR
 | Other backends | stubs, listed in the routing table |
 | Recipes | `showcase--web-interactive--decision-timeline` |
 | Style packs | `default`, `phosphor-hazard` |
-| Canvas (`skills/paintress-canvas/`) | draft; first piece finished (`canvas/what-else/`), the skill gets rewritten from it next |
+| Canvas (`skills/paintress-canvas/`) | rewritten from its first finished piece (`canvas/what-else/`); some steps are still guesses, marked in the skill |
 | Known gaps | `dev/unproven.md` |
 
 ## Install
@@ -107,7 +109,7 @@ AGENTS.md              instructions for AI agents working on this repo
 .mcp.json              Blender MCP server for Claude Code
 skills/                the two skills; the only folders you install
   paintress-chroma/    explain mode: core, backends, styles, recipes
-  paintress-canvas/    feel mode (draft)
+  paintress-canvas/    feel mode: one file, the loop
 chroma/                the maintainer's own explain jobs (not shipped)
 canvas/                the maintainer's own feel pieces (not shipped)
 dev/                   decisions, setup guides, scripts (not shipped)
