@@ -6,7 +6,7 @@ in `chroma/`.
 
 Where the current piece stands is in `dev/state.md`, not in the piece's folder.
 
-The skill is a draft until the first piece, `which-time`, is finished. Note what worked and what was only
+The first piece, `what-else`, is finished; the skill is a draft until it is rewritten from it. Note what worked and what was only
 plumbing in that piece's `notes.md`; the skill gets rewritten from it.
 
 ## What's committed

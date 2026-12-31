@@ -13,6 +13,6 @@ a job proves it (link the job).
 | Intake with someone other than the maintainer | only the maintainer has been interviewed | run a job for another person or audience |
 | Hand-off backends (lemo-opuscar, pixelfx, video-shotcraft, text-to-cad, blender-by-parts, blender-to-web) | all stubs | route a job to one and review its output against the Brief |
 | Blender as a render backend | used only as the asset stage | render final frames in Blender |
-| The `paintress-canvas` skill, all of it | a draft; no piece finished | finish `canvas/which-time`, then rewrite the skill from what it showed |
+| The `paintress-canvas` skill, all of it | a draft, written before the first piece was finished | rewrite it from what `canvas/what-else` showed, then use it on a second piece |
 | Agents choosing correctly between `paintress-chroma` and `paintress-canvas` | the skills were split without a trigger test | run plain requests of both kinds with both skills installed |
 | Default style pack | never used on a job | a job with no references |

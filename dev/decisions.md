@@ -3,6 +3,16 @@
 Newest first. Each entry: what was decided, why, and who decided.
 Older entries keep the names used then (`plugin/`, `CLAUDE.md`). "user" = maintainer decided; "Claude" = Claude proposed and the user accepted or didn't object.
 
+## 2027-01-01: after the first Canvas piece
+
+| # | Decision | Why | By |
+|---|---|---|---|
+| 65 | **The film stays "What Else?"**, and its folder `canvas/which-time/` is renamed **`canvas/what-else/`**. Older entries keep the old name. | The user disliked the old folder name. He asked about "Try Again"; the agent argued that it gives away the last line, and he agreed. Against it: "What Else?" may sound light for a lonely film. | user |
+| 64 | **The drafts of `which-time` are cleaned up**: 44 files, 882 MB, deleted from `out/`. Kept: `assets/`, every raw clip and voice take, the 1080p clips, and one cut from each turning point. | They took up a lot of space. What cost credits stays; what a script can rebuild, or a near-duplicate, goes. | user (keep what is useful and shows the work), Claude (which files) |
+| 63 | The Canvas skill gives the **method for still cameras one short, optional section**. | It worked, but a piece with a moving camera can't use it. | Claude (user deferred) |
+| 62 | The Canvas skill is **written for films with a story**; mood pieces and music videos are marked as unproven. | Only a story has been proven. | Claude proposed, user agreed |
+| 61 | In the Canvas loop **a new viewer comes in twice**: on the words alone, and on the first full draft. | In the first piece the only new viewer came at the very end. | Claude proposed, user agreed |
+
 ## 2026-12-31: two modes, explain and feel
 
 | # | Decision | Why | By |

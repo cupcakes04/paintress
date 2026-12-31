@@ -2,65 +2,94 @@
 
 The one state file for the whole project. Read this first in a new session, then open what "Now"
 points to. Update it whenever a step finishes or the next action changes. Why things were decided
-is in `dev/decisions.md`. Last updated: 2026-12-31.
+is in `dev/decisions.md`. Last updated: 2027-01-01.
 
 ## Now
 
-**`canvas/which-time/`, the first Canvas piece: cut 9 is built in full quality, but the user finds the film impossible to follow. What's next is the missing context.**
+**`canvas/what-else/`, the first Canvas piece, "What Else?", is finished:** `canvas/what-else/portrait/what-else.mp4`, 1080p, 65 s. `intent.md` describes it, `notes.md` says how to build it again.
 
-A man lists what's missing from his fridge. Each time he shuts the door he goes off in the middle of it, like the fridge light, and each time it
-opens he carries on with the list and doesn't know. 32 seconds, a handmade stop-motion puppet, filmed from inside the fridge.
-Watch `canvas/which-time/out/cut9-shuts.mp4` first: that is the approved cut. `intent.md` describes it.
+The first new viewer followed the story, got it on the second watch, and asked "is it the guy is ai also?", which is the question it was made to raise.
 
-| Step | State |
+### Next action: rewrite the Canvas skill, in a fresh session
+
+`skills/paintress-canvas/SKILL.md` is a draft, written before any piece was finished. Rewrite it from what this one proved. A fresh session, so that the skill comes from the record and not from
+one long conversation. Nothing about the film itself is open.
+
+**Read, in this order**
+
+1. `skills/paintress-canvas/SKILL.md`: the draft, and the loop it promises.
+2. `canvas/what-else/intent.md`: skip to Rulings. They show how the story really got there, and which objections turned out right.
+3. `canvas/what-else/notes.md`: "Lessons" at the end first, then the "Cut" headings from cut 10 on. Skip the prompts, and "Working Flow through Chrome", unless something is unclear.
+4. The film, `portrait/what-else.mp4`. If you can't watch it, take a contact sheet.
+5. `dev/decisions.md`, 48, 55 to 59 and 61 to 63.
+
+**Hold the draft's loop against what happened**
+
+| The draft says | What happened |
 |---|---|
-| 1 to 6. Intent to fix | done. The user is happy with cut 9: him shutting the door, and the voices |
-| 7. Final | built at 1080p; on hold, because the story needs context first |
+| Agree the intent, then make pictures | The words changed until cut 22. The big gains came from judging a cheap draft: the table scene, "Try again", his human answer |
+| The user judges, then a fresh critic | No fresh critic was ever used. One written review came in at cut 21, and about half of it was worth doing. One new viewer saw cut 22 |
+| Ask before spending, every time | Replaced in the middle: agreed scenes needed no yes each time. 770 credits in all; many were for scenes that were dropped later |
+| Shots made separately, joins hidden | It held. Clips from the same still, cuts in the dark, matched light and a glide between poses |
+| Nothing on sound | Voices, hum, thud and silence carry the film, and the agent couldn't hear any of it |
 
-### Next action: the user watches rough cut 5, the bed scene
+**Settled with the user (2027-01-01, decisions 61 to 63)**
 
-The user finds the film impossible to follow without context. He chose to try a scene before the fridge: the man in bed, wanting to be chased, cut off when he switches off
-the lamp. Built from stills with a stand-in voice, 0 credits, in two versions in `canvas/which-time/out/`: `rough5-bed-short.mp4` (it replaces the night list; the agent's
-pick) and `rough5-bed-full.mp4` (it comes before all of cut 9). Script, prompts and flaws: "Rough cut 5" in `canvas/which-time/notes.md`.
+- A new viewer comes in twice: once on the words alone, once on the first full draft.
+- The skill is written for films with a story. Mood pieces and music videos are marked as unproven.
+- The method for still cameras gets one short, optional section.
 
-1. Get his reaction first, then ask: does he now know what happened to the man, and which version?
-2. If the scene works, fix the sleeve in the second still, quote the price of the real clip, and get his yes.
-3. "Is that all I am?" "That's all I keep." is kept for a later scene.
+**Rules for the rewrite**
 
-The full-quality version of cut 9 is built, `canvas/which-time/out/cut9-shuts-1080.mp4`, and stays in `out/` until the story is settled:
+- No tool names, prices or prompts, and nothing from this film as the only example (`AGENTS.md`: neutral, varied examples). Leave out what only this film needed. Shorter is better.
+- Say what is proven by one piece and what is still a guess.
+- Keep "argue before agreeing". It worked: the user's own objections led to him shutting the door himself and to the food on the shelf.
+- Done when: the draft label is gone or says exactly what isn't proven, `dev/scripts/check-skill.sh` passes, `canvas/README.md` and the root `README.md` still match, and the decision is in `dev/decisions.md`.
 
-- The four 1080p clips are in `out/1080/`, with the right size and frame counts. The user agreed to the 2 credits for the 12 s one.
-- Faces and hands match the 720p cut in the frames checked. The upscale adds a fine wormy pattern to the shirt. The user hasn't watched it yet.
-- **Title:** "Which Time?" goes. The agent suggested "What Else?"; not confirmed, and the context may change it.
-- Nobody who doesn't know the story has seen the film. Ask them only "What happened to him?"
+**To start it,** the user can paste: *"Read AGENTS.md and dev/state.md, then do the next action: rewrite the Canvas skill."*
 
-### After the final
-
-- **The next clip** is the one that gives this film its context (see "Next action").
-- **Rewrite `skills/paintress-canvas/SKILL.md`** (still a draft) from what this piece proved: "Lessons" at the end of `canvas/which-time/notes.md`. Prompts,
-  prices and tool details stay in the notes. Run `dev/scripts/check-skill.sh` afterwards.
+**Tried and dropped:** him in bed wanting to be chased (not relatable to him), the day off, and the peach and the railway. Details in `notes.md`.
+**Kept for later:** "Is that all I am?" "That's all I keep."
 
 ### Working with Flow
 
-- The agent runs Flow itself in the user's Chrome, through the Claude in Chrome extension: ask which browser (it was the Windows one). How-to and traps are under
+- The agent runs Flow itself in the user's Chrome, through the Claude in Chrome extension. In VS Code the user
+  connects it by typing `@browser` in the prompt. How-to and traps are under
   "Working Flow through Chrome" in `notes.md`.
-- **Credits:** 308 used of 1,000 a month, adding up the prices Flow quoted. The user said to put quality before saving credits, so clips and retakes for agreed
+- **Credits:** 770 used of 1,000 a month, adding up the prices Flow quoted. He said on 2026-12-31 that the rest may all be used. The user said to put quality before saving credits, so clips and retakes for agreed
   scenes don't need a yes each time. Say what was spent, and ask before starting a scene he hasn't agreed to.
 
-### Files, in `canvas/which-time/`
+### Files, in `canvas/what-else/`
+
+The folder was called `which-time` until 2027-01-01 (decision 65).
 
 `assets/` and `out/` are git-ignored: **they exist only on this machine.**
+Cleaned up on 2027-01-01 (decision 64): every raw clip, voice take and still is kept, and one cut from each turning point. Other drafts named in `notes.md` are gone.
 
 | Where | What |
 |---|---|
 | `intent.md` | what the film is, and every ruling with its reason |
 | `notes.md` | prompts, costs, verdicts, how to work Flow, lessons |
-| `build-cut.py` | builds the approved cut, at 720p or 1080p |
-| `out/cut9-shuts.mp4` | the approved cut |
-| `out/clip9` to `clip12` | its pictures and the man's voice |
+| `portrait/what-else.mp4` | **the final** |
+| `build-master.py`, `out/1080/` | makes the full-size clips for the final. Its output, `out/master/`, was deleted; steps in `notes.md`, "The final" |
+| `out/cut22-film.mp4`, `build-film.py` | the same film at 720p, and the script that builds it |
+| `out/cut22-opening.mp4`, `build-opening.py` | the opening comes from here, so both are still needed |
+| `out/clip24`, `clip27`, `clip28`, `out/voice-gacrux-r6.mp4` | the table with "Try again", "Bu", his human answer, and her new lines |
+| `out/cut21-film.mp4`, `out/clip25`, `clip26`, `out/build-film-cut21.py` | the version with "offline" |
+| `out/cut11-agent.mp4`, `out/cut19-draft.mp4`, `out/build-film-cut19.py` | the versions before "Try again" |
+| `out/clip13`, `clip15`, `out/voice-gacrux-r2.mp4`, `-r3.mp4` | the opening: the wide clip, the close clip, and her replies |
+| `out/clip17` to `clip22` | the doors that really close, with his step back; dropped after cut 18 |
+| `build-shelf.py`, `assets/still-shelf-*.png`, `assets/shelf-*.png` | the food on the shelf: the stills, and the layers cut out of them |
+| `out/clip23-evening-r1.mp4`, `out/voice-gacrux-r1.mp4`, `-r4.mp4`, `-r5.mp4` | the evening, and her lines at the fridge |
+| `out/cut17-film.mp4`, `out/build-film-cut17.py`, `-cut18.py` | the version with his step back |
+| `out/clip16`, `build-ending.py`, `build-evening.py` | from the drafts on the way here; not needed |
+| `out/clip14` | the close clip with "Do you notice?" |
+| `out/cut9-shuts.mp4`, `out/1080/cut9-shuts.mp4`, `build-cut.py` | the approved fridge scenes, at 720p and 1080p |
+| `out/clip9` to `clip12`, and the same in `out/1080/` | their pictures and the man's voice |
 | `out/voice-gacrux-r1.mp4`, `out/clip5-door-morning-r1.mp4` | the unseen voice, and the thud of the door |
 | `out/cut8-gacrux.mp4`, `build-cut8.py` | the version before, in which the door drifts shut by itself |
-| `build-rough.py`, `build-preview.py`, everything else in `out/` | earlier tries; not needed for the final |
+| `out/rough1-smooth.mp4`, `out/rough5-bed-full.mp4` | the first rough cut, and the dropped bed scene |
+| `build-rough.py`, `build-preview.py`, `build-bed.py`, `build-dayoff.py`, everything else in `out/` | earlier tries; not needed for the final |
 
 The story behind it: `D:\Projects\typewriter\musings\projects\unless-you-ask\drafts\02-unless-you-ask.md`, part II. Viewers haven't read it.
 
@@ -69,4 +98,4 @@ The story behind it: `D:\Projects\typewriter\musings\projects\unless-you-ask\dra
 | Where | State |
 |---|---|
 | Paintress Chroma | No job in progress. What it still has to prove is in `dev/unproven.md`. |
-| Git | `main` is pushed to GitHub, which is public. `canvas-feel-mode` is local and even with it. The user is fine with the film's story notes being public (decision 60). |
+| Git | `main` is on GitHub, which is public, and the user is fine with the story notes being there (decision 60). `canvas-feel-mode` is local: committed on 2027-01-01, not pushed. |

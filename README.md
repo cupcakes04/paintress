@@ -13,7 +13,7 @@ agents that read `SKILL.md`):
 | Mode | The viewer should | For example | State |
 |---|---|---|---|
 | **Paintress Chroma** | **understand** something | an explainer animation, an interactive slide, a data replay, a 3D demo | v1, used on one real job |
-| **Paintress Canvas** | **feel** something | a mood piece, a music video, a scene from a story | draft, nothing finished with it yet |
+| **Paintress Canvas** | **feel** something | a mood piece, a music video, a scene from a story | draft, one film finished with it |
 
 They are kept apart on purpose. Chroma starts from a takeaway and can be checked against facts. Canvas
 starts from a half-formed thought and is judged by whether it lands. If you want both, pick the one
@@ -85,7 +85,7 @@ flowchart LR
 | Other backends | stubs, listed in the routing table |
 | Recipes | `showcase--web-interactive--decision-timeline` |
 | Style packs | `default`, `phosphor-hazard` |
-| Canvas (`skills/paintress-canvas/`) | draft; first piece in progress (`canvas/which-time/`) |
+| Canvas (`skills/paintress-canvas/`) | draft; first piece finished (`canvas/what-else/`), the skill gets rewritten from it next |
 | Known gaps | `dev/unproven.md` |
 
 ## Install

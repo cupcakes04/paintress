@@ -1,4 +1,4 @@
-# Notes: Which Time?
+# Notes: What Else? (working title was "Which Time?")
 
 ## Tool: Google Flow, on the user's AI Pro plan
 
@@ -437,7 +437,7 @@ A narrator reading the story's own lines over any of these is worth trying: in t
 ### Rough cut 5: the bed (2026-12-31), 0 credits
 
 `python build-bed.py <temp folder> out/rough5-bed-<version>.mp4 full|short`. Stills and stand-in lines, so his lips don't move and his bed voice (Kokoro `am_onyx`)
-isn't his fridge voice. The lamp click is made in code. **Not yet seen by the user.**
+isn't his fridge voice. The lamp click is made in code. **Dropped:** the user doesn't find wanting to be chased relatable.
 
 > Him: "I'd quite like to be chased." "Find out what made me want that." Voice: "What else?" Him: "Find out what made me want to find out." "And then, find out
 > what" (he switches off the lamp and goes dark with it)
@@ -456,6 +456,238 @@ Prompt, reaching:
 
 > He reaches out for the bedside lamp to switch it off. His near arm has come out from under the blanket and stretches towards the camera, past its lower right edge, so the forearm is large and slightly out of focus in the foreground and the hand is just outside the picture. His lips are slightly open, in the middle of a sentence, and his eyes are still far away, looking past the camera and not at his hand. The lamp is not visible. Everything else stays the same: the same puppet man, same face, same pillow and blanket, same bed, same window, same warm lamplight, same camera.
 
+### The day off (2026-12-31, agreed to try)
+
+From the story draft. Before "How long was I off?" it sets up three things the film left out: everything gets done for him and his only job is to want things; he is
+tired, takes days off, and thinks that proves he's human; the fridge light has been off too, and it isn't resting. So he says "day off" first, and "off" then has a meaning:
+
+> Night. He stares into the fridge. Him: "Eggs." Voice: "What else?" Him: "That's it. I'm having a day off." (he shuts the door; the dark lands on "off")
+> Morning, same spot. He notices the light. "How long was I off?" Voice: "You ask that every time. What else?" (he shuts the door)
+> Evening, same spot. "How long was I off" (dark)
+
+Only the night clip is new: the rest is approved footage with "Eggs" and "Butter" trimmed out, as in rough5-bed-short, and both voice lines exist.
+Against it: the approved night list goes, and with it the cut on "And"; the wordplay could land as a joke in a film that should feel lonely first.
+**Alternatives:** "Did anyone call?" as his small want (from the first draft, where he wants his brother to call). "What did I come in here for?", the agent's idea just before this
+one: relatable, but it can look like a film about dementia. **Test the script in words first**, on someone who doesn't know the story.
+
+**Rough cut 6**, `python build-dayoff.py <temp folder> out/rough6-dayoff.mp4`, 32 s, 0 credits. His last line became "I'm tired of wanting things. I'm having a day off."
+The night is approved footage running back and forth while he talks, so his lips don't match, and those two lines are a stand-in voice (Kokoro). "Eggs" and
+everything from the morning on are the real recordings. **Not yet seen by the user.**
+
+### The peach (2026-12-31, set aside: the user wants something more relatable)
+
+What the user wants the context to give, in his words: he mirrors an AI agent, his states are turned on and off, and he is something that wants things. One new scene before
+all of cut 9, from the story's peach and railway:
+
+> At the kitchen table, a peach in his hand with one bite gone. Empty hills in the window. Him: "Shame Mum can't get these up north." Voice: "Would you like her to?"
+> Him: "Yeah. That'd be nice." (dark) Same chair, same peach, same bite; now a railway crosses the hills and a small train goes by. Him: "Has that always been there?"
+> Voice: "You asked for it. What else?" (dark) Then cut 9: "Milk. Bread. And"
+
+A railway can't be built between two bites, so the dark can't pass for an ordinary film cut. "What else?" gives the list a reason. Against it: it can look like a wish-granting
+genie, and the viewer understands "off" before the fridge says it. He only holds the peach, since eating is likely to go wrong in Flow.
+
+### The new opening: just a guy with his agent (2026-12-31, script agreed)
+
+The user's idea: the viewer should think "this is just another guy" with an all-capable AI agent, asking for things the way people do now, and that leads into the fridge.
+So the viewer first takes him for the user and the voice for the machine; the fridge turns that round. The agent's script, one scene before all of cut 9:
+
+> Kitchen table, evening, his phone face down. Him: "Move my dentist to Thursday." Voice: "Done." Him: "And text Mum back." Voice: "Done. What else?" He can't think of
+> anything. Him: "What do you do when I'm not asking you anything?" Voice: "Nothing. I'm off." Him: "Do you notice?" Voice: "No. What else?" Him: "We need food."
+> Then cut 9: "Milk. Bread. And"
+
+Against it: it says the rule out loud, and it is close to rough cut 4 (the talk about the fridge light), which the user rejected. **It changes two rules in `intent.md`:**
+nothing may say "AI", and we never learn whether the voice is a machine. Now: the viewer may know what the voice is, but must not suspect him.
+
+**Cut 10**, `python build-opening.py <temp folder> out/cut10-agent.mp4`, 53 s: 21 s of opening, then all of cut 9. 90 credits (30 + 30 + 30), every take the first one.
+**Not yet seen by the user.** By the frames and measurements: he barely moves, his pauses leave room for her answers, his pitch matches the fridge scenes (about 100 Hz), and
+hers is close to the first recording. The words aren't checked. The pause before "We need food" is lengthened by a second in the edit.
+
+- **Stills**, edits in "Puppet man at open fridge", 0 credits: version 13 (the table, from the evening still) and 14 (the close-up, from 13). Not downloaded.
+- `out/clip13-table-r1.mp4`, `out/clip14-close-r1.mp4`, 10 s each. `out/voice-gacrux-r2.mp4`, 10 s: "Reuse prompt" on the first Gacrux clip keeps the voice attached.
+
+Still, table:
+
+> Move the camera out of the fridge and to the other side of the kitchen. The man now sits at the small wooden kitchen table in this same kitchen, and we see him from across the table, straight on, at eye level, from the table top up. The inside of the fridge, its shelves and the food are gone; the fridge is now closed and stands against the wall behind him, on the right, a plain white old fridge. It is night: the window is dark blue. One warm, small lamp hanging above the table lights his face and the table top, and the rest of the kitchen falls into soft shadow. He sits slumped after a long, ordinary day, one cheek resting on his fist, the other forearm lying on the table in front of him. On the table: a plain phone lying face down, a mug, and a plate with a few crumbs. [...] He is the same handmade stop-motion puppet: same face, hair, eyebrows, stubble and faded navy short-sleeved T-shirt with bare forearms.
+
+Clips: the fixed camera, "his cheek stays on his fist, and only his eyes, brows and mouth move", each line in quotes with the silence after it given in seconds, and "Nobody
+answers him and no other voice is heard". Voice: "She sounds like a real person, natural and human, low and quiet, a little tired and matter-of-fact [...] nothing robotic",
+with a pause of one and a half seconds between the replies.
+
+### Cut 11 drafts: instead of "Do you notice?" (2026-12-31), 0 credits
+
+The user isn't sold on "Do you notice?"; the sound and the length of the opening are fine. The agent's reading: nobody would ask it, it gives the ending away, and he does notice
+in the fridge. Two replacements, 53.75 s each, `python build-opening.py <temp folder> out/cut11-<version>-draft.mp4 out howlong|nice`:
+
+- **howlong**: "For how long?" "Until you ask. What else?" Sets up "How long was I off?". Against it: it explains the rule again.
+- **nice**: "Must be nice." "I wouldn't know. What else?" The agent's pick. Against it: it can sound sarcastic, funnier than it is lonely.
+
+The new lines are stand-ins (Kokoro `am_onyx` for him, `af_kore` for her) laid over the mouth movement of "Do you notice?"; everything else is the real recording.
+**The user's verdict:** he chose **howlong**, because it makes the fridge easier to follow.
+
+### Cut 11 (2026-12-31): 24 + 30 credits, both on the first try
+
+`python build-opening.py <temp folder> out/cut11-agent.mp4 out real`, 53.6 s. Cut 10 with a new close clip and a new reply. **Not yet seen by the user.**
+
+- `out/clip15-close-howlong-r1.mp4`, 10 s: "Reuse prompt" on clip 14, with "Animate the attached image, using it as the exact first frame." in front (this route attaches the picture as
+  a reference) and "Quietly, only half interested, he asks: "For how long?"" in place of the old line. The first frame matches clip 14.
+- `out/voice-gacrux-r3.mp4`, 8 s: "Nothing. I'm off." again, for the tone, then "just as plainly, stating a fact and not hinting at anything: 'Until you ask.'" and "What else?". Only
+  the last two are used; the "Nothing. I'm off." he already liked stays.
+- The pause before "We need food" is lengthened by 1.3 s in the edit. New clips land in the Library, not in the collection "kitchen".
+
+### The new ending (2026-12-31), draft, 0 credits
+
+**The user on cut 11:** something is missing between the table and the fridge, and he can't name it. **The agent's diagnosis:** the scenes run on different rules. At the table, being asked
+is what brings someone back; in the fridge it is a door. And she says "What else?" to him, so he stays the user.
+
+> Dark, after the second time he shuts the door. Her: "What do you do when I'm not asking you anything?" The light comes on: evening, same spot. Him: "Nothing. I'm off" (dark on "off")
+
+`out/cut12-ending-draft.mp4`, 54.8 s (its script was replaced by the next version). Cut 11 up to that dark, then the old evening clip with "Butter" and "How long was I" lip movements under the new
+lines, so his lips don't match. Her question and his two lines are stand-ins (Kokoro). Against it: it is blunt, the approved "Butter" goes, and he now says that he is off, when he never
+knew before.
+
+**The user's version, better:** keep "Butter", and let her ask as he is about to shut the door.
+
+> Evening, same spot. Him: "Butter." He starts to shut the door. Her: "What do you do when I'm not asking you anything?" He stops, looks up. Him: "Nothing." He pulls it shut. "I'm off" (dark)
+
+`python build-ending.py <temp folder> out/cut13-askback-draft.mp4`, 56.8 s, 0 credits, all from the old evening clip. The agent agrees: he answers and then switches himself off. Against it:
+the evening now has three things in it (the list, the question, the door), and nobody asks before he comes on, so "Until you ask" is still not shown. **Not yet seen by the user.**
+
+**The user:** go, with the same wording as hers. He isn't sure about the objection; see how it plays.
+
+### Cut 14 (2026-12-31): 30 + 24 credits, both on the first try
+
+`python build-ending.py <temp folder> out/cut14-askback.mp4 out`, 55.6 s; add `youre` for her other wording. **Not yet seen by the user when this was written.**
+
+- **The user's verdict:** not good, mostly the end. "I'm off" sounds cut off; he has to ask "How long was I off?" twice, or "You ask that every time" isn't earned; and the fridge must really close.
+- **His hand** looked frozen beside the door because the thumb stood in the air and the fingers only lay on the rack. A free edit of the evening still (version 15 of "Puppet man at open fridge") closes the
+  hand around the rim: "His four fingers are hooked over the front rim of the rack and curl down inside it [...] and his thumb rests flat against the outside of the rack [...] No finger or thumb sticks out into the air."
+- `out/clip16-askback-evening-r1.mp4`, 10 s: the acting is right in one take. "He starts to pull it shut, only a hand's width, and stops: he has heard something" worked well. In the last pull
+  the hand still slips off, just as he says "I'm off". **Fixed in the edit:** only his head comes from those frames; the body, arm and door come from the first, short pull, where the grip holds.
+  The camera is fixed, so nothing shows. The same pull, backwards, opens the scene. About 1.7 s of waiting is cut out.
+- `out/voice-gacrux-r4.mp4`, 8 s: the question twice, "when I'm not asking you anything?" and "when you're not asking me anything?". The first is the exact echo; the second makes more sense coming from her.
+
+### Cut 15, draft (2026-12-31), 0 credits
+
+`python build-evening.py <temp folder> out/cut15-evening-draft.mp4`, 63.7 s: cut 11 with a new evening and with the door closing fully. **Not yet seen by the user.**
+
+> Evening, same spot. Him: "Butter." He notices the light. "How long was I off?" Her: "What do you do when I'm not asking you anything?" His eyes lift. "Nothing. I'm off." A beat. He shuts
+> the door; the light narrows to a slit and goes, with a thud, and the hum stops.
+
+- "I'm off" is no longer cut: the whole recording plays, and the door waits until he has finished.
+- All of it is old footage (clips 11, 12 and 16) and real recordings. In the full closings the door still goes through him; the real ones need him to step back.
+- The evening is 13.5 s, twice as long as before.
+
+### Cut 16, drafts (2026-12-31), 0 credits
+
+**The user on cut 15:** "Butter" can go. In the morning she answers without "You ask that every time."; she says it the second time, and follows it with her question.
+
+> Morning. Him: "Eggs." "How long was I off?" Her: "Nine hours. What else?" (or only "What else?")
+> Evening. Him: "How long was I off?" Her: "You ask that every time. What do you do when you're not asking me anything?" Him: "Nothing. I'm off." A beat, then he shuts the door.
+
+`python build-evening.py <temp folder> out/cut16-<version>-draft.mp4 nine|else` (it replaced the script of cut 15). **Not yet seen by the user.** The agent changed its mind on the wording: right after "You ask
+that every time", he is the one who asks, so "you're not asking me" fits. "Nine hours" is the agent's pick: it tells the viewer the dark was real time and not a film cut. Against it: it is
+one more explanation, and "What else?" alone is colder.
+**The user's verdict:** "Nine hours", the words are fine, go ahead and generate.
+
+### Cut 17, the whole film (2026-12-31): 117 credits, every take the first one
+
+`python build-film.py <temp folder> out/cut17-film.mp4`, 67.8 s. **Not yet seen by the user.** The agent had said about 81 credits; the doors needed two clips each instead of one.
+
+- **The door that really closes.** A free still first: "The fridge door is now almost completely shut. [...] Only a narrow vertical gap is left open at the far left [...] The man has taken a step back and
+  stands in the kitchen behind the door, clear of it, further from the camera and smaller than before." Then night and morning as edits of it.
+- **First clip, open to gap** (17 evening, 19 night, 21 morning; 4 s, 12 credits each): the open still as the start picture, the gap still as the end picture. "First he takes one small step back, away
+  from the camera, out of the way of the door [...] passes in front of him, between him and the camera. It never touches him and never passes through him."
+- **Second clip, gap to dark** (18, 20, 22; 12 credits each): the gap still as the start picture, no end picture. The light goes out and a slit is left. Two of the three open the door again first, even when
+  told not to; cut in where the edge is back in place.
+- **The end picture has to be a picture of its own.** The picker shows one version per picture. "Save to collection" on a version in the history makes a separate copy, which then shows up.
+- The two clips are joined and retimed into one steady swing, from where the door's edge is in each frame. Played backwards, they open the scenes.
+- `out/clip23-evening-r1.mp4`, 10 s, 30 credits: the evening acting in one take. `out/voice-gacrux-r5.mp4`, 5 s, 15 credits: "Nine hours." "What else?".
+
+### Cut 18, draft (2026-12-31), 0 credits
+
+**The user on cut 17:** (1) maybe add "Butter" back: in the evening the door just opens and he asks. He should be doing a task first, then ask again. (2) The big issue: when the door closes or
+opens you see him walking in fast forward, "so wonky".
+
+**What the frames show:** he is right. The closings ran his step back at 1.6 to 2 times the speed, and the openings were the same step played backwards at 3.2 to 3.6 times. Mixing neighbouring
+frames also gave him a ghost.
+
+`python build-film.py <temp folder> out/cut18-draft.mp4`, 66.9 s. The script of cut 17 is kept as `out/build-film-cut17.py`.
+
+- **Closings:** his step back runs at natural speed. Only once he stands still behind the door does the clip run faster, so that the door's edge keeps its pace. 3.4 to 4.3 s each. No mixed frames.
+- **Openings: gone.** The light comes on, and he is already standing there. No reversed walking, and it says that he comes on with the light.
+- **"Butter"** is the start of clip 11 (0 to 1.9 s), then clip 23 from 0.3 s. Same start still, eyes down in both; the join doesn't show in the frames.
+- **Still there:** he glides more than he steps, and his hand leaves the door before it shuts. That is in the clips; only new ones (12 credits each) would change it.
+
+### Cut 19, draft (2026-12-31), 0 credits
+
+**The user on cut 18:** go back to the version before the walking, where the screen cuts off before he walks; the walking isn't going anywhere. New idea: what he lists ("Milk", "Bread") is there
+when the fridge opens the next time, because it has been prepared.
+
+`python build-film.py <temp folder> out/cut19-draft.mp4`, 61.8 s. The script of cut 18 is kept as `out/build-film-cut18.py`.
+
+- **Doors as in the approved cut 9:** he pulls, the light goes out before his hand slips, the thud follows 0.38 s later in the dark. The same pull, backwards, opens each scene. Clips 17 to 22 aren't used any more.
+- **The food:** milk and bread in the morning, eggs as well in the evening. Two free edits of the morning still (version 9 of "Puppet man at open fridge"; now versions 17 and 18). `build-shelf.py` cuts
+  the things out and `build-film.py` lays them over the footage. No new clips: the camera never moves and the shelf is in front of him.
+- The two stills in `assets/` are pictures of the browser window (1258 x 707). Good enough for 720p. **For the final, download both from Flow at full size** and run `build-shelf.py` again.
+- The words that worked: "Two new things now stand on the glass shelf in the foreground, in the empty space between the stoneware jar and the lidded bowl, clearly in front of the man [...] Everything
+  else stays exactly the same", with each thing named.
+
+### Cut 20, "Try again" (2026-12-31): 108 credits (30 + 24 + 24 + 30), every take the first one
+
+**The user on cut 19:** small details can wait for a better generator. The pieces of the story are there, but nothing glaring says that the roles are swapped; the viewer should ask "what if the human is the
+AI?", and then the rest clicks. He chose "Try again", with interruptions, and "Again" for the middle one.
+
+> Table. Him: "Text Mum back." Her: "'I miss you t" Him, cutting in: "Try again." Her: "'Busy this week.'" Him: "Send it." Her: "Done. What else?"
+> Evening. Her: "What do you do when you're not asking me anything?" Him: "I'm going offline" (cut off) Her: "Again." Him: "Nothing. I'm off." He shuts the door, dark, thud. Her: "Try again."
+
+Two versions, 66 s each: `python build-opening.py <temp folder> out/cut20-opening.mp4 out tryagain`, then `python build-film.py <temp folder> out/cut20-going.mp4 going` (his wording) and `out/cut20-go.mp4 go`
+("Nothing. I go offline", the agent's: it answers "What do you do?"). The script of cut 19 is kept as `out/build-film-cut19.py`.
+
+- `out/clip24-table-tryagain-r1.mp4`, 10 s, from the prompt of clip 13. `out/clip25-goingoffline-evening-r1.mp4` and `out/clip26-gooffline-evening-r1.mp4`, 8 s, from the prompt of clip 23: "he is interrupted before he
+  can finish the sentence: he stops abruptly on that word, his mouth still a little open". `out/voice-gacrux-r6.mp4`, 10 s: her four new lines.
+- "How long was I off?" is still clip 23; the cut to the new clip is while he listens. Some waiting is cut out between his two answers.
+- **Words checked** with Windows' own speech recognition (`System.Speech`, offline, given the lines to choose from): his are right, apart from "Send it", which it didn't recognise. It recognised none of her new lines, and only
+  one of two in an earlier clip, so it says nothing about her.
+- The hum stops with the thud, and "Try again" comes 1.1 s later in full silence.
+
+### Cut 21, clean joins (2026-12-31), 0 credits
+
+**The user on cut 20:** the "Nothing. I go offline" version; overall it's good. Optional: subtle cuts are visible, for example at 41 to 42 s.
+
+`python build-film.py <temp folder> out/cut21-film.mp4 go`, 66 s, the same words and timing as `cut20-go.mp4`. At 42.1 s the acting clip changes to the pull. Two causes, at every join: the light on the fridge walls steps
+(by up to 3%), and his face sits 6 to 14 pixels away from where it was, so the old cross-fade showed two faces.
+
+- The new clip now starts with the light of the old one and drifts to its own over 2 s. His pose glides across in 9 frames (optical flow, OpenCV), with only a short change of picture in the middle.
+- Before and after at 42 s: light step 2.5 to 0.6 levels. The sharpness of his face at the joins was 51 to 86% of the usual, now 67 to 93%.
+- **Flow instead?** Starting a clip from the last frame of the one before would also do it, but it re-rolls the acting, each clip drifts a little further from the first still, and a frame can't be
+  uploaded from here (it opens a Windows dialog). Worth it only for a bigger move than this.
+
+### Cut 22, after the first outside feedback (2026-12-31): 39 credits (15 + 24), both on the first try
+
+**The user on cut 21:** the joins are smooth. He passed on a long written review and asked for a triage; he agreed with the agent's. It reads as a critic's, by someone who already understood the film, so it isn't the
+test with a new viewer.
+
+- **Done:** (1) in the morning he is cut off on "Bu", and the evening opens on "Butter": `out/clip27-butter-pull-morning-r1.mp4`, 5 s. (2) His first answer is human now, "I don't know. I was just standing h", instead of
+  "Nothing. I go offline", which sounded like a correction of wording: `out/clip28-standing-evening-r1.mp4`, 8 s. (3) At the table her voice comes from a phone speaker (about 380 to 3,600 Hz); from "Nine hours" on it is
+  close and dry. (4) The pull runs at natural speed instead of 60%, and it goes black on the thud, not 0.38 s before it. (5) The pause before "Nothing. I'm off." is back, about a second.
+- **Not done:** more dread or confusion in the later scenes (he never realises), making the food more obvious (a bonus), and a shorter opening (wait for a new viewer).
+- The review wrote her "Again" with a question mark. The user hears a sarcastic "again?" and keeps it.
+
+`python build-opening.py <temp folder> out/cut22-opening.mp4 out tryagain`, then `python build-film.py <temp folder> out/cut22-film.mp4 standing`, 65.3 s. The script of cut 21 is kept as `out/build-film-cut21.py`.
+Windows speech recognition heard "butter", "I don't know I was just standing here" and "nothing I'm off". The first and last of these are cut or joined in the edit, so how they sound there is for the user to judge.
+
+### The final (2027-01-01), 0 credits
+
+**The first new viewer, on cut 22,** in the user's words: "can follow the story, just have to watch 2nd time to get it, is it the guy is ai also?" That is the question the user wanted the film to raise.
+The user: wrap up and polish. Her "Again" sounds like a sarcastic "again?" to him, and he keeps it (a new recording was stopped before anything was spent).
+
+`portrait/what-else.mp4`, 1920 x 1080, 24 fps, 65.3 s, 65 MB, -17.8 LUFS, true peak -1.0 dB. Same words, timing and sound as `out/cut22-film.mp4`. To build it again:
+
+1. The 720p clips in `out/`, and Flow's 1080p versions under the same names in `out/1080/` (with `cut9-shuts-1080.mp4` copied there as `cut9-shuts.mp4`).
+2. `python build-master.py`: Flow's upscale carves worms into his shirt and scribbles onto the phone, so it is mixed half and half with a plain enlargement, and hardly used on the shirt. Writes `out/master/` (deleted on 2027-01-01 to save space; this step makes the clips again).
+3. `python build-shelf.py <first frame of master clip 10> <first frame of master clip 11>`, from the 2K stills of the food (`assets/still-shelf-*.jpg`).
+4. `python build-opening.py <temp folder> out/master/cut22-opening.mp4 out/master tryagain`, then `python build-film.py <temp folder> portrait/what-else.mp4 standing out/master`.
+
 ## Working Flow through Chrome
 
 - Ask the user which connected browser to use, then open the project from Flow's front page. It is "testing as a canvas"; the film's stills and clips are in the
@@ -464,14 +696,18 @@ Prompt, reaching:
 - **Clips:** choose the version, press Animate, type the prompt. The button with "Video · 720p · 8s" holds the length and **shows the price before sending**.
   Arrow keys on the slider change the length by a second. Over 10 s costs extra: 12 s was 42 credits.
 - **Check the selected version before typing.** Opening the picture can land on a different one than last time.
+- **The grid moves when a new clip arrives**, so a click can land on the wrong clip. After "Reuse prompt", check the attached picture before sending.
+- The session box on the right makes clips too: it reads the length from the prompt ("Make one 8 second video") and asks for approval with the price.
 - **Reload before deciding that a clip is missing.** The page doesn't always show new ones. Never resend before checking.
 - **The download icon on a clip in the grid has no menu:** it saves the 720p file at once. For 1080p, open the clip and use the icon at the top right. Upscales
   run one at a time, about a minute each; free up to 10 s, 2 credits for 12 s.
 - Downloads land in the user's Downloads folder. Choose 720p for drafts. The toolbar is laid out differently for pictures and clips.
-- Typing without a focused text box triggers page shortcuts. Click, look, then type.
+- Typing without a focused text box triggers page shortcuts. Click, look, then type, in separate steps: once a whole prompt went into the page and opened another one.
 - Uploading a file from disk didn't work: it opens a Windows dialog.
 
-## Lessons so far, for rewriting the skill
+## Lessons, for rewriting the skill
+
+The piece is finished, so this list is complete. How to use it is under "Next action" in `dev/state.md`.
 
 **Worked**
 - Stills first: they cost no credits, and look, set and framing were settled before any video.
@@ -481,6 +717,10 @@ Prompt, reaching:
 - One job per clip. Acting and door as separate clips from the same start still: each worked on the first try, and they join without a visible cut.
 - Making the other times of day as edits of one approved still, so the man and the set match exactly.
 - Choosing a grip or pose the model already does well, and cutting before the moment it fails, instead of fighting it with prompts.
+- Joining clips made from the same still: match the light, then glide the pose with optical flow. A cross-fade shows two faces.
+- A thing that doesn't move, in front of a camera that doesn't move, can be laid over finished clips from one free still.
+- One repeated phrase that changes hands ("Try again") made the idea land, where explaining lines hadn't.
+- Sorting outside feedback against the intent before acting on it: about half was worth doing.
 - Turning an objection into the story. The door that moved by itself bothered the user; the man shutting it himself became the point.
 - The user reacts before hearing the agent's list. His first reaction found the real problem: the line made no sense.
 
@@ -491,6 +731,9 @@ Prompt, reaching:
 - Prompts can't be relied on for hands and doors. Hide what the model gets wrong.
 - Checking frames for faults without asking whether the scene is physically possible. The door passed through the man in every clip, and the user
   saw it first.
+- Trusting an AI upscale. Compare it with a plain enlargement at full size, on cloth and skin.
+- Speeding up a clip with a person in it, or playing his steps backwards. A door can be retimed; a walking man can't.
+- Skipping the draft. The new opening went straight from an agreed script to 90 credits of real clips, so the user first judged the words in the finished thing.
 - The agent can't hear, and can't judge movement from frames. Say so each time, and leave those to the user.
 
 **Only plumbing**
