@@ -3,6 +3,19 @@
 Newest first. Each entry: what was decided, why, and who decided.
 Older entries keep the names used then (`plugin/`, `CLAUDE.md`). "user" = maintainer decided; "Claude" = Claude proposed and the user accepted or didn't object.
 
+## 2026-12-31: two modes, explain and feel
+
+| # | Decision | Why | By |
+|---|---|---|---|
+| 55 | The `canvas/` loop becomes **its own skill, beside Paintress and not inside it**, written after `which-time` is finished, from what that piece proves. | Explaining and feeling stay apart (decision 48); a skill written before anything is tried would only be tidier notes. | user (a skill, separate), Claude (after the first piece) |
+| 54 | `which-time` goes **back to Google Flow, by hand**; Higgsfield is parked for scaling up. Supersedes decision 53, restores 51. | It is only a test, and Flow is already paid for. | user |
+| 53 | `which-time` moves to **Higgsfield**; Google Flow is parked. Supersedes decision 51. | It has an official connector, so the agent can run the loop itself; none was found for Flow. Cost: a paid plan, where Flow was already covered. | user |
+| 52 | **Agents argue before agreeing, unprompted** (`AGENTS.md`), in both modes: verdict, strongest real objection, ask for the reason, hold until a new one, then commit and log it. Not added to the shipped skill. | "Friction is welcome" didn't produce any: it named no trigger and nothing visible to check. The user shouldn't have to ask for pushback. | user (the gap), Claude (the mechanism) |
+| 51 | `which-time` uses **Google Flow through the user's existing AI Pro plan**, not a new Higgsfield subscription. Tool details stay in the piece's `notes.md`. | Already paid for, and the allowance covers the whole run. | user has the plan, Claude proposed the tool |
+| 50 | First `canvas/` piece: **`which-time`**, a scene of about 20 s adapted from the user's own story, filmed from inside a fridge. Funny and a bit lonely leads; the unease arrives afterwards. | Small enough for a first run, and only the user knows how it should feel, so his critique means something. A Bad Apple remake was dropped. | Claude proposed, user agreed |
+| 49 | Jobs folder `canvas/` renamed **`chroma/`** (explain); **`canvas/`** now holds the new feel mode. Updates decisions 12, 13, 33 and 47: read `canvas/` there as `chroma/`. | Two modes need two folders. | user |
+| 48 | **Explaining and feeling are separate modes.** Paintress (the skill) stays about understanding; generative film is its own loop in `canvas/`, outside the skill. Move something across only once a real piece proves it useful. | Mixing them would muddy the Brief, which starts from a takeaway. | user |
+
 ## 2026-12-22: move to Windows, model-neutral
 
 | # | Decision | Why | By |
@@ -70,3 +83,4 @@ Older entries keep the names used then (`plugin/`, `CLAUDE.md`). "user" = mainta
 ## Open questions
 
 - Do hand-off backends need a translation layer from the Brief to each skill's own format, or is the Brief enough? Needs the first hand-off job to answer.
+- The feel skill (decision 55) needs a name, and `chroma/` and `canvas/` may not say clearly enough which is which. Settle both when the skill is written.

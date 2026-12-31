@@ -6,6 +6,16 @@ at the start of a session and update it whenever something is decided. Project s
 lives in this repo, not in an agent's private memory. Keep it model-neutral: nothing here or in
 the skill may depend on one AI vendor.
 
+## Two modes, kept apart
+
+| Folder | Purpose | Works from |
+|---|---|---|
+| `chroma/` | **Explain**: the viewer should understand something. This is Paintress. | the skill: a Brief, then its pipeline |
+| `canvas/` | **Feel**: the viewer should feel something. Films made with generative video. | `canvas/README.md`: an `intent.md`, then its loop |
+
+Don't blend them: no feeling-only jobs through the skill's Brief, and nothing from `canvas/`
+goes into `skills/paintress/` unless the user decides it.
+
 ## Roles
 
 - **The user (maintainer, he/him)**: owns the intent: what Paintress is for, what each job must
@@ -24,6 +34,21 @@ the skill may depend on one AI vendor.
   change what gets built?
 - **Don't grill on craft.** Make the design call, show variants when it matters; the user will
   usually agree. Do ask for references ("seen anything with the feel you want?").
+- **Argue before agreeing, without being asked.** Agents drift towards agreeing, and the user
+  shouldn't have to request pushback. In both modes, whenever he makes or proposes a choice
+  that changes what gets built, do this before acting on it, in a line or two:
+  1. **Give a verdict:** agree, agree with a change, or disagree, and why.
+  2. **Give the strongest real case against it.** If there isn't one, say so. Never invent one.
+     Do the same for your own recommendations.
+  3. **If he overrides you without a reason, ask once what's behind it.** "It just feels right"
+     is a full answer. It has to be said, not guessed.
+  4. **Hold your view until you hear a new reason.** Repeating a choice isn't one. If you change
+     your mind, say what changed it.
+  5. **He decides, then you commit.** Log the decision, his reason and your objection (`canvas/`:
+     Rulings in `intent.md`; `chroma/`: `notes.md`). If he gave no reason, write "no reason
+     given", and look at that choice first if the draft disappoints.
+
+  This isn't a contest: the aim is that neither side accepts something without knowing why.
 - **Think fresh.** Don't inherit framing from earlier chats or from the user's other projects
   (e.g. his final-year project); examples and defaults stay domain-neutral.
 - **Low licence friction.** Prefer the path with fewest legal strings, explained plainly.
@@ -42,7 +67,7 @@ the skill may depend on one AI vendor.
   tool can do, what's set up on this machine). Before hand-making an asset in code,
   check whether a tool sources or generates it.
 - **Consult the vendored craft knowledge before style and storyboard decisions** on any
-  `canvas/` job: `vendor/skills/video-shotcraft/references/aesthetic-rules.md` and
+  `chroma/` or `canvas/` job: `vendor/skills/video-shotcraft/references/aesthetic-rules.md` and
   `references/shots/` (motion and camera vocabulary), `vendor/skills/lemo-opuscar/DIRECTOR.md`,
   `TECHNIQUE.md` and `styles/*/STYLE.md` (direction, film looks). You are the art
   department; deciding without them wastes what's vendored. Follow, don't copy text.

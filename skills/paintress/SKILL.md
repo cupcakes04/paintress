@@ -75,7 +75,7 @@ Each job lives in the **user's** project, not in this skill's folder:
 ```
 
 If the user's project already has a convention for this, follow theirs (e.g. the
-Paintress repo itself uses `canvas/<job-slug>/`).
+Paintress repo itself uses `chroma/<job-slug>/`).
 
 **Past jobs are not templates.** Don't open other job folders for inspiration unless
 the user asks; habitual copying makes every output look the same. Learning comes

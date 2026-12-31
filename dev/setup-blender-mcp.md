@@ -62,12 +62,12 @@ In a new session, the `blender` tools should be listed; ask for
 
 If the client reports the `blender` server as `CONNECTION_CLOSED`, `uvx` is probably not on its
 PATH (uv was installed after the client started): restart the client. Meanwhile
-`canvas/blender-smoke/src/bl.py` sends the same commands straight to the add-on socket
+`chroma/blender-smoke/src/bl.py` sends the same commands straight to the add-on socket
 (`python -I bl.py ping`, `... code script.py`).
 
 ## Exporting into the repo
 
-Blender writes straight into the repo: `canvas\<job>\assets\...`
+Blender writes straight into the repo: `chroma\<job>\assets\...`
 Export glTF binary (`.glb`) for three.js.
 
 ## Safety and licences

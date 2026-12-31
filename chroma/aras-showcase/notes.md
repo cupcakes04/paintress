@@ -101,7 +101,7 @@ Lessons (recipe candidates):
   plate, off the wireframe (Lemo: text never on the subject).
 - Key frames: `out/keyframes/sheet.png` (`node src/shoot.mjs keyframes`).
 
-View it: `cd canvas/aras-showcase && python3 -m http.server 8000`, then open
+View it: `cd chroma/aras-showcase && python3 -m http.server 8000`, then open
 http://localhost:8000/src/index.html (WSL mirrored networking: the Windows browser works).
 
 **Round 9: review of the first draft.** The user: pacing ok; the hook felt "a bit cringe" on

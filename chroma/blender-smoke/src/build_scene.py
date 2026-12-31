@@ -7,7 +7,7 @@ import bpy, math
 from mathutils import Vector
 
 AZ = 35.0   # camera azimuth around the chair, degrees (0 = -Y side); the job rendered 35 and -32
-OUT = r"d:/Projects/paintress/canvas/blender-smoke/out/chair_AZ.png".replace("AZ", str(int(AZ)))
+OUT = r"d:/Projects/paintress/chroma/blender-smoke/out/chair_AZ.png".replace("AZ", str(int(AZ)))
 
 # --- clean the default scene (keep the chair)
 for n in ("Cube", "Light"):

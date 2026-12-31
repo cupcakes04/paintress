@@ -1,4 +1,4 @@
-# Recipe brief: from aras-showcase (canvas/aras-showcase), generalised.
+# Recipe brief: from aras-showcase (chroma/aras-showcase), generalised.
 takeaway: >
   Several independent checks watch a situation; only when all agree does the system act.
 audience: { who: "the maker, peers, or a jury", knows: "the domain, not the internals" }

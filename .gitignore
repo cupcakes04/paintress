@@ -5,7 +5,11 @@ __pycache__/
 node_modules/
 .DS_Store
 
-# canvas jobs: keep brief, notes, src; never commit media (size, privacy, third-party rights)
+# chroma (explain) and canvas (feel) jobs: keep the text and src; never commit media (size, privacy, third-party rights)
+chroma/*/assets/
+chroma/*/out/
+chroma/*/portrait/*
+!chroma/*/portrait/.gitkeep
 canvas/*/assets/
 canvas/*/out/
 canvas/*/portrait/*

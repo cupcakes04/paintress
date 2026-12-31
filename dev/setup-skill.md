@@ -2,8 +2,8 @@
 
 ## How the maintainer works
 Work happens inside this repo, with any AI agent. `AGENTS.md` points the agent at
-`skills/paintress/SKILL.md`, so nothing needs installing here. Jobs live in `canvas/<job>/`
-(link or copy a project's material in there), finished deliverables go to `canvas/<job>/portrait/`.
+`skills/paintress/SKILL.md`, so nothing needs installing here. Jobs live in `chroma/<job>/`
+(link or copy a project's material in there), finished deliverables go to `chroma/<job>/portrait/`.
 
 `AGENTS.md` is read directly by Codex and by Claude Code 2.1.277 or later. Claude Code only does so
 when the folder has no `CLAUDE.md`, so don't add one.
