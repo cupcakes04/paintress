@@ -57,7 +57,8 @@ the other unless the user decides it.
 
 ## Repo rules
 
-- In `skills/paintress-chroma/`, keep the three layers separate: core (`references/`) never names an engine;
+- In `skills/paintress-chroma/`, keep the three layers separate: core (`references/`) never names an engine,
+  except in `routing.md` and in the Brief's `route` and `kit` fields, whose job is to pick one;
   backends (`backends/`) never decide what to show; styles (`styles/`) never contain
   engine code.
 - The skill must work without `vendor/`. Read vendor sources to write backends; never

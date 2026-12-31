@@ -6,7 +6,7 @@ them at runtime, and people installing the skill don't get them.
 
 **This is a reading list, not a menu.** Routing picks a form from the Brief first,
 then a backend. A repo being here is not a reason to use it. See
-`skills/paintress/references/routing.md`.
+`skills/paintress-chroma/references/routing.md`.
 
 ## Engines (libraries)
 

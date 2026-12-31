@@ -5,7 +5,7 @@ over an earlier one. Adapted from "You're It" in the user's story *Unless You As
 
 ## What it is
 
-68 seconds. A man at his kitchen table asks his AI agent for small things, the way people do now, and wonders what it does when he isn't asking. Then, filmed from inside his
+65 seconds. A man at his kitchen table asks his AI agent for small things, the way people do now, and wonders what it does when he isn't asking. Then, filmed from inside his
 fridge, he lists what's missing. He shuts the door without thinking and goes off in the middle of the list, like the fridge light. When it opens again hours have passed, he is
 standing in the same spot, and he carries on where he stopped.
 
@@ -25,11 +25,11 @@ Under the surface it is about someone who only exists while he has a job to do. 
 | The table, night | 10 s | He sits slumped, cheek on his fist, phone face down, the closed fridge behind him. He runs out of things to ask for. | "Text Mum back." "'I miss you t" "Try again." "'Busy this week.'" "Send it." "Done. What else?" |
 | Closer | 11 s | He looks at the phone, listens, lets it go. | "What do you do when I'm not asking you anything?" "Nothing. I'm off." "For how long?" "Until you ask. What else?" "We need food." |
 | Black | 1 s | | The hum comes up |
-| Night | 10 s | The door opens. He looks along the shelf, one hand on the door, and lists. Still listing, he steps back and shuts the door. | "Milk." "Bread." "And", cut off by the dark |
-| Black | 1.1 s | | Hum, the thud of the door |
+| Night | 7.5 s | The door opens. He looks along the shelf, one hand on the door, and lists. Still listing, he pulls the door, and it goes black on the thud. | "Milk." "Bread." "And", cut off by the dark |
+| Black | 1.3 s | | Hum, the thud of the door |
 | Morning | 11 s | Milk and bread are on the shelf. Same spot, same face. He finishes the sentence, notices the daylight, asks, gets his answer, goes back to the shelf and shuts the door again. | "Eggs." "How long was I off?" "Nine hours. What else?" "Bu", cut off by the dark |
-| Black | 1.1 s | | Hum, thud |
-| Evening | 17 s | Sunset in the window, eggs on the shelf too. He goes on with the list, notices the light and asks again as if for the first time. She asks him his own question from the table, rejects his first answer, and he gives hers. He pulls the door. | "Butter." "How long was I off?" "You ask that every time. What do you do when you're not asking me anything?" "I don't know. I was just standing h" "Again." "Nothing. I'm off." |
+| Black | 1.3 s | | Hum, thud |
+| Evening | 18 s | Sunset in the window, eggs on the shelf too. He goes on with the list, notices the light and asks again as if for the first time. She asks him his own question from the table, rejects his first answer, and he gives hers. He pulls the door. | "Butter." "How long was I off?" "You ask that every time. What do you do when you're not asking me anything?" "I don't know. I was just standing h" "Again." "Nothing. I'm off." |
 | Black | 4.2 s | | The thud. The hum stops with him. In the silence: "Try again." |
 
 ## The voice
@@ -42,14 +42,14 @@ noise either, which would explain too much.
 ## Must have
 
 - The camera never moves. After the opening it stays inside the fridge.
-- The light goes on and off with the door, and the door really closes: he steps back, and it swings shut in front of him.
+- The light goes on and off with the door. He pulls it himself, and it goes black on the thud, before he would have to move out of its way.
 - The same man, clothes and kitchen each time; only the time of day changes.
 - He is ordinary, thirty-eight, tired, and invented (not based on anyone real). He plays it straight, and never notices that he goes off.
 
 ## Must not have
 
 - Robots, glowing eyes, or anything that makes *him* look like a machine.
-- A visible source for the voice, or any menace in it.
+- Any menace in the voice, or a visible source for it in the fridge. At the table it comes from his phone.
 - Horror music, or any line that explains the idea.
 
 ## Constraints

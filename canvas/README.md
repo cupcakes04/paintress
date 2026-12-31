@@ -11,5 +11,5 @@ plumbing in that piece's `notes.md`; the skill gets rewritten from it.
 
 ## What's committed
 
-Text only: `intent.md`, notes, prompts. `assets/`, `out/` and the contents of `portrait/`
+Text and code only: `intent.md`, notes, prompts, build scripts. `assets/`, `out/` and the contents of `portrait/`
 (the finals) are git-ignored.

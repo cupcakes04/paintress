@@ -21,22 +21,24 @@ one long conversation. Nothing about the film itself is open.
 2. `canvas/what-else/intent.md`: skip to Rulings. They show how the story really got there, and which objections turned out right.
 3. `canvas/what-else/notes.md`: "Lessons" at the end first, then the "Cut" headings from cut 10 on. Skip the prompts, and "Working Flow through Chrome", unless something is unclear.
 4. The film, `portrait/what-else.mp4`. If you can't watch it, take a contact sheet.
-5. `dev/decisions.md`, 48, 55 to 59 and 61 to 63.
+5. `dev/decisions.md`, 48, 55 to 59, 61 to 63, 66 and 67.
 
 **Hold the draft's loop against what happened**
 
 | The draft says | What happened |
 |---|---|
 | Agree the intent, then make pictures | The words changed until cut 22. The big gains came from judging a cheap draft: the table scene, "Try again", his human answer |
-| The user judges, then a fresh critic | No fresh critic was ever used. One written review came in at cut 21, and about half of it was worth doing. One new viewer saw cut 22 |
+| The user judges, then a fresh critic | It held, once. A written review of the whole draft came in at cut 21; the agent sorted it and the user agreed. Five changes came from it, among them "Bu", his human answer and the phone voice; three suggestions were turned down. One new viewer saw cut 22 |
 | Ask before spending, every time | Replaced in the middle: agreed scenes needed no yes each time. 770 credits in all; many were for scenes that were dropped later |
 | Shots made separately, joins hidden | It held. Clips from the same still, cuts in the dark, matched light and a glide between poses |
 | Nothing on sound | Voices, hum, thud and silence carry the film, and the agent couldn't hear any of it |
 
-**Settled with the user (2027-01-01, decisions 61 to 63)**
+**Settled with the user (2027-01-01, decisions 61 to 63, 66 and 67)**
 
 - A new viewer comes in twice: once on the words alone, once on the first full draft.
-- The skill is written for films with a story. Mood pieces and music videos are marked as unproven.
+- The skill is written for films with a story. Mood pieces and music videos stay in its description, marked as lightly tested: a Chroma trailer was cut to a music beat, but neither kind has been made in Canvas.
+- The fresh critic stays, on the first full draft. The agent sorts the critique into do and don't, with reasons, and the user decides.
+- Spending: one yes per agreed scene, within a limit the user sets. Not one yes per render.
 - The method for still cameras gets one short, optional section.
 
 **Rules for the rewrite**
@@ -98,4 +100,4 @@ The story behind it: `D:\Projects\typewriter\musings\projects\unless-you-ask\dra
 | Where | State |
 |---|---|
 | Paintress Chroma | No job in progress. What it still has to prove is in `dev/unproven.md`. |
-| Git | `main` is on GitHub, which is public, and the user is fine with the story notes being there (decision 60). `canvas-feel-mode` is local: committed on 2027-01-01, not pushed. |
+| Git | `main` is on GitHub, which is public, and the user is fine with the story notes being there (decision 60). `canvas-feel-mode` was merged into `main` and pushed on 2027-01-01, at the user's request. |

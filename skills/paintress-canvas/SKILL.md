@@ -8,7 +8,8 @@ description: Paintress's feel mode (draft). Make a short film or moving piece wh
 The **feel** mode. The user brings a thought, a reasoning agent directs, a video model
 renders, and the user judges.
 
-> **Draft.** No piece has been finished with this yet. Expect it to change after the first one.
+> **Draft.** Written before the first film was finished, and not yet rewritten from what it showed. That film told a
+> story. Mood pieces and music videos are only lightly tested.
 
 If the viewer should mainly *understand* something, use the `paintress-chroma` skill instead. If the user wants
 both, ask which one leads.

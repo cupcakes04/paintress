@@ -1,5 +1,7 @@
 # Notes: What Else? (working title was "Which Time?")
 
+**Many drafts named below are gone.** 44 files were deleted from `out/` on 2027-01-01 to save space. What is left is listed in `dev/state.md`.
+
 ## Tool: Google Flow, on the user's AI Pro plan
 
 From Google's help pages, read 31 December 2026

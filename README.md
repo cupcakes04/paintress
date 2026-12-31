@@ -13,7 +13,7 @@ agents that read `SKILL.md`):
 | Mode | The viewer should | For example | State |
 |---|---|---|---|
 | **Paintress Chroma** | **understand** something | an explainer animation, an interactive slide, a data replay, a 3D demo | v1, used on one real job |
-| **Paintress Canvas** | **feel** something | a mood piece, a music video, a scene from a story | draft, one film finished with it |
+| **Paintress Canvas** | **feel** something | a mood piece, a music video, a scene from a story | draft, written before the first film was finished; music and mood pieces only lightly tested |
 
 They are kept apart on purpose. Chroma starts from a takeaway and can be checked against facts. Canvas
 starts from a half-formed thought and is judged by whether it lands. If you want both, pick the one

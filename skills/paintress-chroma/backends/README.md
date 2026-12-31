@@ -32,6 +32,9 @@ can't satisfy the Brief, it says so and stops instead of quietly changing the Br
 | hand-off: lemo-opuscar | | stub |
 | hand-off: pixelfx | | stub |
 | hand-off: video-shotcraft | | stub |
+| hand-off: text-to-cad | | stub |
+| hand-off: blender-by-parts | | stub |
+| hand-off: blender-to-web | | stub |
 
 To add one: copy the contract headings above into `<name>.md`, fill them in from a
 real job, then flip its row here and in `references/routing.md`. Engine sources for
